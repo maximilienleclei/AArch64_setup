@@ -315,7 +315,7 @@ mpv shows video through a CRT shader: **Philips 27PS55** by Syboxez, based on CR
    *Use gpu-next* is switched on in the same screen, but `vo=gpu` above takes precedence; the shader was made for `vo=gpu`.
 3. `input.conf`: not recorded (Advanced → Edit input.conf, not checked on 2026-11-25).
 
-### Syncthing-Fork (three folders)
+### Syncthing-Fork (four folders)
 
 The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its four folders with these local paths (read from the app on 2026-11-26, all *Up to Date*):
 

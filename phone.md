@@ -1,4 +1,4 @@
-# Pixel 8: setup map
+# Phone (Pixel 8): setup map
 
 Snapshot taken 2026-11-23 over adb. GrapheneOS build 2026111301 (Android 17), security patch 2026-11-01, bootloader re-locked.
 
@@ -414,6 +414,16 @@ Checked 2026-11-25 over adb (system packages only, profile by profile). Graphene
   ```
 
 Profile numbers come from creation order; after a rebuild, check them with `adb shell pm list users` and adjust.
+
+## adb without a cable (Wireless debugging, home Wi-Fi only)
+
+Paired with the desktop on 2026-11-26. GrapheneOS has no root here, so the port cannot be fixed: Wireless debugging picks a new port each time it starts, and the desktop finds it by mDNS.
+
+- **Turn on:** Owner → Settings → System → Developer options → **Wireless debugging** (or its quick settings tile: Developer options → *Quick settings developer tiles*). Android turns it off after a restart and when the phone leaves the home Wi-Fi.
+- **Connect:** nothing to type. adb sees the phone on the LAN and connects by itself; `adb devices` lists it as `adb-39191FDJH003JE-8fGNet._adb-tls-connect._tcp` (model `Pixel_8`). Use that name with `adb -s`. If it does not show up: `adb mdns services`, then `adb connect <IP>:<port>` with the `_adb-tls-connect` line.
+- **Pair again** (new desktop, or after *Revoke USB debugging authorisations*): Wireless debugging → *Pair device with pairing code*, then `adb pair <IP>:<pairing port> <code>` on the desktop.
+- **Not over the tailnet:** Tailscale runs only in profile 21, and adbd runs outside it, so the phone's tailnet address does not carry adb.
+- Leave Wireless debugging off when it is not needed: while on, any computer on the home Wi-Fi can ask to pair (it still needs the code shown on the phone).
 
 ## Not captured here (do these too)
 

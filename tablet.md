@@ -243,7 +243,7 @@ Same settings on the S9, S10 and tablet (2026-11-26); everything else at HeliBoa
 
 To copy them to another device: HeliBoard → Settings → Advanced → *Backup and restore* → Backup on a configured device, then Restore on the new one. The backup also holds HeliBoard's **clipboard history**: empty its `CLIPBOARD` table (`heliboard.db` inside the zip) before restoring it elsewhere.
 
-### KDE Connect (clipboard, files; paired with the desktop)
+### KDE Connect (clipboard only; paired with the desktop)
 
 ```sh
 adb shell pm grant org.kde.kdeconnect_tp android.permission.POST_NOTIFICATIONS
