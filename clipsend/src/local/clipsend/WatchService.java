@@ -25,7 +25,11 @@ public class WatchService extends Service {
                 .setSmallIcon(android.R.drawable.ic_menu_share)
                 .setContentTitle("Sending the other profiles' copies")
                 .build();
-        startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        if (android.os.Build.VERSION.SDK_INT >= 34) {
+            startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        } else {
+            startForeground(1, notification);
+        }
         Watcher.start(this);
         return START_STICKY;
     }

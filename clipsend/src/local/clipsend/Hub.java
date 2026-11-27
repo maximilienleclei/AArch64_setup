@@ -11,12 +11,20 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import android.util.Base64;
+import java.security.KeyFactory;
+import java.security.KeyStore;
 import java.security.MessageDigest;
+import java.security.PrivateKey;
+import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
+import java.security.cert.CertificateFactory;
+import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.cert.X509Certificate;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManager;
@@ -28,9 +36,10 @@ import org.json.JSONObject;
 
 /**
  * The desktop's hub (x86-64_setup, config/clipsend/clipsend_hub.py), over
- * HTTPS with its own certificate, pinned. The token proves a request comes
- * from Clip Send and not from another app of the profile, which can reach the
- * same port.
+ * HTTPS with its own certificate, pinned, and this device's certificate,
+ * named after its Headscale node (deleting the node revokes it). The token
+ * proves a request comes from Clip Send and not from another app of the
+ * profile, which can reach the same port.
  */
 final class Hub {
     static final long MAX_BYTES = 1L << 30;
@@ -63,7 +72,7 @@ final class Hub {
             Consumer<HttpURLConnection> prepare) throws IOException {
         Config config = Config.load(context);
         String token = config.token();
-        if (token == null || config.hosts.length == 0 || config.pin == null) {
+        if (token == null || config.hosts.length == 0 || config.pin == null || config.client == null) {
             throw new IOException("not configured");
         }
         IOException last = null;
@@ -72,7 +81,7 @@ final class Hub {
             int index = (start + i) % config.hosts.length;
             HttpsURLConnection connection = (HttpsURLConnection) new URL(
                     "https", config.hosts[index], config.port, path).openConnection();
-            connection.setSSLSocketFactory(pinned(config.pin));
+            connection.setSSLSocketFactory(tls(config));
             // The certificate is pinned: its name doesn't matter.
             connection.setHostnameVerifier((host, session) -> true);
             connection.setConnectTimeout(3000);
@@ -100,8 +109,13 @@ final class Hub {
         return open(context, path, readTimeout, null);
     }
 
-    /** Trusts the hub's own certificate only (its SHA-256: Config.pin). */
-    private static SSLSocketFactory pinned(String pin) throws IOException {
+    /**
+     * Trusts the hub's own certificate only (its SHA-256: Config.pin), and
+     * shows this device's certificate (Config.client), without which the hub
+     * refuses the connection.
+     */
+    private static SSLSocketFactory tls(Config config) throws IOException {
+        String pin = config.pin;
         X509TrustManager trust = new X509TrustManager() {
             @Override
             public void checkServerTrusted(X509Certificate[] chain, String auth) throws CertificateException {
@@ -126,11 +140,21 @@ final class Hub {
             }
         };
         try {
+            String[] parts = config.client.split(":");
+            PrivateKey key = KeyFactory.getInstance("EC").generatePrivate(
+                    new PKCS8EncodedKeySpec(Base64.decode(parts[0], Base64.DEFAULT)));
+            Certificate certificate = CertificateFactory.getInstance("X.509").generateCertificate(
+                    new java.io.ByteArrayInputStream(Base64.decode(parts[1], Base64.DEFAULT)));
+            KeyStore store = KeyStore.getInstance(KeyStore.getDefaultType());
+            store.load(null, null);
+            store.setKeyEntry("device", key, new char[0], new Certificate[] {certificate});
+            KeyManagerFactory keys = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
+            keys.init(store, new char[0]);
             SSLContext tls = SSLContext.getInstance("TLS");
-            tls.init(null, new TrustManager[] {trust}, null);
+            tls.init(keys.getKeyManagers(), new TrustManager[] {trust}, null);
             return tls.getSocketFactory();
-        } catch (java.security.GeneralSecurityException e) {
-            throw new IOException(e);
+        } catch (java.security.GeneralSecurityException | RuntimeException e) {
+            throw new IOException("device certificate: " + e, e);
         }
     }
 

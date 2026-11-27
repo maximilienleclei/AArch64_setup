@@ -28,12 +28,12 @@ public class ShareActivity extends Activity {
         Intent intent = getIntent();
         List<Uri> uris = new ArrayList<>();
         if (Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction())) {
-            ArrayList<Uri> list = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri.class);
+            ArrayList<Uri> list = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
             if (list != null) {
                 uris.addAll(list);
             }
         } else {
-            Uri uri = intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri.class);
+            Uri uri = intent.getParcelableExtra(Intent.EXTRA_STREAM);
             if (uri != null) {
                 uris.add(uri);
             }

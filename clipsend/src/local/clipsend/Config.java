@@ -14,13 +14,16 @@ final class Config {
     final String name;
     /** SHA-256 of the hub's certificate, hex. */
     final String pin;
+    /** This device's key and certificate: base64 PKCS#8 and X.509, "key:cert". */
+    final String client;
 
-    private Config(String[] hosts, int port, byte[] key, String name, String pin) {
+    private Config(String[] hosts, int port, byte[] key, String name, String pin, String client) {
         this.hosts = hosts;
         this.port = port;
         this.key = key;
         this.name = name;
         this.pin = pin;
+        this.client = client;
     }
 
     static Config load(Context context) {
@@ -32,7 +35,8 @@ final class Config {
                 prefs.getInt("port", 1765),
                 key == null ? null : fromHex(key),
                 prefs.getString("name", "phone-" + ClipService.userId()),
-                prefs.getString("pin", null));
+                prefs.getString("pin", null),
+                prefs.getString("client", null));
     }
 
     /** Shown to the hub with every request. */

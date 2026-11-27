@@ -243,6 +243,21 @@ Same settings on the S9, S10 and tablet (2026-11-26); everything else at HeliBoa
 
 To copy them to another device: HeliBoard → Settings → Advanced → *Backup and restore* → Backup on a configured device, then Restore on the new one. The backup also holds HeliBoard's **clipboard history**: empty its `CLIPBOARD` table (`heliboard.db` inside the zip) before restoring it elsewhere.
 
+### Clip Send (clipboard: text, images, files; replaces KDE Connect's)
+
+Clip Send (`clipsend/`, built here) shares the clipboard with the desktop and every other device through the desktop's hub, as on the Pixel (`phone.md`, *Clipboard: Clip Send*); KDE Connect's clipboard is off for this device on the desktop. Device name `tablet`, its Headscale node: deleting the node revokes it. Set up over adb on 2026-11-27:
+```sh
+adb install -r clipsend/clipsend.apk
+adb shell pm grant local.clipsend android.permission.READ_LOGS
+adb shell pm grant local.clipsend android.permission.POST_NOTIFICATIONS
+adb shell am broadcast -f 0x20 -n local.clipsend/.ConfigReceiver --es name tablet \
+    --es hosts headscale.maximilien.leclei.net,100.64.0.1 --ei port 1765 --es key <key> --es pin <pin> \
+    --es client "$(cd ../x86-64_setup && config/clipsend/clipsend_device_cert.sh tablet)"
+adb shell settings put secure enabled_accessibility_services <existing>:local.clipsend/local.clipsend.ClipService
+adb shell settings put secure accessibility_enabled 1
+```
+**After each restart, tap *Allow one-time access*** on the log-access prompt (this device's own copies are noticed through the log). Copy a file from an app: Share → *Copy everywhere*; attach a copied one: the file picker's **Clip Send**.
+
 ### KDE Connect (clipboard only; paired with the desktop)
 
 ```sh

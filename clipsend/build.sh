@@ -17,14 +17,14 @@ mkdir -p build/gen build/classes build/dex
 
 "$tools/aapt2" compile --dir res -o build/res.zip
 "$tools/aapt2" link -I "$jar" --manifest AndroidManifest.xml \
-    --min-sdk-version 33 --target-sdk-version 35 \
+    --min-sdk-version 29 --target-sdk-version 35 \
     --version-code 1 --version-name 1.0 \
     --java build/gen -o build/unsigned.apk build/res.zip
 
 find src build/gen -name '*.java' > build/sources
 javac -source 8 -target 8 -bootclasspath "$jar:$tools/core-lambda-stubs.jar" -Xlint:-options \
     -d build/classes @build/sources
-"$tools/d8" --release --min-api 33 --lib "$jar" --output build/dex \
+"$tools/d8" --release --min-api 29 --lib "$jar" --output build/dex \
     $(find build/classes -name '*.class')
 jar --update --no-manifest --file build/unsigned.apk -C build/dex classes.dex
 "$tools/zipalign" -f 4 build/unsigned.apk build/aligned.apk
