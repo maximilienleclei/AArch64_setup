@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Clip Send</string>
+    <string name="description">Sends what you copy in this profile to the desktop, which shares it with your other devices. It reads nothing on screen: Android\'s log tells it when you copy.</string>
+</resources>

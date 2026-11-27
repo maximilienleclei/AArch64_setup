@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="local.clipsend">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Owner only, granted over adb: the copies of the other profiles. -->
+    <uses-permission android:name="android.permission.READ_LOGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@android:drawable/ic_menu_share"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true">
+
+        <!-- Kept running by Android; in Owner it watches the log, elsewhere it
+             waits for Owner's notice of a copy (see ClipService). -->
+        <service
+            android:name=".ClipService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility" />
+        </service>
+
+        <!-- Invisible: in front for a moment, which is what Android requires
+             to read the clipboard, then gone. -->
+        <activity
+            android:name=".ReadActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:launchMode="singleInstance"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Owner: brings the app to the front for the log-access prompt. -->
+        <activity
+            android:name=".WatchActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Owner: keeps the log watcher running while another profile is on
+             screen. -->
+        <service
+            android:name=".WatchService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Tells the other profiles of this device when they copy" />
+        </service>
+
+        <!-- Configured over adb only: DUMP is held by the adb shell and can't
+             be obtained by an app, so no app can redirect the clipboard. -->
+        <receiver
+            android:name=".ConfigReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+</manifest>
