@@ -12,28 +12,24 @@ import android.os.Looper;
 import android.os.Process;
 import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import org.json.JSONObject;
 
 /**
- * Android lets only the app in front (or the keyboard) read the clipboard and
- * tells a background app nothing when it changes. It does write one line to the
- * system log for each app it refuses, in every profile. So:
+ * One clipboard for the desktop and every profile, through the desktop's hub.
  *
- * <ul>
- *   <li>In Owner, where Android's log-access prompt can be answered, {@link
- *       Watcher} reads the log and tells the desktop "profile N copied".
- *   <li>In each other profile, this service registers a clipboard listener
- *       (only for that log line: "Denying clipboard access to local.clipsend
- *       ... for user N") and waits on the desktop for the notice. It then
- *       brings {@link ReadActivity} to the front for a moment to read the
- *       clipboard and send it. The desktop drops the notice when the copy is
- *       one it just sent (KDE Connect writing it here).
- * </ul>
+ * <p>Android lets only the app in front (or the keyboard) read the clipboard
+ * and tells a background app nothing when it changes. It does write one line
+ * to the system log for each app it refuses, in every profile. So this service
+ * registers a clipboard listener (only for that line: "Denying clipboard access
+ * to local.clipsend ... for user N"), and Owner's {@link Watcher}, which may
+ * read the log, tells the hub. This service waits on the hub, which answers
+ * either "read" (this profile copied: {@link ReadActivity} comes to the front
+ * for a moment to read and send it) or a new clip from elsewhere (downloaded
+ * and written to this profile's clipboard; writing is allowed from the
+ * background).
  *
- * The notice goes through the desktop because apps of different profiles
- * can't reach each other. Being an accessibility service is what keeps this
- * running and allows it to open the reader from the background; it reads
+ * <p>Being an accessibility service is what keeps it running in the profile on
+ * screen and allows it to open the reader from the background; it reads
  * nothing on screen.
  */
 public class ClipService extends AccessibilityService {
@@ -63,11 +59,10 @@ public class ClipService extends AccessibilityService {
             } else {
                 startWatcher();
             }
-            return;
         }
         connected = true;
         getSystemService(ClipboardManager.class).addPrimaryClipChangedListener(listener);
-        new Thread(this::waitForCopies, "clipsend-wait").start();
+        new Thread(this::waitOnHub, "clipsend-wait").start();
     }
 
     private void startWatcher() {
@@ -80,45 +75,26 @@ public class ClipService extends AccessibilityService {
                         | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS));
     }
 
-    /** One long request at a time to the desktop: 200 = this profile copied. */
-    private void waitForCopies() {
+    /** One long request at a time; the hub answers when there is something. */
+    private void waitOnHub() {
         while (connected) {
-            Config config = Config.load(this);
-            String token = config.triggerToken();
-            if (token == null || config.hosts.length == 0) {
-                Log.w(TAG, "not configured");
-                return;
-            }
-            boolean copied = false;
-            HttpURLConnection connection = null;
             try {
-                connection = (HttpURLConnection) new URL(
-                        "http", config.hosts[0], config.port, "/wait/" + userId()).openConnection();
-                connection.setConnectTimeout(5000);
-                connection.setReadTimeout(70_000);
-                connection.setRequestProperty("X-Clip-Token", token);
-                int code = connection.getResponseCode();
-                copied = code == 200;
-                if (code != 200 && code != 204) {
-                    Log.w(TAG, "wait: " + code);
-                    pause();
+                JSONObject answer = Hub.waitFor(this, Config.lastId(this));
+                if (answer == null) {
+                    continue;
+                }
+                if (answer.optBoolean("read")) {
+                    debug("copied here: reading");
+                    handler.post(this::read);
+                } else {
+                    debug("clip " + answer.optLong("id") + " (" + answer.optString("kind") + ") from "
+                            + answer.optString("origin"));
+                    Clips.apply(this, answer);
                 }
             } catch (Exception e) {
                 // Desktop off, no network yet, Tailscale reconnecting...
-                if (Config.debug(this)) {
-                    Log.d(TAG, "wait: " + e);
-                }
+                debug("hub: " + e);
                 pause();
-            } finally {
-                if (connection != null) {
-                    connection.disconnect();
-                }
-            }
-            if (copied) {
-                if (Config.debug(this)) {
-                    Log.d(TAG, "copy: reading");
-                }
-                handler.post(this::read);
             }
         }
     }
@@ -134,6 +110,12 @@ public class ClipService extends AccessibilityService {
         }
     }
 
+    private void debug(String message) {
+        if (Config.debug(this)) {
+            Log.d(TAG, message);
+        }
+    }
+
     private static void pause() {
         try {
             Thread.sleep(5000);
@@ -145,9 +127,7 @@ public class ClipService extends AccessibilityService {
     @Override
     public boolean onUnbind(Intent intent) {
         connected = false;
-        if (userId() != 0) {
-            getSystemService(ClipboardManager.class).removePrimaryClipChangedListener(listener);
-        }
+        getSystemService(ClipboardManager.class).removePrimaryClipChangedListener(listener);
         return super.onUnbind(intent);
     }
 

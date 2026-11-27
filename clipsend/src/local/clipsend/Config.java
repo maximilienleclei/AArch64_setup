@@ -3,18 +3,21 @@ package local.clipsend;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-/** Where to send and with which key, set by {@link ConfigReceiver}. */
+/** Where the hub is, the shared key and this device's name, set by {@link ConfigReceiver}. */
 final class Config {
     static final String PREFS = "config";
 
     final String[] hosts;
     final int port;
     final byte[] key;
+    /** phone-<profile ID> unless set (another device). */
+    final String name;
 
-    private Config(String[] hosts, int port, byte[] key) {
+    private Config(String[] hosts, int port, byte[] key, String name) {
         this.hosts = hosts;
         this.port = port;
         this.key = key;
+        this.name = name;
     }
 
     static Config load(Context context) {
@@ -24,12 +27,24 @@ final class Config {
         return new Config(
                 hosts.isEmpty() ? new String[0] : hosts.split(","),
                 prefs.getInt("port", 1765),
-                key == null ? null : fromHex(key));
+                key == null ? null : fromHex(key),
+                prefs.getString("name", "phone-" + ClipService.userId()));
     }
 
-    /** Proves to a profile's Clip Send that the copy notice comes from Owner's. */
-    String triggerToken() {
-        return key == null ? null : Sender.hmac(key, "trigger", new byte[0]);
+    /** Shown to the hub with every request. */
+    String token() {
+        return key == null ? null : Hub.hmac(key, "trigger", new byte[0]);
+    }
+
+    /** The newest clip this device has (received or sent). */
+    static long lastId(Context context) {
+        return prefs(context).getLong("lastId", 0);
+    }
+
+    static void setLastId(Context context, long id) {
+        if (id > lastId(context)) {
+            prefs(context).edit().putLong("lastId", id).apply();
+        }
     }
 
     static boolean debug(Context context) {

@@ -14,9 +14,10 @@ import java.util.regex.Pattern;
 /**
  * Owner only: follows the system log for the line Android writes when it keeps
  * Clip Send of profile N from a new clipboard, and tells that profile's Clip
- * Send, through the desktop (apps of different profiles can't reach each
- * other). Android asks (in Owner) whether to allow the log access when the
- * logcat process starts; it then lasts as long as that process.
+ * Send, through the desktop's hub (apps of different profiles can't reach
+ * each other); Owner's own copies too. Android asks (in Owner) whether to
+ * allow the log access when the logcat process starts; it then lasts as long
+ * as that process.
  */
 final class Watcher {
     private static final Pattern DENIED = Pattern.compile(
@@ -60,10 +61,7 @@ final class Watcher {
                 }
                 Matcher match = DENIED.matcher(line);
                 if (match.find()) {
-                    int user = Integer.parseInt(match.group(1));
-                    if (user != 0) {
-                        tell(context, user);
-                    }
+                    Hub.copied(context, Integer.parseInt(match.group(1)));
                 }
             }
             Log.w(ClipService.TAG, "the log ended");
@@ -74,9 +72,5 @@ final class Watcher {
                 logcat.destroy();
             }
         }
-    }
-
-    private static void tell(Context context, int user) {
-        Sender.copied(context, user);
     }
 }

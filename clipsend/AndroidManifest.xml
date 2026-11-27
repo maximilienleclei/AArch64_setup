@@ -14,8 +14,8 @@
         android:allowBackup="false"
         android:usesCleartextTraffic="true">
 
-        <!-- Kept running by Android; in Owner it watches the log, elsewhere it
-             waits for Owner's notice of a copy (see ClipService). -->
+        <!-- Kept running by Android in the profile on screen: waits on the hub
+             for this profile's copies and the other devices' (see ClipService). -->
         <service
             android:name=".ClipService"
             android:exported="true"
@@ -59,6 +59,36 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Tells the other profiles of this device when they copy" />
         </service>
+
+        <!-- Share → "Copy everywhere": files, photos, text from any app. -->
+        <activity
+            android:name=".ShareActivity"
+            android:exported="true"
+            android:label="@string/share"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- The latest copied image or files: "Clip Send" in the file picker,
+             and what the clipboard's URIs open when pasted. -->
+        <provider
+            android:name=".ClipDocuments"
+            android:authorities="local.clipsend.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
 
         <!-- Configured over adb only: DUMP is held by the adb shell and can't
              be obtained by an app, so no app can redirect the clipboard. -->

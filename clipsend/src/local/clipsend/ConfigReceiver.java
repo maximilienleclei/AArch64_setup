@@ -8,21 +8,20 @@ import android.util.Log;
 
 /**
  * adb shell am broadcast --user N -f 0x20 -n local.clipsend/.ConfigReceiver \
- *     --es hosts 100.64.0.1 --ei port 1765 --es key HEX [--ez debug true]
- * Any extra left out keeps its value.
+ *     --es hosts 100.64.0.1 --ei port 1765 --es key HEX [--es name NAME] [--ez debug true]
+ * Any extra left out keeps its value. NAME defaults to phone-<profile ID>.
  */
 public class ConfigReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         SharedPreferences.Editor edit = Config.prefs(context).edit();
-        if (intent.hasExtra("hosts")) {
-            edit.putString("hosts", intent.getStringExtra("hosts"));
+        for (String extra : new String[] {"hosts", "key", "name"}) {
+            if (intent.hasExtra(extra)) {
+                edit.putString(extra, intent.getStringExtra(extra));
+            }
         }
         if (intent.hasExtra("port")) {
             edit.putInt("port", intent.getIntExtra("port", 1765));
-        }
-        if (intent.hasExtra("key")) {
-            edit.putString("key", intent.getStringExtra("key"));
         }
         if (intent.hasExtra("debug")) {
             edit.putBoolean("debug", intent.getBooleanExtra("debug", false));

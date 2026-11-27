@@ -485,29 +485,38 @@ KDE Connect is not yet tracked by Obtainium: **(Max)** add it in profile 21's Ob
    **Why own ports:** all profiles share the phone's network ports. The first Syncthing to start takes 22000 and 8384; a profile whose config holds the same ports then cannot start Syncthing at all (seen on 10, 13 and 31 while Molly's ran in the background).
 4. **KDE Connect:** Settings → *Device name* `phone-<ID>`; *Add devices by IP* `100.64.0.1`; desktop → *Request pairing*; on the desktop `kdeconnect-cli -d <id> --pair`, then every plugin off except `kdeconnect_clipboard` (same set as the S9). KDE Connect picks the next free port in 1714–1764 by itself.
 
-**Copies made outside Owner: Clip Send.** KDE Connect sends a copy only if it may read the system log (`READ_LOGS` plus Android's *Allow one-time access* prompt). Android shows that prompt in Owner whatever the profile, where it is hidden and dropped, so KDE Connect never notices a copy made in another profile. `READ_LOGS` was therefore revoked from KDE Connect in every profile but Owner (`pm revoke --user <ID> org.kde.kdeconnect_tp android.permission.READ_LOGS`), and the small app in `clipsend/` (built here, no store) does it instead:
+**Clipboard: Clip Send** (the app in `clipsend/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect can't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped). KDE Connect's clipboard is therefore off for the `phone-<ID>` devices (on the desktop: `setPluginEnabled kdeconnect_clipboard false`), and `READ_LOGS` revoked from it in every profile but Owner. KDE Connect keeps the clipboard of the tablet, S9, S10, TV and computers (text only).
 
-1. Android writes a line to the system log, shared by all profiles, each time it keeps an app of profile N from a new clipboard. Clip Send in profile N registers a clipboard listener only to produce that line.
-2. Clip Send in **Owner** reads the log (it may: the prompt shows there) and posts "profile N copied" to the desktop. It runs as a foreground service ("Sending the other profiles' copies"), because Android runs accessibility services only in the profile on screen.
-3. Clip Send in profile N waits on the desktop for that notice, brings an invisible window to the front for a moment (the only way Android lets an app read the clipboard), reads the text and posts it to the desktop.
-4. The desktop (`x86-64-setup-clipboard-receive`, x86-64_setup `config/kdeconnect/`) puts it on its clipboard; the relay sends it to every device. A notice that comes within 3 s of the relay sending a copy is dropped: that is KDE Connect writing the desktop's copy, not something to send back.
+How it works, the desktop being the hub (`x86-64-setup-clipsend`, x86-64_setup `config/clipsend/`):
 
-The notice goes through the desktop because apps of different profiles cannot reach each other on the phone (connections to the other profile's port on `::1` time out). Everything travels on the tailnet (port 1765, allowed for `tag:limited` in the ACL); each post carries an HMAC under a key shared by the app and the desktop (`x86-64_setup/secrets/clipboard_push_key`), so the other apps of a profile, which can reach the same port, cannot push text or notices.
+1. Android writes a line to the system log, shared by all profiles, each time it keeps an app of profile N from a new clipboard. Clip Send registers a clipboard listener only to produce that line.
+2. Clip Send in **Owner** reads the log (it may: the prompt shows there) and tells the hub "profile N copied". It runs as a foreground service ("Sending the other profiles' copies"), because Android runs accessibility services only in the profile on screen.
+3. Clip Send in profile N waits on the hub, which answers "read": an invisible window comes to the front for a moment (the only way Android lets an app read the clipboard), and the clip goes to the hub.
+4. The hub makes it the current clip: on the desktop clipboard, and for every other profile, which downloads it and writes it to its own clipboard (allowed from the background). A profile not running gets it when opened, once Clip Send connects (a few seconds).
+5. A copy on the desktop (or one KDE Connect brings in) becomes the current clip the same way.
+6. Ten minutes after a copy (files: an hour), the hub replaces it with a single space everywhere, so a copy (a password) does not linger: copy again right before pasting if more time passed.
 
-What you see: after each copy, Android's "Clip Send pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clip Send update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies outside Owner are not sent (Owner's own copies still go through KDE Connect).
+Images and files on the phone: the clipboard holds them as files of Clip Send, which pasting apps read (most messengers paste images; fewer paste other files). **Attach / Choose file → Clip Send** (the file picker's side menu) shows the last copied image or files, which works in every app. Android file managers don't put files on the clipboard: to copy a file, photo or anything else from an app, **Share → Copy everywhere**. On the desktop, files paste where Dolphin's own do (Dolphin, chat apps) and images paste as PNG, the one image type Chromium-based apps (WhatsApp, Discord) take; so a GIF arrives still, and formatted text arrives plain (wl-copy offers one type at a time). Up to 1 GB per copy.
+
+Not sent back: a profile writing a clip it received is a copy too for Android; the hub ignores that profile's notices from the moment it hands the clip over until 3 s after the profile comes back waiting (once the clip is written), and one copy logged twice is read once. Clip Send never sends a clip it wrote itself (its label is "Clip Send").
+
+Everything travels on the tailnet (port 1765, allowed for `tag:limited` in the ACL), encrypted by WireGuard. Every request carries a token derived from a key shared by the app and the desktop (`x86-64_setup/secrets/clipboard_push_key`), so the other apps of a profile, which can reach the same port, can neither read nor push clips.
+
+What you see: after each copy, Android's "Clip Send pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clip Send update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive).
 
 | | |
 |---|---|
-| Installed | Owner (log watcher) and 10, 13, 22, 24, 26, 29, 31 (accessibility service *Clip Send* on). 23 and 28: to do, with their PIN |
+| Installed | Owner and 10, 13, 22, 24, 26, 29, 31 (accessibility service *Clip Send* on). 23 and 28: to do, with their PIN |
 | Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash clipsend/build.sh`; signing key in `clipsend/secrets/` (git-ignored, keep it: another key can't update the app) |
-| Install | `adb install -r --user <ID> clipsend/clipsend.apk` (**always with `--user`**: without it, every profile gets it), or `pm install-existing --user <ID> local.clipsend` once one profile has it |
-| Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipsend/.ConfigReceiver --es hosts 100.64.0.1 --ei port 1765 --es key <key>`; only adb can send it (the receiver requires `DUMP`) |
+| Install | `adb install -r --user <ID> clipsend/clipsend.apk` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipsend` once one profile has it |
+| Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipsend/.ConfigReceiver --es hosts 100.64.0.1 --ei port 1765 --es key <key>` (`--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
 | Turn on | `adb shell settings put --user <ID> secure enabled_accessibility_services local.clipsend/local.clipsend.ClipService` and `... secure accessibility_enabled 1`; Owner also `pm grant --user 0 local.clipsend android.permission.READ_LOGS` |
 | Debug | `--ez debug true` to the same broadcast: logs (tag `ClipSend`) what happens; Owner's watcher then logs every line it reads |
 
-On arrival in a profile, KDE Connect receives the desktop's current clipboard once it connects (a few seconds). The desktop replaces a copy with a single space ten minutes later, on every device, so a copy (a password) does not linger: copy again right before pasting if more than ten minutes passed.
+Switching profiles over adb sometimes leaves an empty password-like screen: turning the screen off and on again gets past it.
 
-**Privacy:** whatever is copied anywhere (a password from Proton Pass included) reaches the clipboard of every one of these profiles, where the foreground app can read it: TikTok, WeChat, Meta's apps, Discord, Reddit. Files in the `Syncthing` folder are likewise readable by apps with storage or media access in these profiles.
+
+**Privacy:** whatever is copied anywhere (a password from Proton Pass included, images and files too) reaches the clipboard of every one of these profiles, where the foreground app can read it, and the latest image or files are in every profile's file picker: TikTok, WeChat, Meta's apps, Discord, Reddit. Files in the `Syncthing` folder are likewise readable by apps with storage or media access in these profiles.
 
 ## Removed and disabled system apps
 

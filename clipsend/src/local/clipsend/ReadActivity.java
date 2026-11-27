@@ -5,7 +5,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.util.Log;
 
-/** Invisible; reads the clipboard once it has the focus, then closes. */
+/** Invisible; reads the clipboard once it has the focus, then closes; sends after. */
 public class ReadActivity extends Activity {
     private boolean done;
 
@@ -17,12 +17,13 @@ public class ReadActivity extends Activity {
         }
         done = true;
         try {
-            ClipboardManager clipboard = getSystemService(ClipboardManager.class);
-            ClipData clip = clipboard.getPrimaryClip();
+            ClipData clip = getSystemService(ClipboardManager.class).getPrimaryClip();
             if (clip != null && clip.getItemCount() > 0) {
-                CharSequence text = clip.getItemAt(0).coerceToText(this);
-                if (text != null && text.length() > 0) {
-                    Sender.send(getApplicationContext(), text.toString());
+                // The clipboard's permission to read its files lasts until
+                // the next copy, not just while this is open.
+                Runnable send = Clips.fromClipboard(getApplicationContext(), clip);
+                if (send != null) {
+                    new Thread(send, "clipsend-send").start();
                 }
             }
         } catch (RuntimeException e) {
