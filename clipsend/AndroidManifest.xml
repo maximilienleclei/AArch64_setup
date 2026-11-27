@@ -3,6 +3,8 @@
     package="local.clipsend">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The desktop's home address, at home (granted over adb). -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <!-- Owner only, granted over adb: the copies of the other profiles. -->
     <uses-permission android:name="android.permission.READ_LOGS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -12,7 +14,7 @@
         android:label="@string/app_name"
         android:icon="@android:drawable/ic_menu_share"
         android:allowBackup="false"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="false">
 
         <!-- Kept running by Android in the profile on screen: waits on the hub
              for this profile's copies and the other devices' (see ClipService). -->

@@ -78,7 +78,7 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 | 25 | 25 | 1 |
 | 26 | Reddit | 7 |
 | 27 | Google | 22 |
-| 28 | Proton | 13 |
+| 28 | Proton | 14 |
 | 29 | Meta | 15 |
 | 30 | D-BOX | 10 |
 | 31 | Tencent | 11 |
@@ -320,6 +320,7 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 
 | App | Package | Version | Source |
 |---|---|---|---|
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
@@ -473,13 +474,13 @@ KDE Connect is not yet tracked by Obtainium: **(Max)** add it in profile 21's Ob
 | 29 Meta | phone-29 | 100.64.0.14 | 22129 / 8429 |
 | 0 Owner | phone-0 | 100.64.0.15 | 22100 / 8400 |
 
-1. **Always-on VPN → Tailscale with lockdown** (replaces Proton VPN), then restart the profile so it applies (`am stop-user`), and let Tailscale start the VPN:
+1. **VPN: Proton VPN by default, Tailscale away from home.** At home every profile uses its own Proton VPN connection (always-on, *Block connections without VPN*), so the profiles don't share an exit. Away, switch the profile to Tailscale with the desktop as exit node: Settings → Network & internet → VPN → Tailscale (gear) → *Always-on VPN* (*Replace*), *Block connections without VPN*; back home, the same with Proton VPN. Over adb, for a stopped profile (applies when it next starts; a running one needs `am stop-user`):
    ```sh
-   adb shell settings put --user <ID> secure always_on_vpn_app com.tailscale.ipn
+   adb shell settings put --user <ID> secure always_on_vpn_app ch.protonvpn.android   # or com.tailscale.ipn
    adb shell settings put --user <ID> secure always_on_vpn_lockdown 1
-   adb shell appops set --user <ID> com.tailscale.ipn ACTIVATE_VPN allow
+   adb shell appops set --user <ID> com.tailscale.ipn ACTIVATE_VPN allow   # once, for Tailscale
    ```
-   Owner cannot be restarted without a reboot: there, turn on *Always-on VPN* and *Block connections without VPN* in Settings → Network & internet → VPN → Tailscale (gear), which applies at once. When the desktop is off, these profiles have no internet until lockdown is turned off and Proton VPN connected (as on the S9).
+   Set 2026-11-27: Proton VPN in 10, 13, 22, 23, 24, 26, 28, 29, 31. Owner has no Proton VPN app and stays on Tailscale (desktop as exit node); when the desktop is off, Owner has no internet until lockdown is turned off.
 2. **Tailscale:** *Get Started* → Settings → Accounts → ⋮ → *Use an alternate server* → `https://headscale.maximilien.leclei.net:8443` → *Add account*. Under lockdown the browser cannot open the login page; the registration ID is read from the activity stack instead (`adb shell dumpsys activity activities | grep -o 'hskey-authreq-[A-Za-z0-9_-]*'`). On the desktop: `sudo headscale auth register --auth-id <id> --user max`, `sudo headscale nodes rename -i <node> phone-<ID>`, `sudo headscale nodes tag -i <node> -t tag:limited`. Then *Exit node* → **desktop** (*Allow LAN access* off).
 3. **Syncthing-Fork:** first run: location *not* granted, local network granted (`pm grant --user <ID> com.github.catfriend1.syncthingfork android.permission.ACCESS_LOCAL_NETWORK`). Behaviour → **Autostart** on. The rest through its REST API (key in Settings → Syncthing Options; `adb forward` to its GUI port): device name `phone-<ID>`, **listen address `tcp://:<22100+ID>`, `quic://:<22100+ID>`** and relays, **GUI address `127.0.0.1:<8400+ID>`**, desktop added at `tcp://100.64.0.1:22000, dynamic`, folder `Syncthing` at `/storage/emulated/<ID>/Syncthing` (send & receive). On the desktop: `phone-<ID>` in `secrets/syncthing_devices.json`, its IP in `TAILNET` of `config/syncthing/syncthing_configure.py` (which dials `phone-<ID>` at port 22100+ID and offers it only the `Syncthing` folder), then `x86-64-setup-syncthing-configure`.
    **Why own ports:** all profiles share the phone's network ports. The first Syncthing to start takes 22000 and 8384; a profile whose config holds the same ports then cannot start Syncthing at all (seen on 10, 13 and 31 while Molly's ran in the background).
@@ -500,16 +501,17 @@ Images and files on the phone: the clipboard holds them as files of Clip Send, w
 
 Not sent back: a profile writing a clip it received is a copy too for Android; the hub ignores that profile's notices from the moment it hands the clip over until 3 s after the profile comes back waiting (once the clip is written), and one copy logged twice is read once. Clip Send never sends a clip it wrote itself (its label is "Clip Send").
 
-Everything travels on the tailnet (port 1765, allowed for `tag:limited` in the ACL), encrypted by WireGuard. Every request carries a token derived from a key shared by the app and the desktop (`x86-64_setup/secrets/clipboard_push_key`), so the other apps of a profile, which can reach the same port, can neither read nor push clips.
+The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on); one on Tailscale can also use the tailnet address, `100.64.0.1`, tried next. HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipsend_tls.crt`), whose SHA-256 the app pins; every request carries a token derived from a key shared by the app and the desktop (`x86-64_setup/secrets/clipboard_push_key`), so neither the internet nor the other apps of a profile, which can reach the same port, can read or push clips.
 
 What you see: after each copy, Android's "Clip Send pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clip Send update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive).
 
 | | |
 |---|---|
-| Installed | Owner and 10, 13, 22, 24, 26, 29, 31 (accessibility service *Clip Send* on). 23 and 28: to do, with their PIN |
+| Installed | Owner and 10, 13, 22, 24, 26, 28, 29, 31 (accessibility service *Clip Send* on). 23: to do, with its PIN |
 | Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash clipsend/build.sh`; signing key in `clipsend/secrets/` (git-ignored, keep it: another key can't update the app) |
 | Install | `adb install -r --user <ID> clipsend/clipsend.apk` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipsend` once one profile has it |
-| Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipsend/.ConfigReceiver --es hosts 100.64.0.1 --ei port 1765 --es key <key>` (`--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
+| Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipsend/.ConfigReceiver --es hosts headscale.maximilien.leclei.net,100.64.0.1 --ei port 1765 --es key <key> --es pin <SHA-256 of the certificate>` (`openssl x509 -in secrets/clipsend_tls.crt -outform der \| sha256sum`; `--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
+| Permissions | `pm grant --user <ID> local.clipsend android.permission.ACCESS_LOCAL_NETWORK` |
 | Turn on | `adb shell settings put --user <ID> secure enabled_accessibility_services local.clipsend/local.clipsend.ClipService` and `... secure accessibility_enabled 1`; Owner also `pm grant --user 0 local.clipsend android.permission.READ_LOGS` |
 | Debug | `--ez debug true` to the same broadcast: logs (tag `ClipSend`) what happens; Owner's watcher then logs every line it reads |
 

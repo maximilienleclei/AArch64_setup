@@ -11,15 +11,24 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.cert.CertificateException;
+import java.security.cert.X509Certificate;
 import java.util.List;
+import java.util.function.Consumer;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocketFactory;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.X509TrustManager;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * The desktop's hub (x86-64_setup, config/clipsend/clipsend_hub.py), on the
- * tailnet, so WireGuard encrypts everything. The token proves a request comes
+ * The desktop's hub (x86-64_setup, config/clipsend/clipsend_hub.py), over
+ * HTTPS with its own certificate, pinned. The token proves a request comes
  * from Clip Send and not from another app of the profile, which can reach the
  * same port.
  */
@@ -42,18 +51,87 @@ final class Hub {
         }
     }
 
-    private static HttpURLConnection open(Context context, String path, int readTimeout) throws IOException {
+    /** The host that answered last: the home network's or the tailnet's address. */
+    private static volatile int current;
+
+    /**
+     * Connected to the first host that answers, starting with the last one
+     * that did: at home the desktop's home address (the phones use Proton
+     * VPN there), away its tailnet address (on Tailscale).
+     */
+    private static HttpURLConnection open(Context context, String path, int readTimeout,
+            Consumer<HttpURLConnection> prepare) throws IOException {
         Config config = Config.load(context);
         String token = config.token();
-        if (token == null || config.hosts.length == 0) {
+        if (token == null || config.hosts.length == 0 || config.pin == null) {
             throw new IOException("not configured");
         }
-        HttpURLConnection connection = (HttpURLConnection) new URL(
-                "http", config.hosts[0], config.port, path).openConnection();
-        connection.setConnectTimeout(5000);
-        connection.setReadTimeout(readTimeout);
-        connection.setRequestProperty("X-Clip-Token", token);
-        return connection;
+        IOException last = null;
+        int start = current;
+        for (int i = 0; i < config.hosts.length; i++) {
+            int index = (start + i) % config.hosts.length;
+            HttpsURLConnection connection = (HttpsURLConnection) new URL(
+                    "https", config.hosts[index], config.port, path).openConnection();
+            connection.setSSLSocketFactory(pinned(config.pin));
+            // The certificate is pinned: its name doesn't matter.
+            connection.setHostnameVerifier((host, session) -> true);
+            connection.setConnectTimeout(3000);
+            connection.setReadTimeout(readTimeout);
+            connection.setRequestProperty("X-Clip-Token", token);
+            if (prepare != null) {
+                prepare.accept(connection);
+            }
+            try {
+                connection.connect();
+                current = index;
+                return connection;
+            } catch (IOException e) {
+                connection.disconnect();
+                if (Config.debug(context)) {
+                    Log.d(ClipService.TAG, config.hosts[index] + ": " + e);
+                }
+                last = e;
+            }
+        }
+        throw last;
+    }
+
+    private static HttpURLConnection open(Context context, String path, int readTimeout) throws IOException {
+        return open(context, path, readTimeout, null);
+    }
+
+    /** Trusts the hub's own certificate only (its SHA-256: Config.pin). */
+    private static SSLSocketFactory pinned(String pin) throws IOException {
+        X509TrustManager trust = new X509TrustManager() {
+            @Override
+            public void checkServerTrusted(X509Certificate[] chain, String auth) throws CertificateException {
+                try {
+                    byte[] digest = MessageDigest.getInstance("SHA-256").digest(chain[0].getEncoded());
+                    if (!MessageDigest.isEqual(digest, Config.fromHex(pin))) {
+                        throw new CertificateException("not the hub's certificate");
+                    }
+                } catch (java.security.NoSuchAlgorithmException e) {
+                    throw new CertificateException(e);
+                }
+            }
+
+            @Override
+            public void checkClientTrusted(X509Certificate[] chain, String auth) throws CertificateException {
+                throw new CertificateException("no clients");
+            }
+
+            @Override
+            public X509Certificate[] getAcceptedIssuers() {
+                return new X509Certificate[0];
+            }
+        };
+        try {
+            SSLContext tls = SSLContext.getInstance("TLS");
+            tls.init(null, new TrustManager[] {trust}, null);
+            return tls.getSocketFactory();
+        } catch (java.security.GeneralSecurityException e) {
+            throw new IOException(e);
+        }
     }
 
     /** {"read": true}, a clip's description, or null when nothing came. */
@@ -91,14 +169,16 @@ final class Hub {
         }
     }
 
-    /** Owner's watcher: profile N copied. */
+    /** The log watcher: profile N of this device copied (0: this one). */
     static void copied(Context context, int user) {
         try {
-            HttpURLConnection connection = open(context, "/copied", 5000);
+            byte[] body = Integer.toString(user).getBytes(StandardCharsets.US_ASCII);
+            String name = Config.load(context).name;
+            HttpURLConnection connection = open(context, "/copied/" + name, 5000, c -> {
+                c.setDoOutput(true);
+                c.setFixedLengthStreamingMode(body.length);
+            });
             try {
-                byte[] body = Integer.toString(user).getBytes(StandardCharsets.US_ASCII);
-                connection.setDoOutput(true);
-                connection.setFixedLengthStreamingMode(body.length);
                 try (OutputStream out = connection.getOutputStream()) {
                     out.write(body);
                 }
@@ -126,13 +206,15 @@ final class Hub {
             throw new IOException("over 1 GB");
         }
         String name = Config.load(context).name;
-        HttpURLConnection connection = open(context, "/clip/" + name, 60_000);
+        String meta = new JSONObject().put("kind", kind).put("items", items).toString();
+        long length = total;
+        HttpURLConnection connection = open(context, "/clip/" + name, 60_000, c -> {
+            c.setDoOutput(true);
+            c.setFixedLengthStreamingMode(length);
+            c.setRequestProperty("Content-Type", "application/octet-stream");
+            c.setRequestProperty("X-Clip-Meta", meta);
+        });
         try {
-            connection.setDoOutput(true);
-            connection.setFixedLengthStreamingMode(total);
-            connection.setRequestProperty("Content-Type", "application/octet-stream");
-            connection.setRequestProperty(
-                    "X-Clip-Meta", new JSONObject().put("kind", kind).put("items", items).toString());
             try (OutputStream out = connection.getOutputStream()) {
                 for (Part part : parts) {
                     try (InputStream in = new FileInputStream(part.file)) {

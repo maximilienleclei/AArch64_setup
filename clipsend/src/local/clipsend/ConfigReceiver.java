@@ -8,14 +8,16 @@ import android.util.Log;
 
 /**
  * adb shell am broadcast --user N -f 0x20 -n local.clipsend/.ConfigReceiver \
- *     --es hosts 100.64.0.1 --ei port 1765 --es key HEX [--es name NAME] [--ez debug true]
- * Any extra left out keeps its value. NAME defaults to phone-<profile ID>.
+ *     --es hosts 192.168.2.12,100.64.0.1 --ei port 1765 --es key HEX --es pin SHA256HEX \
+ *     [--es name NAME] [--ez debug true]
+ * Any extra left out keeps its value. NAME defaults to phone-<profile ID>; PIN
+ * is the SHA-256 of the hub's certificate.
  */
 public class ConfigReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         SharedPreferences.Editor edit = Config.prefs(context).edit();
-        for (String extra : new String[] {"hosts", "key", "name"}) {
+        for (String extra : new String[] {"hosts", "key", "name", "pin"}) {
             if (intent.hasExtra(extra)) {
                 edit.putString(extra, intent.getStringExtra(extra));
             }
