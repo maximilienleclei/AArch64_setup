@@ -24,7 +24,6 @@ Install Obtainium first (manual APK from its GitHub releases). Then import `tv-o
 | Aurora Store | `com.aurora.store` | 4.8.4 | Obtainium: https://auroraoss.com/api/files. Kept to update **Android System WebView** (`com.google.android.webview`): the TV has no Google Play, and Aurora installed and updates it (158.0.8127.92 on 2026-11-26) |
 | Brave | `com.brave.browser` | 1.100.58 | Obtainium: https://github.com/brave/brave-browser (APK `BraveMonoarm.apk`) |
 | Jellyfin (Android TV) | `org.jellyfin.androidtv` | 0.20.0 | Obtainium: https://github.com/jellyfin/jellyfin-androidtv |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | Obtainium: https://f-droid.org/en/packages/org.kde.kdeconnect_tp |
 | Key Mapper | `io.github.sds100.keymapper` | 4.7.2-foss | Obtainium: https://github.com/keymapperorg/KeyMapper (FOSS build) |
 | Material Files | `me.zhanghai.android.files` | 1.7.5 | Obtainium: https://github.com/zhanghai/MaterialFiles |
 | mpv | `is.xyz.mpv` | 2026-09-17-release | Obtainium: https://github.com/mpv-android/mpv-android (CRT shader: section 7) |
@@ -46,9 +45,9 @@ Obtainium refuses Android backups, so the export file is the only copy of its li
 ### Home screen and accessibility
 
 - **Default home app:** ltvL (`com.leanbitlab.ltvL/.MainActivity`). Set it when Android asks after pressing Home, or in Settings → Apps → Default apps.
-- **Accessibility services on** (Settings → System → Accessibility): ltvL (*LauncherAccessibilityService*), Key Mapper, KDE Connect. Via adb:
+- **Accessibility services on** (Settings → System → Accessibility): ltvL (*LauncherAccessibilityService*), Key Mapper, Clip Send. Via adb:
   ```
-  adb shell settings put secure enabled_accessibility_services com.leanbitlab.ltvL/com.leanbitlab.ltvL.LauncherAccessibilityService:io.github.sds100.keymapper/io.github.sds100.keymapper.system.accessibility.MyAccessibilityService:org.kde.kdeconnect_tp/org.kde.kdeconnect.KdeConnectAccessibilityService
+  adb shell settings put secure enabled_accessibility_services com.leanbitlab.ltvL/com.leanbitlab.ltvL.LauncherAccessibilityService:io.github.sds100.keymapper/io.github.sds100.keymapper.system.accessibility.MyAccessibilityService:local.clipsend/local.clipsend.ClipService
   adb shell settings put secure accessibility_enabled 1
   ```
 - **Exempt from battery optimisation:** Termux, Key Mapper, Syncthing-Fork:
@@ -332,9 +331,17 @@ Saves and states sit in the 32-bit RetroArch's own media folder (`Android/media/
 
 Settings → Behaviour → **Autostart: on** (start at boot). It was off until 2026-11-26, so after a TV restart Syncthing stayed stopped until opened by hand. Keep Syncthing-Fork exempt from battery optimisation (section 2). If the desktop was reinstalled, its device ID is new.
 
-### KDE Connect
+### Tailscale and Clip Send (2026-11-27)
 
-Paired with the Pixel 8 and the desktop **(Max: accept the pairing on both devices)**. The desktop accepts only the **clipboard** from the TV (all its other plugins are off for the TV, as for the S9, S10 and tablet): `busctl --user call org.kde.kdeconnect /modules/kdeconnect/devices/<id> org.kde.kdeconnect.device setPluginEnabled sb <plugin> false` for every plugin except `kdeconnect_clipboard`. Copies made on any device reach the TV through the desktop's clipboard relay.
+The TV is on the desktop's tailnet as **`tv`** (`100.64.0.17`, `tag:limited`): Tailscale (the same APK as the phones, from the Pixel) is the always-on VPN with *Block connections without VPN*, the desktop as exit node, so its internet leaves through the desktop's Proton VPN. Set over adb (`settings put secure always_on_vpn_app com.tailscale.ipn`, `always_on_vpn_lockdown 1`, `appops set com.tailscale.ipn ACTIVATE_VPN allow`, then a restart); the login (Settings → Accounts → ⋮ → *Use an alternate server* → `https://headscale.maximilien.leclei.net:8443`) shows a QR code, whose link is in `adb logcat` (`/register/hskey-authreq-…`) for `sudo headscale auth register`. Tailscale reaches the desktop directly over the home Wi-Fi.
+
+The lockdown blocks the home network, so everything reaches the desktop at its tailnet address: Jellyfin's server is `http://100.64.0.1:8096` (picked from *Discovered servers*, which kept the login), and the desktop dials the TV's Syncthing at `tcp://100.64.0.17:22000` (`TAILNET` in x86-64_setup's `config/syncthing/syncthing_configure.py`).
+
+**Clip Send** (`clipsend/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart.
+
+### KDE Connect (removed)
+
+KDE Connect was removed on 2026-11-27: Clip Send (above) replaces its clipboard sharing.
 
 ### Not captured here
 

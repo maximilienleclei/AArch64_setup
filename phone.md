@@ -59,11 +59,11 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 
 | # | Profile | Apps installed by you |
 |---|---|---|
-| 0 | Owner | 4 |
-| 10 | Academia | 11 |
+| 0 | Owner | 3 |
+| 10 | Academia | 10 |
 | 11 | Valve | 6 |
 | 12 | Hisense | 3 |
-| 13 | Discord | 8 |
+| 13 | Discord | 7 |
 | 14 | Communauto | 5 |
 | 15 | Taxi/Courrier | 11 |
 | 16 | Alibaba | 4 |
@@ -72,16 +72,16 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 | 19 | Anthropic | 4 |
 | 20 | 20 | 1 |
 | 21 | Tailscale | 9 |
-| 22 | Molly | 10 |
-| 23 | Brave | 8 |
-| 24 | ByteDance | 8 |
+| 22 | Molly | 9 |
+| 23 | Brave | 7 |
+| 24 | ByteDance | 7 |
 | 25 | 25 | 1 |
-| 26 | Reddit | 7 |
+| 26 | Reddit | 6 |
 | 27 | Google | 22 |
-| 28 | Proton | 14 |
-| 29 | Meta | 15 |
+| 28 | Proton | 13 |
+| 29 | Meta | 14 |
 | 30 | D-BOX | 10 |
-| 31 | Tencent | 11 |
+| 31 | Tencent | 10 |
 | 32 | Banking | 6 |
 | 33 | 33 | 0 |
 
@@ -94,7 +94,6 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | App | Package | Version | Source |
 |---|---|---|---|
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 
@@ -106,7 +105,6 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Duo Mobile | `com.duosecurity.duomobile` | 4.122.0 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Nextcloud | `com.nextcloud.client` | 35.0.0 | Aurora Store |
 | Outlook | `com.microsoft.office.outlook` | 5.2638.0 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -141,7 +139,6 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Discord | `com.discord` | 347.12 - Stable | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
@@ -237,7 +234,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Molly (Signal fork) | `im.molly.app` | v8.19.2-4 | Accrescent |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
@@ -249,7 +245,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 |---|---|---|---|
 | Brave | `com.brave.browser` | 1.97.59 | Obtainium |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -262,7 +257,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Mobile Legends | `com.mobile.legends` | 2.2.16.12322 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
@@ -283,7 +277,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Reddit | `com.reddit.frontpage` | 2026.38.0 | Aurora Store |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
@@ -322,7 +315,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 |---|---|---|---|
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton Calendar | `me.proton.android.calendar` | 2.34.1 | Obtainium |
 | Proton Drive | `me.proton.android.drive` | 3.3.1 | Obtainium |
@@ -345,7 +337,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Instagram | `com.instagram.android` | 449.0.0.52.84 | Aurora Store |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | Messenger | `com.facebook.orca` | 580.0.0.49.91 | Aurora Store |
 | Meta AI / Meta View | `com.facebook.stella` | 290.1.0.42.163 | Aurora Store |
 | Meta Quest (Horizon) | `com.oculus.twilight` | 391.0.0.20.229 | Aurora Store |
@@ -379,7 +370,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | manual APK (F-Droid) |
 | League of Legends (Riot Mobile) | `com.riotgames.mobile.leagueconnect` | 5.8.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
@@ -409,7 +399,6 @@ _No apps installed beyond the system ones._
 - **Obtainium**: Acode, Artemis (Moonlight fork), Brave, HeliBoard, Jellyfin, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale, mpv
 - **Play Store**: Chargemap, Chrome, Gboard, Gemini, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, RedNote (Xiaohongshu), Waze, YouTube, YouTube Music
 - **manual APK**: Aurora Store, Obtainium
-- **manual APK (F-Droid)**: KDE Connect
 - **built here** (`clipsend/`): Clip Send
 
 ## Syncthing-Fork (profile 21 Tailscale)
@@ -436,15 +425,15 @@ Set up on 2026-11-26 (it used to live in the Dropbox profile, now emptied). The 
 
 Profile 21 may **not run in the background** (see the permissions table), so Syncthing only syncs while this profile is in front. While this profile's active VPN is Proton VPN, the connection to the desktop goes through a public relay (slow); it is direct once the profile uses Tailscale (Headscale) instead.
 
-## Tailscale, Syncthing and KDE Connect in ten profiles (phone-<ID>)
+## Tailscale, Syncthing and Clip Send in ten profiles (phone-<ID>)
 
 Profiles **0 Owner, 10 Academia, 13 Discord, 22 Molly, 23 Brave, 24 ByteDance, 26 Reddit, 28 Proton, 29 Meta, 31 Tencent** get the same setup as the S9, S10 and tablet, without RetroArch: Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, and KDE Connect (clipboard only). The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every paired device (including the other profiles, the S9, S10, tablet and TV).
 
-Each profile is its own device everywhere, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): Headscale node, Syncthing device, KDE Connect device. (Profile 21 stays `phone` in Syncthing.)
+Each profile is its own device everywhere, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): Headscale node, Syncthing device, Clip Send device (its certificate). (Profile 21 stays `phone` in Syncthing.)
 
 **Done over adb on 2026-11-26:**
 ```sh
-# KDE Connect was on no profile: F-Droid APK (same source as the other devices)
+# KDE Connect (since removed) was on no profile: F-Droid APK
 adb install --user 0 org.kde.kdeconnect_tp_13703.apk
 P="0 10 13 22 23 24 26 28 29 31"
 for u in $P; do for p in org.kde.kdeconnect_tp com.tailscale.ipn com.github.catfriend1.syncthingfork; do
@@ -459,8 +448,6 @@ for u in $P; do
   adb shell pm grant --user $u com.tailscale.ipn android.permission.POST_NOTIFICATIONS
 done
 ```
-KDE Connect is not yet tracked by Obtainium: **(Max)** add it in profile 21's Obtainium (F-Droid source, as on the S9) so updates come from there.
-
 **Per profile (done over adb and the desktop on 2026-11-26 for 0, 10, 13, 22, 24, 26, 29, 31; 23 and 28 need their PIN):**
 
 | Profile | Headscale node | Tailnet IP | Syncthing listen / GUI port |
@@ -484,7 +471,7 @@ KDE Connect is not yet tracked by Obtainium: **(Max)** add it in profile 21's Ob
 2. **Tailscale:** *Get Started* → Settings → Accounts → ⋮ → *Use an alternate server* → `https://headscale.maximilien.leclei.net:8443` → *Add account*. Under lockdown the browser cannot open the login page; the registration ID is read from the activity stack instead (`adb shell dumpsys activity activities | grep -o 'hskey-authreq-[A-Za-z0-9_-]*'`). On the desktop: `sudo headscale auth register --auth-id <id> --user max`, `sudo headscale nodes rename -i <node> phone-<ID>`, `sudo headscale nodes tag -i <node> -t tag:limited`. Then *Exit node* → **desktop** (*Allow LAN access* off).
 3. **Syncthing-Fork:** first run: location *not* granted, local network granted (`pm grant --user <ID> com.github.catfriend1.syncthingfork android.permission.ACCESS_LOCAL_NETWORK`). Behaviour → **Autostart** on. The rest through its REST API (key in Settings → Syncthing Options; `adb forward` to its GUI port): device name `phone-<ID>`, **listen address `tcp://:<22100+ID>`, `quic://:<22100+ID>`** and relays, **GUI address `127.0.0.1:<8400+ID>`**, desktop added at `tcp://100.64.0.1:22000, dynamic`, folder `Syncthing` at `/storage/emulated/<ID>/Syncthing` (send & receive). On the desktop: `phone-<ID>` in `secrets/syncthing_devices.json`, its IP in `TAILNET` of `config/syncthing/syncthing_configure.py` (which dials `phone-<ID>` at port 22100+ID and offers it only the `Syncthing` folder), then `x86-64-setup-syncthing-configure`.
    **Why own ports:** all profiles share the phone's network ports. The first Syncthing to start takes 22000 and 8384; a profile whose config holds the same ports then cannot start Syncthing at all (seen on 10, 13 and 31 while Molly's ran in the background).
-4. **KDE Connect:** Settings → *Device name* `phone-<ID>`; *Add devices by IP* `100.64.0.1`; desktop → *Request pairing*; on the desktop `kdeconnect-cli -d <id> --pair`, then every plugin off except `kdeconnect_clipboard` (same set as the S9). KDE Connect picks the next free port in 1714–1764 by itself.
+4. **KDE Connect:** set up here at first (clipboard only), removed on 2026-11-27 from every profile: Clip Send replaces it.
 
 **Clipboard: Clip Send** (the app in `clipsend/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect can't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped). KDE Connect's clipboard is therefore off for the `phone-<ID>` devices (on the desktop: `setPluginEnabled kdeconnect_clipboard false`), and `READ_LOGS` revoked from it in every profile but Owner. KDE Connect keeps the clipboard of the tablet, S9, S10, TV and computers (text only).
 
@@ -494,7 +481,7 @@ How it works, the desktop being the hub (`x86-64-setup-clipsend`, x86-64_setup `
 2. Clip Send in **Owner** reads the log (it may: the prompt shows there) and tells the hub "profile N copied". It runs as a foreground service ("Sending the other profiles' copies"), because Android runs accessibility services only in the profile on screen.
 3. Clip Send in profile N waits on the hub, which answers "read": an invisible window comes to the front for a moment (the only way Android lets an app read the clipboard), and the clip goes to the hub.
 4. The hub makes it the current clip: on the desktop clipboard, and for every other profile, which downloads it and writes it to its own clipboard (allowed from the background). A profile not running gets it when opened, once Clip Send connects (a few seconds).
-5. A copy on the desktop (or one KDE Connect brings in) becomes the current clip the same way.
+5. A copy on the desktop, or on another computer or device, becomes the current clip the same way.
 6. Ten minutes after a copy (files: an hour), the hub replaces it with a single space everywhere, so a copy (a password) does not linger: copy again right before pasting if more time passed.
 
 Images and files on the phone: the clipboard holds them as files of Clip Send, which pasting apps read (most messengers paste images; fewer paste other files). **Attach / Choose file → Clip Send** (the file picker's side menu) shows the last copied image or files, which works in every app. Android file managers don't put files on the clipboard: to copy a file, photo or anything else from an app, **Share → Copy everywhere**. On the desktop, files paste where Dolphin's own do (Dolphin, chat apps) and images paste as PNG, the one image type Chromium-based apps (WhatsApp, Discord) take; so a GIF arrives still, and formatted text arrives plain (wl-copy offers one type at a time). Up to 1 GB per copy.
