@@ -471,6 +471,8 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 
 ## Syncthing-Fork (profile 25 RetroArch)
 
+Profile 25 does not run in the background (since 2026-11-29), so it syncs only while RetroArch is the profile in front: saves made elsewhere arrive when you open it, and its own saves leave before you switch away (give it a moment).
+
 Set up on 2026-11-26 in profile 21 (it used to live in the Dropbox profile, now emptied); moved to 25 on 2026-11-28 with a new device ID (the old profile-21 device was removed from the desktop). The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`, where this phone is `phone`). A new install has a new device ID: put it there and re-run the desktop's `x86-64-setup-syncthing-configure`.
 
 1. Grant it all-files access and notifications, and exempt it from battery optimisation:
