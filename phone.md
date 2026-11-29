@@ -19,7 +19,7 @@ Every profile is set up the same way, in this order:
 
 ### Known bug: profiles above ID 32
 
-Profiles with a user ID **above 32** (here: 33) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why unused profiles (18, 33) are kept and emptied instead of deleted.
+Profiles with a user ID **above 32** (here: 33) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why an unused profile (33) is kept and emptied instead of deleted, and 18 was reused (as Microsoft) rather than recreated.
 
 ## Profile permissions and locks
 
@@ -36,7 +36,7 @@ Read over adb on 2026-11-26 (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_se
 | 15 | Taxi/Courrier | none | – | no | no |
 | 16 | Alibaba | none | – | no | no |
 | 17 | rednote | none | – | no | no |
-| 18 | 18 | none | – | no | no |
+| 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
 | 20 | Tailscale | none | – | no | no |
 | 21 | Jellyfin | none | – | no | no |
@@ -61,29 +61,29 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 |---|---|---|
 | 0 | Owner | 2 |
 | 10 | Academia | 8 |
-| 11 | Valve | 6 |
-| 12 | Hisense | 3 |
+| 11 | Valve | 7 |
+| 12 | Hisense | 4 |
 | 13 | Discord | 5 |
-| 14 | Communauto | 5 |
-| 15 | Taxi/Courrier | 11 |
-| 16 | Alibaba | 4 |
-| 17 | rednote | 5 |
-| 18 | 18 | 1 |
-| 19 | Anthropic | 4 |
-| 20 | Tailscale | 3 |
-| 21 | Jellyfin | 4 |
+| 14 | Communauto | 6 |
+| 15 | Taxi/Courrier | 12 |
+| 16 | Alibaba | 5 |
+| 17 | rednote | 6 |
+| 18 | Microsoft | 6 |
+| 19 | Anthropic | 5 |
+| 20 | Tailscale | 4 |
+| 21 | Jellyfin | 5 |
 | 22 | Molly | 7 |
-| 23 | Brave | 5 |
+| 23 | Brave | 6 |
 | 24 | ByteDance | 5 |
-| 25 | RetroArch | 4 |
+| 25 | RetroArch | 5 |
 | 26 | Reddit | 4 |
-| 27 | Google | 22 |
+| 27 | Google | 23 |
 | 28 | Proton | 11 |
 | 29 | Meta | 12 |
-| 30 | D-BOX | 10 |
-| 31 | Tencent | 8 |
-| 32 | Banking | 6 |
-| 33 | 33 | 0 |
+| 30 | D-BOX | 11 |
+| 31 | Tencent | 23 |
+| 32 | Banking | 7 |
+| 33 | 33 | 1 |
 
 ## Apps per profile
 
@@ -114,6 +114,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | GameNative | `app.gamenative` | 1.2.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Steam | `com.valvesoftware.android.steam.community` | 3.10.11 | Aurora Store |
@@ -125,6 +126,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | ConnectLife (Hisense) | `com.hisense.juconnect.connectlife` | 2.17.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -143,6 +145,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Communauto | `com.communauto.reservauto` | 2.12.1 | Aurora Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
@@ -154,6 +157,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Bolt | `ee.mtakso.client` | CA.227.1 | Aurora Store |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | DiDi | `com.sdu.didi.psnger` | 8.0.14 | Aurora Store |
 | DoorDash | `com.dd.doordash` | 15.295.4 | Aurora Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
@@ -171,22 +175,29 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | AliExpress | `com.alibaba.aliexpresshd` | 8.180.1 | Aurora Store |
 | Alipay | `com.eg.android.AlipayGphone` | 12.12.16.7200 | Aurora Store |
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 17 – rednote
 
 | App | Package | Version | Source |
 |---|---|---|---|
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Gboard | `com.google.android.inputmethod.latin` | 18.6.3.1002251336-release-arm64-v8a | Play Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | RedNote (Xiaohongshu) | `com.xingin.xhs` | 9.55.1 | Play Store |
 
-### 18 – 18
+### 18 – Microsoft
 
 | App | Package | Version | Source |
 |---|---|---|---|
+| Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Call of Duty: Mobile | `com.activision.callofduty.shooter` | 1.0.60 | Aurora Store |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Hearthstone | `com.blizzard.wtcg.hearthstone` | 37.0.255790 | Aurora Store |
+| LinkedIn | `com.linkedin.android` | 4.1.1276 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 19 – Anthropic
@@ -195,6 +206,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Claude | `com.anthropic.claude` | 1.261002.20 | Aurora Store |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -203,6 +215,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | App | Package | Version | Source |
 |---|---|---|---|
 | Acode | `com.foxdebug.acode` | 1.13.5 | Obtainium |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
 
@@ -224,6 +237,7 @@ On the Headscale tailnet as node **`phone`** (100.64.0.5), tagged `tag:trusted` 
 
 | App | Package | Version | Source |
 |---|---|---|---|
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Jellyfin | `org.jellyfin.mobile` | 2.7.3 | Obtainium |
 | mpv | `is.xyz.mpv` | 2026-09-17 | Obtainium (reinstalled with `adb install --user 21`, `app-default-arm64-v8a-release.apk`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
@@ -258,6 +272,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | App | Package | Version | Source |
 |---|---|---|---|
 | Brave | `com.brave.browser` | 1.97.59 | Obtainium |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
@@ -277,6 +292,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 
 | App | Package | Version | Source |
 |---|---|---|---|
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
@@ -300,6 +316,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | Android Auto | `com.google.android.projection.gearhead` | 17.6.663454-release | GrapheneOS App Store |
 | Chargemap | `com.chargemap_beta.android` | 4.64.5 | Play Store |
 | Chrome | `com.android.chrome` | 156.0.8078.79 | Play Store |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Gboard | `com.google.android.inputmethod.latin` | 18.6.3.1002251336-release-arm64-v8a | Play Store |
 | Gemini | `com.google.android.apps.bard` | 1.0.995038376 | Play Store |
 | Gmail | `com.google.android.gm` | 2026.10.26.1012468012.Release | Play Store |
@@ -330,7 +347,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | Proton Calendar | `me.proton.android.calendar` | 2.34.1 | Obtainium |
 | Proton Drive | `me.proton.android.drive` | 3.3.1 | Obtainium |
 | Proton Lumo | `me.proton.android.lumo` | 2.2.0-nogms | Obtainium |
-| Proton Mail | `ch.protonmail.android` | 7.12.1 | Obtainium |
+| Proton Mail | `ch.protonmail.android` | 7.12.4 | Obtainium |
 | Proton Meet | `proton.android.meet` | 1.2.2 | Obtainium |
 | Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -359,6 +376,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Claude | `com.anthropic.claude` | 1.261002.20 | Aurora Store |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Confluence | `com.atlassian.android.confluence.core` | 5.22.2.6 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Jira | `com.atlassian.android.jira.core` | 2026.19.7 | Aurora Store |
@@ -368,18 +386,35 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | Teams | `com.microsoft.teams` | 1416/1.0.0.2026173602 | Aurora Store |
 | Trello | `com.trello` | 2026.20.3.86722 | Aurora Store |
 
+Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only profile with a VPN where it is off).
+
 ### 31 – Tencent
 
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Boom Beach | `com.supercell.boombeach` | 64.96 | Aurora Store |
+| Brawl Stars | `com.supercell.brawlstars` | 70.888 | Aurora Store |
+| Clash of Clans | `com.supercell.clashofclans` | 19.32.4 | Aurora Store |
+| Clash Royale | `com.supercell.clashroyale` | 160635013 | Aurora Store |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Epic Games Store | `com.epicgames.portal` | 1.7.4 | manual APK |
+| Fall Guys | `com.Mediatonic.FallGuys_client` | 21.3.1 | Epic Games Store |
+| Fortnite | `com.epicgames.fortnite` | 43.11.0-60687381-Android | Epic Games Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
+| Hay Day | `com.supercell.hayday` | 1.73.91 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Honor of Kings | `com.levelinfinite.sgameGlobal` | 12.1.1.9 | Aurora Store |
 | League of Legends (Riot Mobile) | `com.riotgames.mobile.leagueconnect` | 5.8.1 | Aurora Store |
+| Legends of Runeterra | `com.riotgames.legendsofruneterra` | 07.11.015 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| PUBG Mobile | `com.tencent.ig` | 4.7.0 | Aurora Store |
+| Rocket League Sideswipe | `com.Psyonix.RL2D` | 1.12.5 | Epic Games Store |
+| Squad Busters | `com.supercell.squad` | 140415001 | Aurora Store |
+| Teamfight Tactics | `com.riotgames.league.teamfighttactics` | 18.7-6007566 | Aurora Store |
 | WeChat | `com.tencent.mm` | 8.0.72 | Aurora Store |
+| Wild Rift | `com.riotgames.league.wildrift` | 7.3.0.2813 | Aurora Store |
 
 ### 32 – Banking
 
@@ -387,6 +422,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | BMO | `com.bmo.mobile` | 6.34.0 | Aurora Store |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | PayPal | `com.paypal.android.p2pmobile` | 10.20.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | RBC | `com.rbc.mobile.android` | 4.68.1 | Aurora Store |
@@ -394,16 +430,19 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 
 ### 33 – 33
 
-_No apps installed beyond the system ones._
+| App | Package | Version | Source |
+|---|---|---|---|
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 
 ## Apps by source
 
 - **Accrescent**: Accrescent (app store), Molly (Signal fork)
-- **Aurora Store**: AliExpress, Alipay, BMO, Bolt, Claude, Communauto, Confluence, ConnectLife (Hisense), DiDi, Discord, DoorDash, Duo Mobile, Facebook, GameNative, Instagram, Jira, League of Legends (Riot Mobile), Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, Nextcloud, OneNote, Outlook, PayPal, RBC, Reddit, SkipTheDishes, Slack, Steam, Steam Chat, Steam Link, Teams, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wise
+- **Aurora Store**: AliExpress, Alipay, BMO, Bolt, Boom Beach, Brawl Stars, Call of Duty: Mobile, Clash of Clans, Clash Royale, Claude, Communauto, Confluence, ConnectLife (Hisense), DiDi, Discord, DoorDash, Duo Mobile, Facebook, GameNative, Hay Day, Hearthstone, Honor of Kings, Instagram, Jira, League of Legends (Riot Mobile), Legends of Runeterra, LinkedIn, Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, Nextcloud, OneNote, Outlook, PayPal, PUBG Mobile, RBC, Reddit, SkipTheDishes, Slack, Squad Busters, Steam, Steam Chat, Steam Link, Teams, Teamfight Tactics, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wild Rift, Wise
+- **Epic Games Store**: Fall Guys, Fortnite, Rocket League Sideswipe
 - **GrapheneOS App Store**: Android Auto, Google Play Store, Google Play services (sandboxed)
 - **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, mpv, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale
 - **Play Store**: Chargemap, Chrome, Gboard, Gemini, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, RedNote (Xiaohongshu), Waze, YouTube, YouTube Music
-- **manual APK**: Aurora Store, Obtainium
+- **manual APK**: Aurora Store, Epic Games Store, Obtainium
 - **built here** (`clipsend/`): Clip Send
 
 ## Syncthing-Fork (profile 25 RetroArch)
@@ -430,9 +469,9 @@ Set up on 2026-11-26 in profile 21 (it used to live in the Dropbox profile, now 
 
 Profile 25 **runs in the background** (see the permissions table), on purpose, so Syncthing syncs while another profile is in front. Its always-on VPN is Proton VPN with *Block connections without VPN*; it dials the desktop at its public address, `tcp://headscale.maximilien.leclei.net:22000`.
 
-## Clip Send in ten profiles (phone-<ID>)
+## Clip Send in every profile (phone-<ID>)
 
-Profiles **0 Owner, 10 Academia, 13 Discord, 22 Molly, 23 Brave, 24 ByteDance, 26 Reddit, 28 Proton, 29 Meta, 31 Tencent** share the clipboard through Clip Send. The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every device (including the other profiles, the S9, S10, tablet and TV). They first (2026-11-26) also got the S9's setup without RetroArch (Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, KDE Connect); all of it is removed since.
+**Every profile** shares the clipboard through Clip Send: 0 Owner, 10, 13, 22, 24, 26, 28, 29 and 31 since 2026-11-26, all the others since 2026-11-29. The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every device (including the other profiles, the S9, S10, tablet and TV). They first (2026-11-26) also got the S9's setup without RetroArch (Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, KDE Connect); all of it is removed since.
 
 Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): its Clip Send device name (its certificate, and its line in the hub's devices file). Their Headscale nodes (`phone-0`, `phone-10`, `phone-13`, `phone-22`, `phone-24`, `phone-26`, `phone-28`, `phone-29`, `phone-31`) were deleted on 2026-11-28. (Profile 25 is `phone` in Syncthing.)
 
@@ -460,13 +499,13 @@ Images and files on the phone: the clipboard holds them as files of Clip Send, w
 
 Not sent back: a profile writing a clip it received is a copy too for Android; the hub ignores that profile's notices from the moment it hands the clip over until 3 s after the profile comes back waiting (once the clip is written), and one copy logged twice is read once. Clip Send never sends a clip it wrote itself (its label is "Clip Send").
 
-The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). Profiles configured before 2026-11-28 still list the tailnet address `100.64.0.1` after it as a fallback; it no longer answers. Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipsend_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/config/clipsend/clipsend_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipsend_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clip Send/devices` on the desktop (one name per line, `#` comments allowed; `clipsend_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
+The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). The tailnet fallback address `100.64.0.1`, which the first profiles also listed, was removed from all of them on 2026-11-29. Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipsend_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/config/clipsend/clipsend_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipsend_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clip Send/devices` on the desktop (one name per line, `#` comments allowed; `clipsend_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
 
 What you see: after each copy, Android's "Clip Send pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clip Send update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive).
 
 | | |
 |---|---|
-| Installed | Owner and 10, 13, 22, 24, 26, 28, 29, 31 (accessibility service *Clip Send* on). 23: to do, with its PIN |
+| Installed | every profile, 0 and 10–33 (accessibility service *Clip Send* on) |
 | Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash clipsend/build.sh`; signing key in `clipsend/secrets/` (git-ignored, keep it: another key can't update the app) |
 | Install | `adb install -r --user <ID> clipsend/clipsend.apk` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipsend` once one profile has it |
 | Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipsend/.ConfigReceiver --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key <key> --es pin <SHA-256 of the certificate> --es client "$(config/clipsend/clipsend_device_cert.sh phone-<ID>)"` (`openssl x509 -in secrets/clipsend_tls.crt -outform der \| sha256sum`; `--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
@@ -488,10 +527,11 @@ Checked 2026-11-25 over adb (system packages only, profile by profile). Graphene
 - Owner: `com.android.privatespace` not installed (Private Space unused).
 
 **Choices to redo:**
-- AOSP keyboard (`com.android.inputmethod.latin`) **disabled** in the profiles that use HeliBoard or Gboard instead: 10 Academia, 13 Discord, 17 rednote, 19 Anthropic, 22 Molly, 23 Brave, 27 Google, 28 Proton, 29 Meta, 30 D-BOX, 31 Tencent. Do it after the replacement keyboard is installed and selected:
+- AOSP keyboard (`com.android.inputmethod.latin`) **disabled** in the profiles that use HeliBoard or Gboard instead: 10 Academia, 13 Discord, 19 Anthropic, 22 Molly, 23 Brave, 27 Google, 28 Proton, 29 Meta, 30 D-BOX, 31 Tencent. Do it after the replacement keyboard is installed and selected:
   ```sh
-  for u in 10 13 17 19 22 23 27 28 29 30 31; do adb shell pm disable-user --user $u com.android.inputmethod.latin; done
+  for u in 10 13 19 22 23 27 28 29 30 31; do adb shell pm disable-user --user $u com.android.inputmethod.latin; done
   ```
+  17 rednote has Gboard but keeps the AOSP keyboard enabled.
 - `app.grapheneos.gmscompat.config` **disabled** in 30 D-BOX:
   ```sh
   adb shell pm disable-user --user 30 app.grapheneos.gmscompat.config

@@ -21,7 +21,7 @@ Install Obtainium first (manual APK from its GitHub releases). Then import `tv-o
 | App | Package | Version (2026-11-25) | Source |
 |---|---|---|---|
 | Obtainium | `dev.imranr.obtainium` | 1.7.5 | https://github.com/ImranR98/Obtainium (manual APK the first time, then tracks itself) |
-| Aurora Store | `com.aurora.store` | 4.8.4 | Obtainium: https://auroraoss.com/api/files. Kept to update **Android System WebView** (`com.google.android.webview`): the TV has no Google Play, and Aurora installed and updates it (158.0.8127.92 on 2026-11-26) |
+| Aurora Store | `com.aurora.store` | 4.8.5 | Obtainium: https://auroraoss.com/api/files. Kept to update **Android System WebView** (`com.google.android.webview`): the TV has no Google Play, and Aurora installed and updates it (158.0.8127.92 on 2026-11-26) |
 | Brave | `com.brave.browser` | 1.100.58 | Obtainium: https://github.com/brave/brave-browser (APK `BraveMonoarm.apk`) |
 | Jellyfin (Android TV) | `org.jellyfin.androidtv` | 0.20.0 | Obtainium: https://github.com/jellyfin/jellyfin-androidtv |
 | Key Mapper | `io.github.sds100.keymapper` | 4.7.2-foss | Obtainium: https://github.com/keymapperorg/KeyMapper (FOSS build) |
@@ -37,6 +37,7 @@ Install Obtainium first (manual APK from its GitHub releases). Then import `tv-o
 | TiviMate | `ar.tvplayer.tv` | 5.3.3 | manual APK |
 | 爱壹帆 (iyf) | `tv.ifvod.classic` | 2.4.5 | manual APK |
 | ltvL launcher | `com.leanbitlab.ltvL` | 2026.08.10 | manual APK |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`), `adb install`; section 7, *Clip Send* |
 
 Obtainium refuses Android backups, so the export file is the only copy of its list: after adding or removing an Obtainium app on the TV, export again (Obtainium → Settings → Export, saved to `Download/Obtainium/`) and replace `tv-obtainium.json`.
 
@@ -50,6 +51,17 @@ Obtainium refuses Android backups, so the export file is the only copy of its li
   adb shell settings put secure enabled_accessibility_services com.leanbitlab.ltvL/com.leanbitlab.ltvL.LauncherAccessibilityService:io.github.sds100.keymapper/io.github.sds100.keymapper.system.accessibility.MyAccessibilityService:local.clipsend/local.clipsend.ClipService
   adb shell settings put secure accessibility_enabled 1
   ```
+- **Permissions granted over adb:**
+  ```
+  adb shell pm grant io.github.sds100.keymapper android.permission.WRITE_SECURE_SETTINGS
+  adb shell pm grant local.clipsend android.permission.READ_LOGS
+  adb shell appops set com.leanbitlab.ltvL GET_USAGE_STATS allow
+  for p in com.retroarch me.zhanghai.android.files com.aurora.store com.github.catfriend1.syncthingfork; do adb shell appops set $p MANAGE_EXTERNAL_STORAGE allow; done
+  ```
+  (Termux's `READ_LOGS`: section 6.)
+- **Screensaver:** Jellyfin's (`settings put secure screensaver_components org.jellyfin.androidtv/org.jellyfin.androidtv.integration.dream.LibraryDreamService`, `screensaver_enabled 1`, `screensaver_activate_on_sleep 1`). ltvL's back button opens it (section 7).
+- **Timeouts:** screen off after 10 min (`system screen_off_timeout 600000`); sleep and attentive timeouts 24 h (`secure sleep_timeout 86400000`, `secure attentive_timeout 86400000`).
+- **Names and inputs:** device and Bluetooth name `tv`; HDMI 4 labelled **PC** (Settings → Channels & Inputs → External inputs); locale `en-CA`, time zone `America/Toronto`; backup off.
 - **Exempt from battery optimisation:** Termux, Key Mapper, Syncthing-Fork:
   ```
   adb shell dumpsys deviceidle whitelist +com.termux
@@ -145,7 +157,7 @@ for p in \
 
 To bring one back: `adb shell cmd package install-existing <package>` (or `pm enable <package>` for a disabled one).
 
-Note: this removes Google entirely (Play Store, Play services, Google TV launcher, YouTube, Assistant). Apps come from Obtainium and Aurora Store instead, and the home screen is ltvL. Do this after setting ltvL as home, or the TV has no launcher.
+Note: this removes almost all of Google (Play Store, Play services, Google TV launcher, YouTube, Assistant). Kept: Gboard (`com.google.android.inputmethod.latin`, the only keyboard), Android System WebView (updated through Aurora), the Android TV remote service (`com.google.android.tv.remote.service`, used by phone remote apps), the package installer and permission controller. Apps come from Obtainium and Aurora Store instead, and the home screen is ltvL. Do this after setting ltvL as home, or the TV has no launcher.
 
 ### Sound (Settings → Display & Sound → Audio output)
 
@@ -269,7 +281,7 @@ Pitfall: `pkill -f retroarch-game-mode` inside `adb shell '…'` kills the adb s
 
 ### Jellyfin (Android TV)
 
-- Server: the desktop, `http://<desktop IP>:8096`, user `max` **(Max: password)**.
+- Server: `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (section 7, *Clip Send*, for how it was typed), user `max` **(Max: password)**.
 - Settings → Playback → Advanced playback preferences:
 
 | Setting | Value |
@@ -326,15 +338,26 @@ The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthin
 
 The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clip Send replaces it.
 
+`saves` and `states` each have a `.stignore` (device-local, not synced) with one rule, `(?d).nomedia`, so the `.nomedia` files never conflict between devices. Versioning keeps old copies in each folder's `.stversions`.
+
 Saves and states sit in the 32-bit RetroArch's own media folder (`Android/media/com.retroarch/…`), not in `/storage/emulated/0/RetroArch` like on the phones and the tablet.
 
 Settings → Behaviour → **Autostart: on** (start at boot). It was off until 2026-11-26, so after a TV restart Syncthing stayed stopped until opened by hand. Keep Syncthing-Fork exempt from battery optimisation (section 2). If the desktop was reinstalled, its device ID is new.
 
 ### Clip Send (2026-11-27)
 
-The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (2026-11-28; Tailscale was uninstalled then and its Headscale node `tv` deleted), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen), Clip Send as before.
+The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (2026-11-28; Tailscale was uninstalled then and its Headscale node `tv` deleted), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home it connects over the LAN, 192.168.2.12, which Proton's *Allow LAN connections* permits), Clip Send at `headscale.maximilien.leclei.net:1765`.
 
-**Clip Send** (`clipsend/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart.
+**Clip Send** (`clipsend/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart. Set up as on the S9, from this folder (`X=../x86-64_setup`):
+```sh
+adb install -r clipsend/clipsend.apk
+adb shell pm grant local.clipsend android.permission.READ_LOGS
+adb shell am broadcast -f 0x20 -n local.clipsend/.ConfigReceiver --es name tv \
+    --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key "$(cat $X/secrets/clipboard_push_key)" \
+    --es pin "$(openssl x509 -in $X/secrets/clipsend_tls.crt -outform der | sha256sum | cut -d' ' -f1)" \
+    --es client "$(cd $X && bash config/clipsend/clipsend_device_cert.sh tv)"
+```
+Its accessibility service is in the list of section 2.
 
 ### ltvL launcher (home screen)
 
@@ -362,6 +385,12 @@ Mappings as of 2026-11-28, saved next to this file as `tv-keymapper.zip` (Key Ma
 | Scan code 490 | 196 / 490 | nothing (the button is blocked) |
 | Fn+Right Shift | 196 / 485 | Open TizenTube |
 | Button Mode | 110 / 317 | Open RetroArch |
+
+### RetroArch
+
+Config: `/sdcard/Android/data/com.retroarch/files/retroarch.cfg`. Set in it (Settings menus): video driver `vulkan`, menu `ozone`, *Swap OK/Cancel* on, `input_menu_toggle_gamepad_combo = 6`, auto save and auto load of states on, saves and states sorted into per-core folders, `aspect_ratio_index = 22`, audio `aaudio`, shaders on; core updater on the nightly `armeabi-v7a` buildbot. Global shader preset `RetroArch/config/global.slangp`: *crt-guest-philips-27ps55-syboxez* (from the online updater's slang shaders), warpX 0.03, warpY 0.04, the same look as mpv.
+
+Cores (Online Updater → Core Downloader): Azahar, Beetle PSX HW, Dolphin, Flycast, Gambatte, Gearsystem, Genesis Plus GX, MAME, melonDS, Mesen, mGBA, Mupen64Plus-Next, PPSSPP, SameBoy.
 
 ### KDE Connect (removed)
 

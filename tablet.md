@@ -24,8 +24,9 @@ Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium),
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium: https://github.com/researchxxl/syncthing-android |
 | PipePipe (YouTube without ads, SponsorBlock built in) | `InfinityLoop1309.NewPipeEnhanced` | 5.6.0 | Obtainium: https://github.com/InfinityLoop1308/PipePipe (APK filter `arm64-v8a`; betas are GitHub pre-releases, which Obtainium skips) |
 | TiviMate | `ar.tvplayer.tv` | 5.3.3 | manual APK; enabled again on 2026-11-26 (Settings → Apps → TiviMate → Enable: adb may not change Samsung's *disabled until used* state) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`), `adb install`; setup below (*Clip Send*) |
 
-On 2026-11-26 the tablet was aligned with the S9 and S10: Proton Mail, Calendar, Drive, Pass and Meet, Signal, Aurora Store and Rain were removed (HeliBoard was reinstalled, with default settings). Its WebView is Samsung's own (`com.google.android.webview`, no installer) and updates with One UI, not through Aurora.
+On 2026-11-26 the tablet was aligned with the S9 and S10: Proton Mail, Calendar, Drive, Pass and Meet, Signal, Aurora Store and Rain were removed (HeliBoard was reinstalled, with default settings). Its WebView (`com.google.android.webview`) is the system copy 140.0.7339.207 with an update to **157.0.8103.52** installed by Aurora on 2026-11-26, before Aurora was removed: nothing updates it now, and a reset goes back to 140.
 
 Samsung also installed three language packs itself (Bixby on-device English and French, English↔French translation); nothing to do for them.
 
@@ -35,7 +36,7 @@ Artemis was removed on 2026-11-26 (it could control the desktop through Apollo, 
 
 ## 2. Removed and disabled system apps (bloat)
 
-Removed with `pm uninstall --user 0` (84 packages): all of Google (Play Store, Play services, Chrome, Gmail, Maps, YouTube, Gemini, Assistant, Messages, Meet…), Microsoft (OneDrive, Link to Windows), Samsung Cloud/Account/Pass, Bixby, Secure Folder, Smart Switch, AR Emoji, Routines, Kids and Parental care, and others. They stay in the system image, so a reset or a One UI update can bring them back; re-run this.
+Removed with `pm uninstall --user 0` (84 packages): all of Google (Play Store, Play services, Chrome, Gmail, Maps, YouTube, Gemini, Assistant, Messages, Meet…), Microsoft (OneDrive, Link to Windows), Samsung Cloud and Pass (Samsung Account, `com.osp.app.signin`, is kept, with no account signed in), Bixby, Secure Folder, Smart Switch, AR Emoji, Routines, Kids and Parental care, and others. They stay in the system image, so a reset or a One UI update can bring them back; re-run this.
 
 ```sh
 for p in \
@@ -126,14 +127,13 @@ for p in \
 ; do adb shell pm uninstall --user 0 "$p"; done
 ```
 
-Disabled with `pm disable-user --user 0` (7 packages; includes Samsung's Camera, Messages and Keyboard):
+Disabled with `pm disable-user --user 0` (6 packages; includes Samsung's Messages and Keyboard). Samsung's Camera (`com.sec.android.app.camera`) is **enabled** (checked 2026-11-29); Samsung's *auto-disable unused apps* turns it, or TiviMate, off again after a while, so re-enable either in Settings → Apps if that happens:
 
 ```sh
 for p in \
   com.samsung.android.honeyboard \
   com.samsung.android.knox.zt.framework \
   com.samsung.android.messaging \
-  com.sec.android.app.camera \
   com.sec.android.app.vepreload \
   com.sec.android.daemonapp \
   com.sec.android.emergencylauncher \
@@ -147,12 +147,22 @@ Removing Google before setup finishes can break the setup wizard: finish setup f
 | Setting | Value |
 |---|---|
 | Home app | One UI Home (`com.sec.android.app.launcher`) |
-| Keyboard | **HeliBoard** (`helium314.keyboard/.latin.LatinIME`), the only one enabled; the built-in Samsung Keyboard (`com.samsung.android.honeyboard`) is disabled (section 2). `adb shell ime set helium314.keyboard/.latin.LatinIME` |
+| Default browser | Brave (`adb shell cmd role add-role-holder android.app.role.BROWSER com.brave.browser`); Brave and Obtainium may install apps |
+| Keyboard | **HeliBoard** (`helium314.keyboard/.latin.LatinIME`), the only one active; the built-in Samsung Keyboard (`com.samsung.android.honeyboard`) is disabled (section 2), though `enabled_input_methods` still lists it. `adb shell ime set helium314.keyboard/.latin.LatinIME` |
 | Always-on VPN | **Proton VPN**, *Block connections without VPN* **on**, at home and away; **Tailscale uninstalled** (2026-11-28): nothing here depends on the desktop for internet. The desktop is reached through the internet like any other place: Clip Send (`headscale.maximilien.leclei.net:1765`), Syncthing (`tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses) and Jellyfin (`https://jellyfin.maximilien.leclei.net:8920/<secret path>`, x86-64_setup's `secrets/jellyfin_path`; signed in as `max` with Quick Connect, approved from the desktop). Over adb: `settings put secure always_on_vpn_app ch.protonvpn.android`, `always_on_vpn_lockdown 1`, applied at the next restart (uninstalling the VPN app that was always-on clears both: set them after) |
 | Screen lock | Swipe (no PIN or password, since 2026-11-26): storage unlocks at boot, so the always-on VPN is up right after a restart. Anyone holding the tablet can use it; Artemis was removed for this reason |
 | Screen timeout | 30 seconds |
 | Adaptive brightness | Off |
 | Auto-rotate | On |
+| Device and Bluetooth name | `tablet` |
+| Dark mode | On |
+| Eye comfort shield | Custom schedule, 19:00–07:00 |
+| Navigation | Gestures |
+| Location, Wi-Fi and Bluetooth scanning | Off |
+| Touch sounds | Off |
+| Battery protection | On (stops at 80 %) |
+| Language | English (Canada), `en-CA` |
+| Quick settings | Wireless debugging first, then Proton VPN *Quick connect* and Syncthing tiles |
 | Developer options / USB debugging | On |
 | Battery optimisation exemptions | Jellyfin, Syncthing-Fork |
 
@@ -176,13 +186,17 @@ The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Cl
 
 If the desktop was reinstalled, its device ID is new: replace it here.
 
-The desktop device's **Addresses**: `tcp://headscale.maximilien.leclei.net:22000` (the desktop's public address) first; the old tailnet address `100.64.0.1` no longer works.
+The desktop device's **Addresses**: `tcp://headscale.maximilien.leclei.net:22000` (the desktop's public address) first; the old tailnet address `100.64.0.1` no longer works (remove it if it is still listed: Edit Device → Addresses; the S9 and S10 had it until 2026-11-29).
+
+`RetroArch/saves` and `RetroArch/states` each have a `.stignore` (device-local, not synced) with one rule, `(?d).nomedia`, so the `.nomedia` files never conflict between devices.
 
 In Syncthing-Fork → Settings → Behaviour, turn **Autostart** on so it starts at boot (it was off on the TV, where Syncthing then stayed stopped after every restart).
 
 ### RetroArch
 
 Its folder is `/storage/emulated/0/RetroArch`. Saves and states come back through Syncthing; the rest (config, playlists, cheats) does not. Grant it *Files and media* access.
+
+A global shader preset, `/storage/emulated/0/RetroArch/config/global.slangp` (2026-11-08), loads the CRT shader *crt-guest-philips-27ps55-syboxez* (warpX 0.03, warpY 0.04, as mpv). It references `/data/user/0/com.retroarch/shaders/…`, the 32-bit app's folder, not this app's (`com.retroarch.aarch64`): re-save it from RetroArch (Quick Menu → Shaders → Save → Global Preset) if the shader doesn't load.
 
 ## 5. Not captured here
 
@@ -227,6 +241,20 @@ Same settings on the S9, S10 and tablet (2026-11-26); everything else at HeliBoa
 
 To copy them to another device: HeliBoard → Settings → Advanced → *Backup and restore* → Backup on a configured device, then Restore on the new one. The backup also holds HeliBoard's **clipboard history**: empty its `CLIPBOARD` table (`heliboard.db` inside the zip) before restoring it elsewhere.
 
-### KDE Connect (removed)
+### Clip Send (clipboard: text, images, files)
 
-KDE Connect was removed on 2026-11-27: Clip Send (above) shares the clipboard, text, images and files, with the desktop and every other device.
+Clip Send (`clipsend/`, built here) shares the clipboard with the desktop and every other device through the desktop's hub, as on the Pixel (`phone.md`, *Clipboard: Clip Send*). Device name `tablet`: the hub accepts its certificate only while `tablet` is a line of `~/app/Clip Send/devices` on the desktop (delete the line to revoke it). Set up over adb (2026-11-27; hosts reset to the public address only on 2026-11-29), from this folder, with x86-64_setup next to it:
+```sh
+X=../x86-64_setup
+adb install -r clipsend/clipsend.apk
+adb shell pm grant local.clipsend android.permission.READ_LOGS
+adb shell am broadcast -f 0x20 -n local.clipsend/.ConfigReceiver --es name tablet \
+    --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key "$(cat $X/secrets/clipboard_push_key)" \
+    --es pin "$(openssl x509 -in $X/secrets/clipsend_tls.crt -outform der | sha256sum | cut -d' ' -f1)" \
+    --es client "$(cd $X && bash config/clipsend/clipsend_device_cert.sh tablet)"
+adb shell settings put secure enabled_accessibility_services local.clipsend/local.clipsend.ClipService
+adb shell settings put secure accessibility_enabled 1
+```
+Only adb can send the configuration (the receiver requires `DUMP`). Run the certificate script on the desktop with your own `$HOME`: it adds the name to the devices file there. **After each restart, tap *Allow one-time access*** on the log-access prompt (this device's own copies are noticed through the log). Copy a file from an app: Share → *Copy everywhere*; attach a copied one: the file picker's **Clip Send**.
+
+KDE Connect was removed on 2026-11-27: Clip Send replaces it.
