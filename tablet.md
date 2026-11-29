@@ -10,7 +10,7 @@ Use it to put the tablet back after a factory reset. Steps that need the screen 
 
 ## 1. Apps
 
-Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium), then import `android-nolock-portable-obtainium.json` (next to this file; one list shared by the S9, S10 and tablet, which run the same 9 Obtainium apps with the same settings; TiviMate is not in it): Obtainium → Settings → Import/export → *Obtainium import*, and install each app from Obtainium. Jellyfin asks which APK: pick `libre-release`; Proton VPN: `production-vanilla-direct-release`. Pick the `arm64-v8a` APK when a release offers several.
+Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium), then import `s9-s10-tablet-obtainium.json` (next to this file; one list shared by the S9, S10 and tablet, which run the same 9 Obtainium apps with the same settings; TiviMate is not in it): Obtainium → Settings → Import/export → *Obtainium import*, and install each app from Obtainium. Jellyfin asks which APK: pick `libre-release`; Proton VPN: `production-vanilla-direct-release`. Pick the `arm64-v8a` APK when a release offers several.
 
 | App | Package | Version (2026-11-26) | Source |
 |---|---|---|---|
@@ -30,7 +30,7 @@ On 2026-11-26 the tablet was aligned with the S9 and S10: Proton Mail, Calendar,
 
 Samsung also installed three language packs itself (Bixby on-device English and French, English↔French translation); the two Bixby ones were removed on 2026-11-29 (section 2), the translation one stays.
 
-After adding, removing or changing an Obtainium app, do it on all three (S9, S10, tablet) — or change it on one, export, and import the export on the other two — then replace `android-nolock-portable-obtainium.json` with the export (Obtainium → Settings → Import/export → *Obtainium export*).
+After adding, removing or changing an Obtainium app, do it on all three (S9, S10, tablet) — or change it on one, export, and import the export on the other two — then replace `s9-s10-tablet-obtainium.json` with the export (Obtainium → Settings → Import/export → *Obtainium export*).
 
 Artemis was removed on 2026-11-26 (it could control the desktop through Apollo, and this device has no screen lock).
 
