@@ -498,11 +498,13 @@ Set up on 2026-11-26 in profile 21 (it used to live in the Dropbox profile, now 
 
 5. Settings → Behaviour → **Autostart: on**.
 
-Profile 25 **runs in the background** (see the permissions table), on purpose, so Syncthing syncs while another profile is in front. Its always-on VPN is Proton VPN with *Block connections without VPN*; it dials the desktop at its public address, `tcp://headscale.maximilien.leclei.net:22000`.
+Profile 25 no longer runs in the background (since 2026-11-29; see the note at the top of this section). Its always-on VPN is Proton VPN with *Block connections without VPN*; it dials the desktop at its public address, `tcp://headscale.maximilien.leclei.net:22000`.
 
 ## Clip Send in every profile (phone-<ID>)
 
 **Every profile** shares the clipboard through Clip Send: 0 Owner, 10, 13, 22, 24, 26, 28, 29 and 31 since 2026-11-26, all the others since 2026-11-29. The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every device (including the other profiles, the S9, S10, tablet and TV). They first (2026-11-26) also got the S9's setup without RetroArch (Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, KDE Connect); all of it is removed since.
+
+**What stays on a device:** a received clip is saved in Clip Send's private cache (images and files are pasted from there). It keeps the last 3 clips, and when the hub's clear arrives (10 minutes after a copy, 1 hour for files; x86-64_setup's `clipsend_hub.py`), every older clip is deleted: only the blank clear is left. The computers do the same. Android's clipboard itself is only in memory.
 
 Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): its Clip Send device name (its certificate, and its line in the hub's devices file). Their Headscale nodes (`phone-0`, `phone-10`, `phone-13`, `phone-22`, `phone-24`, `phone-26`, `phone-28`, `phone-29`, `phone-31`) were deleted on 2026-11-28. (Profile 25 is `phone` in Syncthing.)
 

@@ -32,6 +32,8 @@ final class Clips {
     /** The label of every clip Clip Send writes: never sent back. */
     static final String LABEL = "Clip Send";
     private static final int KEEP = 3;
+    /** What the hub sends once a clip's time is up. */
+    private static final String CLEARED = " ";
 
     private Clips() {
     }
@@ -60,9 +62,12 @@ final class Clips {
             types.add(item.optString("type", "application/octet-stream"));
         }
         ClipData clip;
+        boolean cleared = false;
         if (kind.equals("text") || kind.equals("html")) {
+            String text = kind.equals("text") ? read(files.get(0)) : null;
+            cleared = CLEARED.equals(text);
             clip = kind.equals("text")
-                    ? ClipData.newPlainText(LABEL, read(files.get(0)))
+                    ? ClipData.newPlainText(LABEL, text)
                     : ClipData.newHtmlText(LABEL, read(files.get(1)), read(files.get(0)));
             // The file picker shows the clip only while it is an image or files.
             Config.prefs(context).edit().putLong("files", -1).apply();
@@ -78,7 +83,8 @@ final class Clips {
         }
         context.getSystemService(ClipboardManager.class).setPrimaryClip(clip);
         Config.setLastId(context, id);
-        prune(context);
+        // Once cleared, nothing older is kept: only the clear remains.
+        prune(context, cleared ? 1 : KEEP);
     }
 
     // --- to the hub ---------------------------------------------------------
@@ -210,15 +216,16 @@ final class Clips {
         }
     }
 
-    /** Keeps the newest clips only (a paste may still read the last one). */
-    private static void prune(Context context) {
+    /** Keeps the newest clips only (a paste may still read the last one) and
+     * the one the file picker shows. */
+    private static void prune(Context context, int keep) {
         File[] dirs = root(context).listFiles();
-        if (dirs == null || dirs.length <= KEEP) {
+        if (dirs == null || dirs.length <= keep) {
             return;
         }
         Arrays.sort(dirs, (a, b) -> Long.compare(parse(a.getName()), parse(b.getName())));
         long files = Config.prefs(context).getLong("files", -1);
-        for (int i = 0; i < dirs.length - KEEP; i++) {
+        for (int i = 0; i < dirs.length - keep; i++) {
             if (parse(dirs[i].getName()) != files) {
                 delete(dirs[i]);
             }
