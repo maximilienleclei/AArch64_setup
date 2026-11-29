@@ -70,8 +70,8 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 | 17 | rednote | 5 |
 | 18 | 18 | 1 |
 | 19 | Anthropic | 4 |
-| 20 | Tailscale | 2 |
-| 21 | Jellyfin | 3 |
+| 20 | Tailscale | 3 |
+| 21 | Jellyfin | 4 |
 | 22 | Molly | 7 |
 | 23 | Brave | 5 |
 | 24 | ByteDance | 5 |
@@ -87,7 +87,7 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 
 ## Apps per profile
 
-Source = the app that installed it (where to get it again). An app's APK is stored once per phone and its source is recorded per app, so "Obtainium" appears in profiles that don't have Obtainium. Obtainium itself is only in 21 Jellyfin, 23 Brave, 25 RetroArch and 28 Proton. Install an app once (from Obtainium or Aurora in some profile), then enable it in every other profile listed below with *Settings → Apps → <app> → Install in another user* or `adb shell pm install-existing --user <N> <package>`. An update made in any profile updates all of them.
+Source = the app that installed it (where to get it again). An app's APK is stored once per phone and its source is recorded per app, so "Obtainium" appears in profiles that don't have Obtainium. Obtainium itself is only in 20 Tailscale, 21 Jellyfin, 23 Brave, 25 RetroArch and 28 Proton. Install an app once (from Obtainium or Aurora in some profile), then enable it in every other profile listed below with *Settings → Apps → <app> → Install in another user* or `adb shell pm install-existing --user <N> <package>`. An update made in any profile updates all of them.
 
 ### 0 – Owner
 
@@ -203,18 +203,19 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | App | Package | Version | Source |
 |---|---|---|---|
 | Acode | `com.foxdebug.acode` | 1.13.5 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | manual APK (pkgs.tailscale.com) |
+| Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
+| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
 
-Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 as the phone's only profile on the tailnet: Proton VPN removed, Tailscale installed with `adb install --user 20` from Tailscale's own APK (there is no Obtainium in this profile), Acode moved here from 21 (`pm install-existing --user 20 com.foxdebug.acode`). Always-on VPN: Tailscale, with *Block connections without VPN*.
+Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 as the phone's only profile on the tailnet: Proton VPN removed, Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode moved here from 21 (`pm install-existing --user 20 com.foxdebug.acode`), Obtainium added (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `android-nolock-portable-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
 
-On the Headscale tailnet as node **`phone-20`** (100.64.0.5), tagged `tag:trusted` (full access to the computers, as legion, deck and macbook), with the **desktop as exit node** (checked: its public IP is the desktop's Proton VPN IP). It is the only Android device on the tailnet. To register it again:
+On the Headscale tailnet as node **`phone`** (100.64.0.5), tagged `tag:trusted` (full access to the computers, as legion, deck and macbook), with the **desktop as exit node** (checked: its public IP is the desktop's Proton VPN IP). It is the only Android device on the tailnet. To register it again:
 
 1. Tailscale → Settings → Accounts → ⋮ → *Use an alternate server* → `https://headscale.maximilien.leclei.net:8443` → *Add account*.
 2. Read the registration ID: `adb shell dumpsys activity activities | grep -o 'hskey-authreq-[A-Za-z0-9_-]*'`.
 3. On the desktop:
    ```sh
    sudo headscale auth register --auth-id <id> --user max
-   sudo headscale nodes rename -i <id> phone-20
+   sudo headscale nodes rename -i <id> phone
    sudo headscale nodes tag -i <id> -t tag:trusted
    ```
 4. Tailscale → *Exit node* → desktop.
@@ -224,10 +225,19 @@ On the Headscale tailnet as node **`phone-20`** (100.64.0.5), tagged `tag:truste
 | App | Package | Version | Source |
 |---|---|---|---|
 | Jellyfin | `org.jellyfin.mobile` | 2.7.3 | Obtainium |
+| mpv | `is.xyz.mpv` | 2026-09-17 | Obtainium (reinstalled with `adb install --user 21`, `app-default-arm64-v8a-release.apk`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
-Renamed from Tailscale on 2026-11-28 (Tailscale was removed from it that day): Acode moved to 20, RetroArch and Syncthing-Fork moved to 25, Artemis (`com.limelight.noir`) and mpv (`is.xyz.mpv`) uninstalled from the phone. Its RetroArch files and ROM copy were deleted (saves and states checked to be on the desktop first); empty folders may remain. Always-on VPN: Proton VPN, with *Block connections without VPN* (on since 2026-11-28).
+Renamed from Tailscale on 2026-11-28 (Tailscale was removed from it that day): Acode moved to 20, RetroArch and Syncthing-Fork moved to 25, Artemis (`com.limelight.noir`) uninstalled from the phone. Its RetroArch files, ROM copy and their folders were deleted (saves and states checked to be on the desktop first). Its Obtainium tracks Jellyfin and mpv.
+
+**mpv** has the TV's CRT shader (`tv.md`, *mpv (CRT shader)*), with this profile's storage in the path. adb can't write another profile's storage directly; the shader went in through the media index: `adb exec-in "content write --user 21 --uri content://media/external/file/<id>" < tv-mpv-crt.glsl`, `<id>` from `content query --user 21 --uri content://media/external/file --projection _id:_data --where "_data LIKE '%is.xyz.mpv/crt.glsl'"` (a new file: `content insert --user 21 --uri content://media/external/file --bind _display_name:s:crt.glsl --bind relative_path:s:Android/media/is.xyz.mpv/`). mpv → Settings → Advanced: *Use gpu-next* on, and *Edit mpv.conf*:
+```
+vo=gpu
+gpu-context=android
+gpu-api=opengl
+glsl-shader="/storage/emulated/21/Android/media/is.xyz.mpv/crt.glsl"
+``` Always-on VPN: Proton VPN, with *Block connections without VPN* (on since 2026-11-28).
 
 Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`), signed in as `max` with Quick Connect (approved from the desktop).
 
@@ -272,7 +282,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
 
-Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch and Syncthing-Fork moved here from 21 (see *Syncthing-Fork* below). RetroArch's own settings and cores were in 21's private storage: redo them here. Always-on VPN: Proton VPN, with *Block connections without VPN*.
+Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch and Syncthing-Fork moved here from 21 (see *Syncthing-Fork* below). RetroArch's own settings and cores were in 21's private storage: redo them here. Its Obtainium tracks RetroArch and Syncthing-Fork (added with `obtainium://app/` links, as in 20; Proton VPN only in 28, rule 2 above). Always-on VPN: Proton VPN, with *Block connections without VPN*.
 
 ### 26 – Reddit
 
@@ -391,9 +401,9 @@ _No apps installed beyond the system ones._
 - **Accrescent**: Accrescent (app store), Molly (Signal fork)
 - **Aurora Store**: AliExpress, Alipay, BMO, Bolt, Claude, Communauto, Confluence, ConnectLife (Hisense), DiDi, Discord, DoorDash, Duo Mobile, Facebook, GameNative, Instagram, Jira, League of Legends (Riot Mobile), Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, Nextcloud, OneNote, Outlook, PayPal, RBC, Reddit, SkipTheDishes, Slack, Steam, Steam Chat, Steam Link, Teams, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wise
 - **GrapheneOS App Store**: Android Auto, Google Play Store, Google Play services (sandboxed)
-- **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork
+- **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, mpv, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale
 - **Play Store**: Chargemap, Chrome, Gboard, Gemini, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, RedNote (Xiaohongshu), Waze, YouTube, YouTube Music
-- **manual APK**: Aurora Store, Obtainium, Tailscale (pkgs.tailscale.com)
+- **manual APK**: Aurora Store, Obtainium
 - **built here** (`clipsend/`): Clip Send
 
 ## Syncthing-Fork (profile 25 RetroArch)
