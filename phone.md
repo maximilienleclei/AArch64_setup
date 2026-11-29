@@ -236,9 +236,9 @@ On the Headscale tailnet as node **`phone`** (100.64.0.5), tagged `tag:trusted` 
 **SSH to the computers from Acode** (2026-11-29). Acode → *Terminal* installs its Alpine Linux the first time. Then:
 ```sh
 apk add openssh-client-default openssh-keygen curl
-mkdir -p ~/.ssh && ssh-keygen -t ed25519 -N "" -C max@acode -f ~/.ssh/id_ed25519
+mkdir -p ~/.ssh && ssh-keygen -t ed25519 -N "" -C max@phone -f ~/.ssh/id_ed25519
 ```
-The public key (`~/.ssh/id_ed25519.pub`, `max@acode`, SHA256 `MftjqAYghU2GTXfL7QAKGzWnQ8fWFpxUeTvODnWn0nk`) is in x86-64_setup's `home_file/all/.ssh/authorized_keys`, which every computer gets; a new key replaces that line. `~/.ssh/config` in Acode names the computers (`ssh desktop`, `legion`, `deck`, `macbook`):
+The public key (`~/.ssh/id_ed25519.pub`, `max@phone`, SHA256 `MftjqAYghU2GTXfL7QAKGzWnQ8fWFpxUeTvODnWn0nk`) is in x86-64_setup's `home_file/all/.ssh/authorized_keys`, which every computer gets; a new key replaces that line. `~/.ssh/config` in Acode names the computers (`ssh desktop`, `legion`, `deck`, `macbook`):
 ```
 Host desktop
   HostName 100.64.0.1
