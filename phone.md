@@ -132,7 +132,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 10 – Academia
@@ -142,7 +142,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Duo Mobile | `com.duosecurity.duomobile` | 4.122.0 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Nextcloud | `com.nextcloud.client` | 35.0.0 | Aurora Store |
 | Outlook | `com.microsoft.office.outlook` | 5.2638.0 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -155,7 +155,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Steam | `com.valvesoftware.android.steam.community` | 3.10.11 | Aurora Store |
 | Steam Chat | `com.valvesoftware.android.steam.friendsui` | 1.1 | Aurora Store |
@@ -165,7 +165,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | ConnectLife (Hisense) | `com.hisense.juconnect.connectlife` | 2.17.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -176,7 +176,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Discord | `com.discord` | 347.12 - Stable | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 14 – Communauto
@@ -184,7 +184,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Communauto | `com.communauto.reservauto` | 2.12.1 | Aurora Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
@@ -196,7 +196,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Bolt | `ee.mtakso.client` | CA.227.1 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | DiDi | `com.sdu.didi.psnger` | 8.0.14 | Aurora Store |
 | DoorDash | `com.dd.doordash` | 15.295.4 | Aurora Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
@@ -214,14 +214,14 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | AliExpress | `com.alibaba.aliexpresshd` | 8.180.1 | Aurora Store |
 | Alipay | `com.eg.android.AlipayGphone` | 12.12.16.7200 | Aurora Store |
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 17 – rednote
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Gboard | `com.google.android.inputmethod.latin` | 18.6.3.1002251336-release-arm64-v8a | Play Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
@@ -234,7 +234,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Call of Duty: Mobile | `com.activision.callofduty.shooter` | 1.0.60 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Hearthstone | `com.blizzard.wtcg.hearthstone` | 37.0.255790 | Aurora Store |
 | LinkedIn | `com.linkedin.android` | 4.1.1276 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -245,7 +245,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Claude | `com.anthropic.claude` | 1.261002.20 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -255,7 +255,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 |---|---|---|---|
 | Acode | `com.foxdebug.acode` | 1.13.5 | Obtainium |
 | aFreeRDP | `com.freerdp.afreerdp` | 3.33.0 | Obtainium: https://f-droid.org/packages/com.freerdp.afreerdp (first installed with adb from F-Droid's APK) |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
 
@@ -301,7 +301,7 @@ ServerAliveInterval 30
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Jellyfin | `org.jellyfin.mobile` | 2.7.3 | Obtainium |
 | mpv | `is.xyz.mpv` | 2026-09-17 | Obtainium (reinstalled with `adb install --user 21`, `app-default-arm64-v8a-release.apk`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
@@ -327,7 +327,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Molly (Signal fork) | `im.molly.app` | v8.19.2-4 | Accrescent |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -336,7 +336,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | App | Package | Version | Source |
 |---|---|---|---|
 | Brave | `com.brave.browser` | 1.97.59 | Obtainium |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
@@ -347,7 +347,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Mobile Legends | `com.mobile.legends` | 2.2.16.12322 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | TikTok | `com.zhiliaoapp.musically` | 47.1.4 | Aurora Store |
@@ -356,7 +356,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
@@ -369,7 +369,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Reddit | `com.reddit.frontpage` | 2026.38.0 | Aurora Store |
 
@@ -380,7 +380,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | Android Auto | `com.google.android.projection.gearhead` | 17.6.663454-release | GrapheneOS App Store |
 | Chargemap | `com.chargemap_beta.android` | 4.64.5 | Play Store |
 | Chrome | `com.android.chrome` | 156.0.8078.79 | Play Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Gboard | `com.google.android.inputmethod.latin` | 18.6.3.1002251336-release-arm64-v8a | Play Store |
 | Gemini | `com.google.android.apps.bard` | 1.0.995038376 | Play Store |
 | Gmail | `com.google.android.gm` | 2026.10.26.1012468012.Release | Play Store |
@@ -405,7 +405,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton Calendar | `me.proton.android.calendar` | 2.34.1 | Obtainium |
@@ -426,7 +426,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Instagram | `com.instagram.android` | 449.0.0.52.84 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Messenger | `com.facebook.orca` | 580.0.0.49.91 | Aurora Store |
 | Meta AI / Meta View | `com.facebook.stella` | 290.1.0.42.163 | Aurora Store |
 | Meta Quest (Horizon) | `com.oculus.twilight` | 391.0.0.20.229 | Aurora Store |
@@ -440,7 +440,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Claude | `com.anthropic.claude` | 1.261002.20 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Confluence | `com.atlassian.android.confluence.core` | 5.22.2.6 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Jira | `com.atlassian.android.jira.core` | 2026.19.7 | Aurora Store |
@@ -461,7 +461,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | Brawl Stars | `com.supercell.brawlstars` | 70.888 | Aurora Store |
 | Clash of Clans | `com.supercell.clashofclans` | 19.32.4 | Aurora Store |
 | Clash Royale | `com.supercell.clashroyale` | 160635013 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Epic Games Store | `com.epicgames.portal` | 1.7.4 | manual APK |
 | Fall Guys | `com.Mediatonic.FallGuys_client` | 21.3.1 | Epic Games Store |
 | Fortnite | `com.epicgames.fortnite` | 43.11.0-60687381-Android | Epic Games Store |
@@ -486,7 +486,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | BMO | `com.bmo.mobile` | 6.34.0 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | PayPal | `com.paypal.android.p2pmobile` | 10.20.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | RBC | `com.rbc.mobile.android` | 4.68.1 | Aurora Store |
@@ -496,7 +496,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 
 ## Apps by source
 
@@ -507,7 +507,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 - **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, mpv, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale
 - **Play Store**: Chargemap, Chrome, Gboard, Gemini, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, RedNote (Xiaohongshu), Waze, YouTube, YouTube Music
 - **manual APK**: Aurora Store, Epic Games Store, Obtainium
-- **built here** (`clipsend/`): Clip Send
+- **built here** (`Clip Send/`): Clip Send
 
 ## Syncthing-Fork (profile 25 RetroArch)
 
@@ -557,7 +557,7 @@ Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phon
 2. **Syncthing-Fork:** removed from these profiles on 2026-11-28 (`pm uninstall --user <ID> com.github.catfriend1.syncthingfork`): they had only the shared drop folder, which Clip Send replaced (Share → *Copy everywhere*). Syncthing stays in profile 25 (RetroArch saves and states, the ROMs).
 3. **KDE Connect:** set up here at first (clipboard only), removed on 2026-11-27 from every profile: Clip Send replaces it.
 
-**Clipboard: Clip Send** (the app in `clipsend/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect (removed) couldn't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped).
+**Clipboard: Clip Send** (the app in `Clip Send/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect (removed) couldn't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped).
 
 How it works, the desktop being the hub (`x86-64-setup-clipsend`, x86-64_setup `config/clipsend/`):
 
@@ -579,8 +579,8 @@ What you see: after each copy, Android's "Clip Send pasted from your clipboard" 
 | | |
 |---|---|
 | Installed | every profile, 0 and 10–33 (accessibility service *Clip Send* on) |
-| Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash clipsend/build.sh`; signing key in `clipsend/secrets/` (git-ignored, keep it: another key can't update the app) |
-| Install | `adb install -r --user <ID> clipsend/clipsend.apk` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipsend` once one profile has it |
+| Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash "Clip Send/build.sh"`; signing key in `Clip Send/secrets/` (git-ignored, keep it: another key can't update the app) |
+| Install | `adb install -r --user <ID> "Clip Send/clipsend.apk"` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipsend` once one profile has it |
 | Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipsend/.ConfigReceiver --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key <key> --es pin <SHA-256 of the certificate> --es client "$(config/clipsend/clipsend_device_cert.sh phone-<ID>)"` (`openssl x509 -in secrets/clipsend_tls.crt -outform der \| sha256sum`; `--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
 | Permissions | `pm grant --user <ID> local.clipsend android.permission.ACCESS_LOCAL_NETWORK` |
 | Turn on | `adb shell settings put --user <ID> secure enabled_accessibility_services local.clipsend/local.clipsend.ClipService` and `... secure accessibility_enabled 1`; Owner also `pm grant --user 0 local.clipsend android.permission.READ_LOGS` |

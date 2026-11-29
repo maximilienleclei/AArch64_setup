@@ -37,7 +37,7 @@ Install Obtainium first (manual APK from its GitHub releases). Then import `tv-o
 | TiviMate | `ar.tvplayer.tv` | 5.3.3 | manual APK |
 | 爱壹帆 (iyf) | `tv.ifvod.classic` | 2.4.5 | manual APK |
 | ltvL launcher | `com.leanbitlab.ltvL` | 2026.08.10 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`), `adb install`; section 7, *Clip Send* |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`), `adb install`; section 7, *Clip Send* |
 
 Obtainium refuses Android backups, so the export file is the only copy of its list: after adding or removing an Obtainium app on the TV, export again (Obtainium → Settings → Export, saved to `Download/Obtainium/`) and replace `tv-obtainium.json`.
 
@@ -354,9 +354,9 @@ Settings → Behaviour → **Autostart: on** (start at boot). It was off until 2
 
 The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (2026-11-28; Tailscale was uninstalled then and its Headscale node `tv` deleted), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home it connects over the LAN, 192.168.2.12, which Proton's *Allow LAN connections* permits), Clip Send at `headscale.maximilien.leclei.net:1765`.
 
-**Clip Send** (`clipsend/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart. Set up as on the S9, from this folder (`X=../x86-64_setup`):
+**Clip Send** (`Clip Send/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart. Set up as on the S9, from this folder (`X=../x86-64_setup`):
 ```sh
-adb install -r clipsend/clipsend.apk
+adb install -r "Clip Send/clipsend.apk"
 adb shell pm grant local.clipsend android.permission.READ_LOGS
 adb shell am broadcast -f 0x20 -n local.clipsend/.ConfigReceiver --es name tv \
     --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key "$(cat $X/secrets/clipboard_push_key)" \

@@ -24,7 +24,7 @@ Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium),
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium: https://github.com/researchxxl/syncthing-android |
 | PipePipe (YouTube without ads, SponsorBlock built in) | `InfinityLoop1309.NewPipeEnhanced` | 5.6.0 | Obtainium: https://github.com/InfinityLoop1308/PipePipe (APK filter `arm64-v8a`; betas are GitHub pre-releases, which Obtainium skips) |
 | TiviMate | `ar.tvplayer.tv` | 5.3.3 | manual APK; enabled again on 2026-11-26 (Settings → Apps → TiviMate → Enable: adb may not change Samsung's *disabled until used* state) |
-| Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`), `adb install`; setup below (*Clip Send*) |
+| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`), `adb install`; setup below (*Clip Send*) |
 
 On 2026-11-26 the tablet was aligned with the S9 and S10: Proton Mail, Calendar, Drive, Pass and Meet, Signal, Aurora Store and Rain were removed (HeliBoard was reinstalled, with default settings). Its WebView (`com.google.android.webview`) is the system copy 140.0.7339.207 with an update to **157.0.8103.52** installed by Aurora on 2026-11-26, before Aurora was removed: nothing updates it now, and a reset goes back to 140.
 
@@ -294,10 +294,10 @@ To copy them to another device: HeliBoard → Settings → Advanced → *Backup 
 
 ### Clip Send (clipboard: text, images, files)
 
-Clip Send (`clipsend/`, built here) shares the clipboard with the desktop and every other device through the desktop's hub, as on the Pixel (`phone.md`, *Clipboard: Clip Send*). Device name `tablet`: the hub accepts its certificate only while `tablet` is a line of `~/app/Clip Send/devices` on the desktop (delete the line to revoke it). Set up over adb (2026-11-27; hosts reset to the public address only on 2026-11-29), from this folder, with x86-64_setup next to it:
+Clip Send (`Clip Send/`, built here) shares the clipboard with the desktop and every other device through the desktop's hub, as on the Pixel (`phone.md`, *Clipboard: Clip Send*). Device name `tablet`: the hub accepts its certificate only while `tablet` is a line of `~/app/Clip Send/devices` on the desktop (delete the line to revoke it). Set up over adb (2026-11-27; hosts reset to the public address only on 2026-11-29), from this folder, with x86-64_setup next to it:
 ```sh
 X=../x86-64_setup
-adb install -r clipsend/clipsend.apk
+adb install -r "Clip Send/clipsend.apk"
 adb shell pm grant local.clipsend android.permission.READ_LOGS
 adb shell am broadcast -f 0x20 -n local.clipsend/.ConfigReceiver --es name tablet \
     --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key "$(cat $X/secrets/clipboard_push_key)" \
