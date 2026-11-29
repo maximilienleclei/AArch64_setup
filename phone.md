@@ -217,6 +217,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | App | Package | Version | Source |
 |---|---|---|---|
 | Acode | `com.foxdebug.acode` | 1.13.5 | Obtainium |
+| aFreeRDP | `com.freerdp.afreerdp` | 3.33.0 | F-Droid's APK (`adb install --user 20`) |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
@@ -256,6 +257,8 @@ SessionType none
 ExitOnForwardFailure yes
 ServerAliveInterval 30
 ```
+
+**The computers' screens from aFreeRDP** (2026-11-29). The computers run KRDP (x86-64_setup, `setup_krdp_server`), which listens on their tailnet address only, so the phone views and controls them from this profile alone; the other way round is scrcpy. aFreeRDP is FreeRDP's own client (the library under KRDP and KRDC), installed with `adb install --user 20` from F-Droid's arm64 build (`https://f-droid.org/repo/com.freerdp.afreerdp_<versionCode>.apk`: the code ending in 3 is arm64-v8a) To have this profile's Obtainium update it (same F-Droid signature), in profile 20: `adb shell am start -a android.intent.action.VIEW -d 'obtainium://add/https://f-droid.org/packages/com.freerdp.afreerdp' dev.imranr.obtainium`, then *Add*. One bookmark per computer: *Host* `desktop`, `legion`, `deck` or `macbook` (MagicDNS; or 100.64.0.1–4), *Credentials* user `max` and the password the computers share (x86-64_setup's `secrets/krdp_password`, not the login password), saved in the bookmark. The first connection asks to accept the computer's certificate (kept across its reboots).
 
 ### 21 – Jellyfin
 
