@@ -90,6 +90,40 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 | 32 | Banking | 7 |
 | 33 | 33 | 1 |
 
+## Home screens
+
+Read over adb on 2026-11-29: a screenshot plus `uiautomator dump` of the launcher in each profile, switching with `am switch-user` (the five profiles with a screen lock unlocked by hand when they came up). Each switch gives the phone a new Wi-Fi address (.30, .31, .32 and so on) and wireless debugging a new port, so adb has to reconnect each time (`adb mdns services`, then `adb connect`). Launcher3 (Quickstep) uses a grid of 4 columns × 6 rows.
+
+**The rule:** one page, no search bar, the dock empty. The apps go in alphabetical order, read left to right then top to bottom, and are packed into the bottom-right corner: the last app sits bottom right, the bottom row fills first, and an incomplete row is the top one, pushed to the right.
+
+| # | Profile | Home screen (rows from the top; `·` = empty cell) |
+|---|---|---|
+| 0 | Owner | **empty** |
+| 10 | Academia | row 6: Duo Mobile, Nextcloud, Outlook, Slack |
+| 11 | Valve | row 6: · · Steam, Steam Chat |
+| 12 | Hisense | row 6: · · · ConnectLife |
+| 13 | Discord | row 6: · · · Discord |
+| 14 | Communauto | row 6: · · · Communauto |
+| 15 | Taxi/Courrier | row 5: · Bolt, DiDi, DoorDash; row 6: Lyft, Skip, Uber, Uber Eats |
+| 16 | Alibaba | row 6: · · AliExpress, Alipay |
+| 17 | rednote | row 6: · · · rednote |
+| 18 | Microsoft | row 6: · Call of Duty, Hearthstone, LinkedIn |
+| 19 | Anthropic | row 6: · · · Claude |
+| 20 | Tailscale | row 6: · · Acode, aFreeRDP |
+| 21 | Jellyfin | row 6: · · · Jellyfin |
+| 22 | Molly | row 6: · · · Molly |
+| 23 | Brave | row 6: · · · Brave |
+| 24 | ByteDance | row 6: · · Mobile Legends: Bang Bang, TikTok |
+| 25 | RetroArch | row 5: · · RetroArch (AArch64), Syncthing-Fork; **row 6 empty** (one row too high) |
+| 26 | Reddit | row 6: · · · Reddit |
+| 27 | Google | row 2: · · · Calendar; row 3: Chrome, Docs, Drive, Gemini; row 4: Gmail, Google, Google Earth, Maps; row 5: Meet, Play Store, Sheets, Slides; row 6: Translate, Waze, YouTube, YT Music |
+| 28 | Proton | row 5: Lumo, Proton Calendar, Proton Drive, Proton Mail; row 6: Proton Meet, Proton Pass, Proton VPN, Proton Wallet |
+| 29 | Meta | row 5: · Facebook, Instagram, Messenger; row 6: Meta AI, Meta Horizon, Threads, WhatsApp |
+| 30 | D-BOX | row 5: · Claude, Confluence, Jira; row 6: OneNote, Outlook, Teams, Trello |
+| 31 | Tencent | row 3: Boom Beach, Brawl Stars, Clash of Clans, Clash Royale; row 4: Fall Guys, Fortnite, Hay Day, Honor of Kings; row 5: LoR, PUBG MOBILE, Riot Mobile, RL Sideswipe; row 6: Squad Busters, TFT, WeChat, Wild Rift |
+| 32 | Banking | row 6: BMO, PayPal, RBC Mobile, Wise |
+| 33 | 33 | not arranged: row 6: · Gallery, · App Store; dock: Phone, Messaging, Vanadium, Camera (GrapheneOS's defaults) |
+
 ## Apps per profile
 
 Source = the app that installed it (where to get it again). An app's APK is stored once per phone and its source is recorded per app, so "Obtainium" appears in profiles that don't have Obtainium. Obtainium itself is only in 20 Acode, 21 Jellyfin, 23 Brave, 25 RetroArch and 28 Proton. Install an app once (from Obtainium or Aurora in some profile), then enable it in every other profile listed below with *Settings → Apps → <app> → Install in another user* or `adb shell pm install-existing --user <N> <package>`. An update made in any profile updates all of them.
@@ -116,15 +150,15 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 
 ### 11 – Valve
 
+GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or shared-storage files left in any profile).
+
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| GameNative | `app.gamenative` | 1.2.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Steam | `com.valvesoftware.android.steam.community` | 3.10.11 | Aurora Store |
 | Steam Chat | `com.valvesoftware.android.steam.friendsui` | 1.1 | Aurora Store |
-| Steam Link | `com.valvesoftware.steamlink` | 1.3.32 | Aurora Store |
 
 ### 12 – Hisense
 
@@ -467,7 +501,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 ## Apps by source
 
 - **Accrescent**: Accrescent (app store), Molly (Signal fork)
-- **Aurora Store**: AliExpress, Alipay, BMO, Bolt, Boom Beach, Brawl Stars, Call of Duty: Mobile, Clash of Clans, Clash Royale, Claude, Communauto, Confluence, ConnectLife (Hisense), DiDi, Discord, DoorDash, Duo Mobile, Facebook, GameNative, Hay Day, Hearthstone, Honor of Kings, Instagram, Jira, League of Legends (Riot Mobile), Legends of Runeterra, LinkedIn, Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, Nextcloud, OneNote, Outlook, PayPal, PUBG Mobile, RBC, Reddit, SkipTheDishes, Slack, Squad Busters, Steam, Steam Chat, Steam Link, Teams, Teamfight Tactics, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wild Rift, Wise
+- **Aurora Store**: AliExpress, Alipay, BMO, Bolt, Boom Beach, Brawl Stars, Call of Duty: Mobile, Clash of Clans, Clash Royale, Claude, Communauto, Confluence, ConnectLife (Hisense), DiDi, Discord, DoorDash, Duo Mobile, Facebook, Hay Day, Hearthstone, Honor of Kings, Instagram, Jira, League of Legends (Riot Mobile), Legends of Runeterra, LinkedIn, Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, Nextcloud, OneNote, Outlook, PayPal, PUBG Mobile, RBC, Reddit, SkipTheDishes, Slack, Squad Busters, Steam, Steam Chat, Teams, Teamfight Tactics, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wild Rift, Wise
 - **Epic Games Store**: Fall Guys, Fortnite, Rocket League Sideswipe
 - **GrapheneOS App Store**: Android Auto, Google Play Store, Google Play services (sandboxed)
 - **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, mpv, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale
