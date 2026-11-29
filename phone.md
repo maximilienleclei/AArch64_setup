@@ -588,11 +588,11 @@ Paired with the desktop on 2026-11-26. GrapheneOS has no root here, so the port 
 Set up and tested on 2026-11-29, including with the phone's Wi-Fi off (on mobile data). The phone opens an SSH connection to the desktop over the tailnet and carries its own adb port back with it, so nothing new is open to the internet: the port appears only on the desktop's localhost.
 
 1. **Before leaving** (or on any Wi-Fi at home): adb must be listening on port 5555 (*adb without a cable* above: Wireless debugging from Owner, then `adb tcpip 5555`). It stays open off Wi-Fi and across profile switches, but closes at every restart, and reopening it needs the home Wi-Fi.
-2. **On the phone:** profile 20 (Acode) → Acode → *Terminal*, then:
+2. **On the phone:** profile 20 (Acode) → Acode → *Terminal*, then `tunnel`. It is `/usr/local/bin/tunnel` in Acode's Alpine, made with:
    ```sh
-   while true; do ssh remote-adb; sleep 10; done
+   echo "while true; do ssh remote-adb; sleep 10; done" > /usr/local/bin/tunnel; chmod +x /usr/local/bin/tunnel
    ```
-   It reconnects by itself when the network changes. Close the terminal tab to stop it.
+   It reconnects by itself when the network changes, and keeps running with another profile in front (tested 2026-11-29). Close the terminal tab to stop it.
 3. **On the desktop:** `adb connect localhost:15555`, then `adb -s localhost:15555 …`.
 
 Limits:
