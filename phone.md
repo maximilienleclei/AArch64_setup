@@ -38,12 +38,12 @@ Read over adb on 2026-11-26 (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_se
 | 17 | rednote | none | – | no | no |
 | 18 | 18 | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
-| 20 | 20 | none | – | no | no |
-| 21 | Tailscale | none | – | no | no |
+| 20 | Tailscale | none | – | no | no |
+| 21 | Jellyfin | none | – | no | no |
 | 22 | Molly | none | – | **yes** | no |
 | 23 | Brave | **yes** | 3 | **yes** | **yes** |
 | 24 | ByteDance | none | – | no | no |
-| 25 | 25 | none | – | **yes** (should be no, like 18 and 20) | no |
+| 25 | RetroArch | none | – | **yes** | no |
 | 26 | Reddit | none | – | no | no |
 | 27 | Google | none | – | no | no |
 | 28 | Proton | **yes** | 2 | **yes** | **yes** |
@@ -70,12 +70,12 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 | 17 | rednote | 5 |
 | 18 | 18 | 1 |
 | 19 | Anthropic | 4 |
-| 20 | 20 | 1 |
-| 21 | Tailscale | 8 |
+| 20 | Tailscale | 2 |
+| 21 | Jellyfin | 3 |
 | 22 | Molly | 7 |
 | 23 | Brave | 5 |
 | 24 | ByteDance | 5 |
-| 25 | 25 | 1 |
+| 25 | RetroArch | 4 |
 | 26 | Reddit | 4 |
 | 27 | Google | 22 |
 | 28 | Proton | 11 |
@@ -87,7 +87,7 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 
 ## Apps per profile
 
-Source = the app that installed it (where to get it again). An app's APK is stored once per phone and its source is recorded per app, so "Obtainium" appears in profiles that don't have Obtainium. Obtainium itself is only in 21 Tailscale, 23 Brave and 28 Proton. Install an app once (from Obtainium or Aurora in some profile), then enable it in every other profile listed below with *Settings → Apps → <app> → Install in another user* or `adb shell pm install-existing --user <N> <package>`. An update made in any profile updates all of them.
+Source = the app that installed it (where to get it again). An app's APK is stored once per phone and its source is recorded per app, so "Obtainium" appears in profiles that don't have Obtainium. Obtainium itself is only in 21 Jellyfin, 23 Brave, 25 RetroArch and 28 Proton. Install an app once (from Obtainium or Aurora in some profile), then enable it in every other profile listed below with *Settings → Apps → <app> → Install in another user* or `adb shell pm install-existing --user <N> <package>`. An update made in any profile updates all of them.
 
 ### 0 – Owner
 
@@ -198,28 +198,38 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
-### 20 – 20 (unused)
-
-| App | Package | Version | Source |
-|---|---|---|---|
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
-
-Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (with its data) and the shared storage cleared; the media index of its files matches 18's entry for entry. Renamed from its former purpose.
-
-### 21 – Tailscale
+### 20 – Tailscale
 
 | App | Package | Version | Source |
 |---|---|---|---|
 | Acode | `com.foxdebug.acode` | 1.13.5 | Obtainium |
-| Artemis (Moonlight fork) | `com.limelight.noir` | 20.2.6 | Obtainium |
+| Tailscale | `com.tailscale.ipn` | 1.104.7 | manual APK (pkgs.tailscale.com) |
+
+Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 as the phone's only profile on the tailnet: Proton VPN removed, Tailscale installed with `adb install --user 20` from Tailscale's own APK (there is no Obtainium in this profile), Acode moved here from 21 (`pm install-existing --user 20 com.foxdebug.acode`). Always-on VPN: Tailscale, with *Block connections without VPN*.
+
+On the Headscale tailnet as node **`phone-20`** (100.64.0.5), tagged `tag:trusted` (full access to the computers, as legion, deck and macbook), with the **desktop as exit node** (checked: its public IP is the desktop's Proton VPN IP). It is the only Android device on the tailnet. To register it again:
+
+1. Tailscale → Settings → Accounts → ⋮ → *Use an alternate server* → `https://headscale.maximilien.leclei.net:8443` → *Add account*.
+2. Read the registration ID: `adb shell dumpsys activity activities | grep -o 'hskey-authreq-[A-Za-z0-9_-]*'`.
+3. On the desktop:
+   ```sh
+   sudo headscale auth register --auth-id <id> --user max
+   sudo headscale nodes rename -i <id> phone-20
+   sudo headscale nodes tag -i <id> -t tag:trusted
+   ```
+4. Tailscale → *Exit node* → desktop.
+
+### 21 – Jellyfin
+
+| App | Package | Version | Source |
+|---|---|---|---|
 | Jellyfin | `org.jellyfin.mobile` | 2.7.3 | Obtainium |
-| mpv | `is.xyz.mpv` | 2026-09-17-release | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
-| RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
 
-The profile's name is historical: Tailscale was removed from it on 2026-11-28, as from every profile.
+Renamed from Tailscale on 2026-11-28 (Tailscale was removed from it that day): Acode moved to 20, RetroArch and Syncthing-Fork moved to 25, Artemis (`com.limelight.noir`) and mpv (`is.xyz.mpv`) uninstalled from the phone. Its RetroArch files and ROM copy were deleted (saves and states checked to be on the desktop first); empty folders may remain. Always-on VPN: Proton VPN, with *Block connections without VPN* (on since 2026-11-28).
+
+Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`), signed in as `max` with Quick Connect (approved from the desktop).
 
 ### 22 – Molly
 
@@ -253,13 +263,16 @@ The profile's name is historical: Tailscale was removed from it on 2026-11-28, a
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | TikTok | `com.zhiliaoapp.musically` | 47.1.4 | Aurora Store |
 
-### 25 – 25 (unused)
+### 25 – RetroArch
 
 | App | Package | Version | Source |
 |---|---|---|---|
+| Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
+| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
 
-Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (with its data) and the shared storage cleared; the media index of its files matches 18's entry for entry. Renamed from its former purpose.
+Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch and Syncthing-Fork moved here from 21 (see *Syncthing-Fork* below). RetroArch's own settings and cores were in 21's private storage: redo them here. Always-on VPN: Proton VPN, with *Block connections without VPN*.
 
 ### 26 – Reddit
 
@@ -378,48 +391,48 @@ _No apps installed beyond the system ones._
 - **Accrescent**: Accrescent (app store), Molly (Signal fork)
 - **Aurora Store**: AliExpress, Alipay, BMO, Bolt, Claude, Communauto, Confluence, ConnectLife (Hisense), DiDi, Discord, DoorDash, Duo Mobile, Facebook, GameNative, Instagram, Jira, League of Legends (Riot Mobile), Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, Nextcloud, OneNote, Outlook, PayPal, RBC, Reddit, SkipTheDishes, Slack, Steam, Steam Chat, Steam Link, Teams, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wise
 - **GrapheneOS App Store**: Android Auto, Google Play Store, Google Play services (sandboxed)
-- **Obtainium**: Acode, Artemis (Moonlight fork), Brave, HeliBoard, Jellyfin, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, mpv
+- **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork
 - **Play Store**: Chargemap, Chrome, Gboard, Gemini, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, RedNote (Xiaohongshu), Waze, YouTube, YouTube Music
-- **manual APK**: Aurora Store, Obtainium
+- **manual APK**: Aurora Store, Obtainium, Tailscale (pkgs.tailscale.com)
 - **built here** (`clipsend/`): Clip Send
 
-## Syncthing-Fork (profile 21 Tailscale)
+## Syncthing-Fork (profile 25 RetroArch)
 
-Set up on 2026-11-26 (it used to live in the Dropbox profile, now emptied). The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`, where this phone is `phone`). A new install has a new device ID: put it there and re-run the desktop's `x86-64-setup-syncthing-configure`.
+Set up on 2026-11-26 in profile 21 (it used to live in the Dropbox profile, now emptied); moved to 25 on 2026-11-28 with a new device ID (the old profile-21 device was removed from the desktop). The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`, where this phone is `phone`). A new install has a new device ID: put it there and re-run the desktop's `x86-64-setup-syncthing-configure`.
 
 1. Grant it all-files access and notifications, and exempt it from battery optimisation:
    ```sh
-   adb shell appops set --user 21 com.github.catfriend1.syncthingfork MANAGE_EXTERNAL_STORAGE allow
-   adb shell pm grant --user 21 com.github.catfriend1.syncthingfork android.permission.POST_NOTIFICATIONS
+   adb shell appops set --user 25 com.github.catfriend1.syncthingfork MANAGE_EXTERNAL_STORAGE allow
+   adb shell pm grant --user 25 com.github.catfriend1.syncthingfork android.permission.POST_NOTIFICATIONS
    adb shell dumpsys deviceidle whitelist +com.github.catfriend1.syncthingfork
    ```
-2. **(Max)** Open RetroArch (AArch64) once in this profile so it creates `/storage/emulated/21/RetroArch/{saves,states,…}`.
-3. Syncthing-Fork → *Devices* → add **desktop** (its device ID: Syncthing on the desktop → *Show ID*), with `tcp://headscale.maximilien.leclei.net:22000` (the desktop's public address) first in its **Addresses**.
-4. *Folders* → *Add Folder*, one per folder (folder ID = label, shared with desktop):
+2. **(Max)** Open RetroArch (AArch64) once in this profile so it creates `/storage/emulated/25/RetroArch/{saves,states,…}`.
+3. Syncthing-Fork → *Devices* → add **desktop** (its device ID: Syncthing on the desktop → *Show ID*), with **Addresses** `tcp://headscale.maximilien.leclei.net:22000, dynamic` (the desktop's public address first).
+4. Accept each folder from its folder-share notification, choosing the path in the app's folder picker (*Advanced Directory Selection*); folder ID = label, shared with desktop:
 
 | Folder ID | Path | Type |
 |---|---|---|
-| `consume#play#digital#content` | `/storage/emulated/21/consume#play#digital#content` (create it in the picker) | Receive Only |
-| `consume#play#digital#self#RetroArch#saves` | `/storage/emulated/21/RetroArch/saves` | Send & Receive |
-| `consume#play#digital#self#RetroArch#states` | `/storage/emulated/21/RetroArch/states` | Send & Receive |
+| `consume#play#digital#content` | `/storage/emulated/25/consume#play#digital#content` (create it in the picker) | Receive Only |
+| `consume#play#digital#self#RetroArch#saves` | `/storage/emulated/25/RetroArch/saves` | Send & Receive |
+| `consume#play#digital#self#RetroArch#states` | `/storage/emulated/25/RetroArch/states` | Send & Receive |
 
 5. Settings → Behaviour → **Autostart: on**.
 
-Profile 21 may **not run in the background** (see the permissions table), so Syncthing only syncs while this profile is in front. Its always-on VPN is Proton VPN with *Block connections without VPN* **off** (the only profile without lockdown); it dials the desktop at its public address, `tcp://headscale.maximilien.leclei.net:22000`.
+Profile 25 **runs in the background** (see the permissions table), on purpose, so Syncthing syncs while another profile is in front. Its always-on VPN is Proton VPN with *Block connections without VPN*; it dials the desktop at its public address, `tcp://headscale.maximilien.leclei.net:22000`.
 
 ## Clip Send in ten profiles (phone-<ID>)
 
 Profiles **0 Owner, 10 Academia, 13 Discord, 22 Molly, 23 Brave, 24 ByteDance, 26 Reddit, 28 Proton, 29 Meta, 31 Tencent** share the clipboard through Clip Send. The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every device (including the other profiles, the S9, S10, tablet and TV). They first (2026-11-26) also got the S9's setup without RetroArch (Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, KDE Connect); all of it is removed since.
 
-Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): its Clip Send device name (its certificate, and its line in the hub's devices file). Their Headscale nodes (`phone-0`, `phone-10`, `phone-13`, `phone-22`, `phone-24`, `phone-26`, `phone-28`, `phone-29`, `phone-31`) were deleted on 2026-11-28. (Profile 21 is `phone` in Syncthing.)
+Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): its Clip Send device name (its certificate, and its line in the hub's devices file). Their Headscale nodes (`phone-0`, `phone-10`, `phone-13`, `phone-22`, `phone-24`, `phone-26`, `phone-28`, `phone-29`, `phone-31`) were deleted on 2026-11-28. (Profile 25 is `phone` in Syncthing.)
 
 1. **VPN: Proton VPN, at home and away.** Every profile uses its own Proton VPN connection (always-on, *Block connections without VPN*), so the profiles don't share an exit. Over adb, for a stopped profile (applies when it next starts; a running one needs `am stop-user`):
    ```sh
    adb shell settings put --user <ID> secure always_on_vpn_app ch.protonvpn.android
    adb shell settings put --user <ID> secure always_on_vpn_lockdown 1
    ```
-   Set 2026-11-27: Proton VPN in 10, 13, 22, 23, 24, 26, 28, 29, 31; Owner too on 2026-11-28 (Proton VPN installed there with `pm install-existing --user 0 ch.protonvpn.android`, then signed in). Tailscale was uninstalled from every profile on 2026-11-28; the desktop is no longer an exit node.
-2. **Syncthing-Fork:** removed from these profiles on 2026-11-28 (`pm uninstall --user <ID> com.github.catfriend1.syncthingfork`): they had only the shared drop folder, which Clip Send replaced (Share → *Copy everywhere*). Syncthing stays in profile 21 (RetroArch saves and states, the ROMs).
+   Set 2026-11-27: Proton VPN in 10, 13, 22, 23, 24, 26, 28, 29, 31; Owner too on 2026-11-28 (Proton VPN installed there with `pm install-existing --user 0 ch.protonvpn.android`, then signed in). Tailscale was uninstalled from every profile except 20 on 2026-11-28 (re-added there the same day); the desktop is no longer an exit node for these profiles.
+2. **Syncthing-Fork:** removed from these profiles on 2026-11-28 (`pm uninstall --user <ID> com.github.catfriend1.syncthingfork`): they had only the shared drop folder, which Clip Send replaced (Share → *Copy everywhere*). Syncthing stays in profile 25 (RetroArch saves and states, the ROMs).
 3. **KDE Connect:** set up here at first (clipboard only), removed on 2026-11-27 from every profile: Clip Send replaces it.
 
 **Clipboard: Clip Send** (the app in `clipsend/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect (removed) couldn't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped).
@@ -483,7 +496,8 @@ Paired with the desktop on 2026-11-26. GrapheneOS has no root here, so the port 
 - **Turn on:** Owner → Settings → System → Developer options → **Wireless debugging** (or its quick settings tile: Developer options → *Quick settings developer tiles*). Android turns it off after a restart and when the phone leaves the home Wi-Fi.
 - **Connect:** nothing to type. adb sees the phone on the LAN and connects by itself; `adb devices` lists it as `adb-39191FDJH003JE-8fGNet._adb-tls-connect._tcp` (model `Pixel_8`). Use that name with `adb -s`. If it does not show up: `adb mdns services`, then `adb connect <IP>:<port>` with the `_adb-tls-connect` line.
 - **Pair again** (new desktop, or after *Revoke USB debugging authorisations*): Wireless debugging → *Pair device with pairing code*, then `adb pair <IP>:<pairing port> <code>` on the desktop.
-- **Not over the tailnet:** the phone is no longer on it (Tailscale removed from every profile on 2026-11-28).
+- **Only while Owner is in front:** Wireless debugging works only then. The phone's IP on the home Wi-Fi changes with the profile in front (one MAC address per profile). To keep adb across profile switches, connect through Wireless debugging, then run `adb tcpip 5555`: adb then keeps working across profile switches until a restart or `adb usb`.
+- **Not over the tailnet:** only profile 20 is on it (Tailscale removed from every profile except 20 on 2026-11-28, re-added there the same day), and Wireless debugging needs Owner in front.
 - Leave Wireless debugging off when it is not needed: while on, any computer on the home Wi-Fi can ask to pair (it still needs the code shown on the phone).
 
 ## Not captured here (do these too)
