@@ -408,7 +408,6 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | Google Sheets | `com.google.android.apps.docs.editors.sheets` | 1.26.441.03.90 | Play Store |
 | Google Slides | `com.google.android.apps.docs.editors.slides` | 1.26.441.02.90 | Play Store |
 | Google Translate | `com.google.android.apps.translate` | 10.41.74.1009988391.3-release | Play Store |
-| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Waze | `com.waze` | 5.26.5.0 | Play Store |
 | YouTube | `com.google.android.youtube` | 21.44.534 | Play Store |
@@ -615,13 +614,13 @@ Checked 2026-11-25 over adb (system packages only, profile by profile). Graphene
 - Owner: `com.android.privatespace` not installed (Private Space unused).
 
 **Choices to redo:**
-- **HeliBoard in every profile except 17 rednote** (since 2026-11-29), the only keyboard enabled and the default; 27 Google has it too but keeps **Gboard** active. For a profile:
+- **HeliBoard in every profile except 17 rednote and 27 Google** (since 2026-11-29), the only keyboard enabled and the default; those two use **Gboard**. For a profile:
   ```sh
   adb shell pm install-existing --user <ID> helium314.keyboard
   adb shell settings put --user <ID> secure enabled_input_methods helium314.keyboard/.latin.LatinIME
   adb shell settings put --user <ID> secure default_input_method helium314.keyboard/.latin.LatinIME
   ```
-- AOSP keyboard (`com.android.inputmethod.latin`) **disabled** in every profile except 17 rednote, which has Gboard and keeps it. Do it after the replacement keyboard is installed and selected:
+- AOSP keyboard (`com.android.inputmethod.latin`) **disabled** in every profile except 17 rednote, which has Gboard and keeps it (Android leaves it *disabled until used* there). Do it after the replacement keyboard is installed and selected:
   ```sh
   for u in 0 $(seq 10 16) $(seq 18 33); do adb shell pm disable-user --user $u com.android.inputmethod.latin; done
   ```
