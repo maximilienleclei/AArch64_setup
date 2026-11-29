@@ -38,12 +38,12 @@ Read over adb on 2026-11-26 (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_se
 | 17 | rednote | none | – | no | no |
 | 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
-| 20 | Acode | none | – | no | no |
+| 20 | Acode | **yes** (password, 2026-11-29) | – | **yes** (2026-11-29) | no |
 | 21 | Jellyfin | none | – | no | no |
-| 22 | Molly | none | – | **yes** | no |
+| 22 | Molly | none | – | no (2026-11-29) | no |
 | 23 | Brave | **yes** | 3 | **yes** | **yes** |
 | 24 | ByteDance | none | – | no | no |
-| 25 | RetroArch | none | – | **yes** | no |
+| 25 | RetroArch | none | – | no (2026-11-29) | no |
 | 26 | Reddit | none | – | no | no |
 | 27 | Google | none | – | no | no |
 | 28 | Proton | **yes** | 2 | **yes** | **yes** |
@@ -54,6 +54,8 @@ Read over adb on 2026-11-26 (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_se
 | 33 | 33 | none | – | no | no |
 
 Profiles without a screen lock still have their own encryption, but it unlocks without any input when you switch to them. GrapheneOS also blocks the microphone for profiles running in the background (`no_record_audio`); that is automatic, not a setting.
+
+*Run in background* is the user restriction `no_run_in_background` (shown by `dumpsys user`); only Owner's Settings can change it (`pm set-user-restriction` from adb is refused). A profile without it is stopped as soon as you switch away. At most **5 profiles run at once**, Owner and the one in front included (fixed in GrapheneOS, no setting), so 3 places are left for Acode, Brave, Proton and Meta: when another profile starts, Android stops the least recently used one. Nothing starts them after a restart: open each once (unlocking those with a password), least important first, then go back to the one in use.
 
 ## Profiles
 
@@ -590,7 +592,7 @@ Set up and tested on 2026-11-29, including with the phone's Wi-Fi off (on mobile
 3. **On the desktop:** `adb connect localhost:15555`, then `adb -s localhost:15555 …`.
 
 Limits:
-- **Profile 20 must stay running and unlocked.** Android runs at most 5 profiles at once and stops the least recently used one when another starts, which stops the tunnel; a stopped profile 20 can only be restarted by unlocking it (its password). Simplest: stay in profile 20 while the tunnel is needed, or don't open other profiles meanwhile.
+- **Profile 20 must stay running.** It is allowed to run in the background (*Profile permissions and locks*), and Acode is exempt from battery optimisation (`adb shell dumpsys deviceidle whitelist +com.foxdebug.acode`) so the tunnel survives the screen being off. It still stops when three other background profiles (Brave, Proton, Meta) were used after it, or at a restart; then only unlocking it (its password) brings it back.
 - **A dead connection** is dropped by the desktop after 90 s (x86-64_setup's `/etc/ssh/sshd_config.d/11-x86-64-setup-keepalive.conf`), which frees port 15555 for the next one.
 
 ## Not captured here (do these too)
