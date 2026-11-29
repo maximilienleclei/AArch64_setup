@@ -97,7 +97,7 @@ public class ClipService extends AccessibilityService {
                     Clips.apply(this, answer);
                 }
             } catch (Exception e) {
-                // Desktop off, no network yet, Tailscale reconnecting...
+                // Desktop off, no network yet, VPN reconnecting...
                 debug("hub: " + e);
                 pause();
             }

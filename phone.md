@@ -59,11 +59,11 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 
 | # | Profile | Apps installed by you |
 |---|---|---|
-| 0 | Owner | 3 |
-| 10 | Academia | 10 |
+| 0 | Owner | 2 |
+| 10 | Academia | 8 |
 | 11 | Valve | 6 |
 | 12 | Hisense | 3 |
-| 13 | Discord | 7 |
+| 13 | Discord | 5 |
 | 14 | Communauto | 5 |
 | 15 | Taxi/Courrier | 11 |
 | 16 | Alibaba | 4 |
@@ -71,17 +71,17 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 | 18 | 18 | 1 |
 | 19 | Anthropic | 4 |
 | 20 | 20 | 1 |
-| 21 | Tailscale | 9 |
-| 22 | Molly | 9 |
-| 23 | Brave | 7 |
-| 24 | ByteDance | 7 |
+| 21 | Tailscale | 8 |
+| 22 | Molly | 7 |
+| 23 | Brave | 5 |
+| 24 | ByteDance | 5 |
 | 25 | 25 | 1 |
-| 26 | Reddit | 6 |
+| 26 | Reddit | 4 |
 | 27 | Google | 22 |
-| 28 | Proton | 13 |
-| 29 | Meta | 14 |
+| 28 | Proton | 11 |
+| 29 | Meta | 12 |
 | 30 | D-BOX | 10 |
-| 31 | Tencent | 10 |
+| 31 | Tencent | 8 |
 | 32 | Banking | 6 |
 | 33 | 33 | 0 |
 
@@ -94,8 +94,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | App | Package | Version | Source |
 |---|---|---|---|
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 10 – Academia
 
@@ -109,8 +108,6 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Outlook | `com.microsoft.office.outlook` | 5.2638.0 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Slack | `com.Slack` | 26.09.41.0 | Aurora Store |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 
 ### 11 – Valve
 
@@ -140,8 +137,6 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 
 ### 14 – Communauto
 
@@ -223,7 +218,8 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
+
+The profile's name is historical: Tailscale was removed from it on 2026-11-28, as from every profile.
 
 ### 22 – Molly
 
@@ -236,8 +232,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Molly (Signal fork) | `im.molly.app` | v8.19.2-4 | Accrescent |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 
 ### 23 – Brave
 
@@ -248,8 +242,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 
 ### 24 – ByteDance
 
@@ -259,8 +251,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Mobile Legends | `com.mobile.legends` | 2.2.16.12322 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 | TikTok | `com.zhiliaoapp.musically` | 47.1.4 | Aurora Store |
 
 ### 25 – 25 (unused)
@@ -279,8 +269,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Reddit | `com.reddit.frontpage` | 2026.38.0 | Aurora Store |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 
 ### 27 – Google
 
@@ -324,8 +312,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Proton Wallet | `me.proton.wallet.android` | 1.3.5 | Obtainium |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 
 ### 29 – Meta
 
@@ -341,8 +327,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Meta AI / Meta View | `com.facebook.stella` | 290.1.0.42.163 | Aurora Store |
 | Meta Quest (Horizon) | `com.oculus.twilight` | 391.0.0.20.229 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 | Threads | `com.instagram.barcelona` | 449.0.0.54.82 | Aurora Store |
 | WhatsApp | `com.whatsapp` | 2.26.37.73 | Aurora Store |
 
@@ -372,8 +356,6 @@ Emptied on 2026-11-26 to match profile 18: every app except Proton VPN removed (
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | League of Legends (Riot Mobile) | `com.riotgames.mobile.leagueconnect` | 5.8.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium |
 | WeChat | `com.tencent.mm` | 8.0.72 | Aurora Store |
 
 ### 32 – Banking
@@ -396,7 +378,7 @@ _No apps installed beyond the system ones._
 - **Accrescent**: Accrescent (app store), Molly (Signal fork)
 - **Aurora Store**: AliExpress, Alipay, BMO, Bolt, Claude, Communauto, Confluence, ConnectLife (Hisense), DiDi, Discord, DoorDash, Duo Mobile, Facebook, GameNative, Instagram, Jira, League of Legends (Riot Mobile), Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, Nextcloud, OneNote, Outlook, PayPal, RBC, Reddit, SkipTheDishes, Slack, Steam, Steam Chat, Steam Link, Teams, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wise
 - **GrapheneOS App Store**: Android Auto, Google Play Store, Google Play services (sandboxed)
-- **Obtainium**: Acode, Artemis (Moonlight fork), Brave, HeliBoard, Jellyfin, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale, mpv
+- **Obtainium**: Acode, Artemis (Moonlight fork), Brave, HeliBoard, Jellyfin, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, mpv
 - **Play Store**: Chargemap, Chrome, Gboard, Gemini, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, RedNote (Xiaohongshu), Waze, YouTube, YouTube Music
 - **manual APK**: Aurora Store, Obtainium
 - **built here** (`clipsend/`): Clip Send
@@ -412,7 +394,7 @@ Set up on 2026-11-26 (it used to live in the Dropbox profile, now emptied). The 
    adb shell dumpsys deviceidle whitelist +com.github.catfriend1.syncthingfork
    ```
 2. **(Max)** Open RetroArch (AArch64) once in this profile so it creates `/storage/emulated/21/RetroArch/{saves,states,…}`.
-3. Syncthing-Fork → *Devices* → add **desktop** (its device ID: Syncthing on the desktop → *Show ID*).
+3. Syncthing-Fork → *Devices* → add **desktop** (its device ID: Syncthing on the desktop → *Show ID*), with `tcp://headscale.maximilien.leclei.net:22000` (the desktop's public address) first in its **Addresses**.
 4. *Folders* → *Add Folder*, one per folder (folder ID = label, shared with desktop):
 
 | Folder ID | Path | Type |
@@ -423,56 +405,24 @@ Set up on 2026-11-26 (it used to live in the Dropbox profile, now emptied). The 
 
 5. Settings → Behaviour → **Autostart: on**.
 
-Profile 21 may **not run in the background** (see the permissions table), so Syncthing only syncs while this profile is in front. While this profile's active VPN is Proton VPN, the connection to the desktop goes through a public relay (slow); it is direct once the profile uses Tailscale (Headscale) instead.
+Profile 21 may **not run in the background** (see the permissions table), so Syncthing only syncs while this profile is in front. Its always-on VPN is Proton VPN with *Block connections without VPN* **off** (the only profile without lockdown); it dials the desktop at its public address, `tcp://headscale.maximilien.leclei.net:22000`.
 
-## Tailscale and Clip Send in ten profiles (phone-<ID>)
+## Clip Send in ten profiles (phone-<ID>)
 
-Profiles **0 Owner, 10 Academia, 13 Discord, 22 Molly, 23 Brave, 24 ByteDance, 26 Reddit, 28 Proton, 29 Meta, 31 Tencent** get the same setup as the S9, S10 and tablet, without RetroArch: Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, and KDE Connect (clipboard only). The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every paired device (including the other profiles, the S9, S10, tablet and TV).
+Profiles **0 Owner, 10 Academia, 13 Discord, 22 Molly, 23 Brave, 24 ByteDance, 26 Reddit, 28 Proton, 29 Meta, 31 Tencent** share the clipboard through Clip Send. The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every device (including the other profiles, the S9, S10, tablet and TV). They first (2026-11-26) also got the S9's setup without RetroArch (Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, KDE Connect); all of it is removed since.
 
-Each profile is its own device everywhere, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): Headscale node, Syncthing device, Clip Send device (its certificate). (Profile 21 stays `phone` in Syncthing.)
+Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): its Clip Send device name (its certificate, and its line in the hub's devices file). Their Headscale nodes (`phone-0`, `phone-10`, `phone-13`, `phone-22`, `phone-24`, `phone-26`, `phone-28`, `phone-29`, `phone-31`) were deleted on 2026-11-28. (Profile 21 is `phone` in Syncthing.)
 
-**Done over adb on 2026-11-26:**
-```sh
-# KDE Connect (since removed) was on no profile: F-Droid APK
-adb install --user 0 org.kde.kdeconnect_tp_13703.apk
-P="0 10 13 22 23 24 26 28 29 31"
-for u in $P; do for p in org.kde.kdeconnect_tp com.tailscale.ipn com.github.catfriend1.syncthingfork; do
-  adb shell pm install-existing --user $u $p; done; done
-for p in org.kde.kdeconnect_tp com.github.catfriend1.syncthingfork; do adb shell dumpsys deviceidle whitelist +$p; done
-for u in $P; do
-  adb shell pm grant --user $u org.kde.kdeconnect_tp android.permission.POST_NOTIFICATIONS
-  adb shell pm grant --user $u org.kde.kdeconnect_tp android.permission.READ_LOGS
-  adb shell appops set --user $u org.kde.kdeconnect_tp SYSTEM_ALERT_WINDOW allow
-  adb shell pm grant --user $u com.github.catfriend1.syncthingfork android.permission.POST_NOTIFICATIONS
-  adb shell appops set --user $u com.github.catfriend1.syncthingfork MANAGE_EXTERNAL_STORAGE allow
-  adb shell pm grant --user $u com.tailscale.ipn android.permission.POST_NOTIFICATIONS
-done
-```
-**Per profile (done over adb and the desktop on 2026-11-26 for 0, 10, 13, 22, 24, 26, 29, 31; 23 and 28 need their PIN):**
-
-| Profile | Headscale node | Tailnet IP | Syncthing listen / GUI port |
-|---|---|---|---|
-| 10 Academia | phone-10 | 100.64.0.8 | 22110 / 8410 |
-| 13 Discord | phone-13 | 100.64.0.9 | 22113 / 8413 |
-| 22 Molly | phone-22 | 100.64.0.10 | 22122 / 8422 |
-| 31 Tencent | phone-31 | 100.64.0.11 | 22131 / 8431 |
-| 24 ByteDance | phone-24 | 100.64.0.12 | 22124 / 8424 |
-| 26 Reddit | phone-26 | 100.64.0.13 | 22126 / 8426 |
-| 29 Meta | phone-29 | 100.64.0.14 | 22129 / 8429 |
-| 0 Owner | phone-0 | 100.64.0.15 | 22100 / 8400 |
-
-1. **VPN: Proton VPN by default, Tailscale away from home.** At home every profile uses its own Proton VPN connection (always-on, *Block connections without VPN*), so the profiles don't share an exit. Away, switch the profile to Tailscale with the desktop as exit node: Settings → Network & internet → VPN → Tailscale (gear) → *Always-on VPN* (*Replace*), *Block connections without VPN*; back home, the same with Proton VPN. Over adb, for a stopped profile (applies when it next starts; a running one needs `am stop-user`):
+1. **VPN: Proton VPN, at home and away.** Every profile uses its own Proton VPN connection (always-on, *Block connections without VPN*), so the profiles don't share an exit. Over adb, for a stopped profile (applies when it next starts; a running one needs `am stop-user`):
    ```sh
-   adb shell settings put --user <ID> secure always_on_vpn_app ch.protonvpn.android   # or com.tailscale.ipn
+   adb shell settings put --user <ID> secure always_on_vpn_app ch.protonvpn.android
    adb shell settings put --user <ID> secure always_on_vpn_lockdown 1
-   adb shell appops set --user <ID> com.tailscale.ipn ACTIVATE_VPN allow   # once, for Tailscale
    ```
-   Set 2026-11-27: Proton VPN in 10, 13, 22, 23, 24, 26, 28, 29, 31; Owner too on 2026-11-28 (Proton VPN installed there with `pm install-existing --user 0 ch.protonvpn.android`, then signed in). Only the TV uses the desktop as exit node all the time.
-2. **Tailscale:** *Get Started* → Settings → Accounts → ⋮ → *Use an alternate server* → `https://headscale.maximilien.leclei.net:8443` → *Add account*. Under lockdown the browser cannot open the login page; the registration ID is read from the activity stack instead (`adb shell dumpsys activity activities | grep -o 'hskey-authreq-[A-Za-z0-9_-]*'`). On the desktop: `sudo headscale auth register --auth-id <id> --user max`, `sudo headscale nodes rename -i <node> phone-<ID>`, `sudo headscale nodes tag -i <node> -t tag:limited`. Then *Exit node* → **desktop** (*Allow LAN access* off).
-3. **Syncthing-Fork:** removed from these profiles on 2026-11-28 (`pm uninstall --user <ID> com.github.catfriend1.syncthingfork`): they had only the shared drop folder, which Clip Send replaced (Share → *Copy everywhere*). Syncthing stays in profile 21 (RetroArch saves and states, the ROMs).
-4. **KDE Connect:** set up here at first (clipboard only), removed on 2026-11-27 from every profile: Clip Send replaces it.
+   Set 2026-11-27: Proton VPN in 10, 13, 22, 23, 24, 26, 28, 29, 31; Owner too on 2026-11-28 (Proton VPN installed there with `pm install-existing --user 0 ch.protonvpn.android`, then signed in). Tailscale was uninstalled from every profile on 2026-11-28; the desktop is no longer an exit node.
+2. **Syncthing-Fork:** removed from these profiles on 2026-11-28 (`pm uninstall --user <ID> com.github.catfriend1.syncthingfork`): they had only the shared drop folder, which Clip Send replaced (Share → *Copy everywhere*). Syncthing stays in profile 21 (RetroArch saves and states, the ROMs).
+3. **KDE Connect:** set up here at first (clipboard only), removed on 2026-11-27 from every profile: Clip Send replaces it.
 
-**Clipboard: Clip Send** (the app in `clipsend/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect can't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped). KDE Connect's clipboard is therefore off for the `phone-<ID>` devices (on the desktop: `setPluginEnabled kdeconnect_clipboard false`), and `READ_LOGS` revoked from it in every profile but Owner. KDE Connect keeps the clipboard of the tablet, S9, S10, TV and computers (text only).
+**Clipboard: Clip Send** (the app in `clipsend/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect (removed) couldn't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped).
 
 How it works, the desktop being the hub (`x86-64-setup-clipsend`, x86-64_setup `config/clipsend/`):
 
@@ -487,7 +437,7 @@ Images and files on the phone: the clipboard holds them as files of Clip Send, w
 
 Not sent back: a profile writing a clip it received is a copy too for Android; the hub ignores that profile's notices from the moment it hands the clip over until 3 s after the profile comes back waiting (once the clip is written), and one copy logged twice is read once. Clip Send never sends a clip it wrote itself (its label is "Clip Send").
 
-The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on); one on Tailscale can also use the tailnet address, `100.64.0.1`, tried next. Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipsend_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after its Headscale node (`phone-<ID>`, `s9`...), issued by `x86-64_setup/config/clipsend/clipsend_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipsend_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while its Headscale node exists. **Revoking a lost device: `sudo headscale nodes delete -i <id>`** cuts its tailnet and its Clip Send access within a minute (x86-64-setup-clipsend-nodes publishes the node names every minute). A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
+The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). Profiles configured before 2026-11-28 still list the tailnet address `100.64.0.1` after it as a fallback; it no longer answers. Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipsend_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/config/clipsend/clipsend_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipsend_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clip Send/devices` on the desktop (one name per line, `#` comments allowed; `clipsend_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
 
 What you see: after each copy, Android's "Clip Send pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clip Send update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive).
 
@@ -496,15 +446,14 @@ What you see: after each copy, Android's "Clip Send pasted from your clipboard" 
 | Installed | Owner and 10, 13, 22, 24, 26, 28, 29, 31 (accessibility service *Clip Send* on). 23: to do, with its PIN |
 | Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash clipsend/build.sh`; signing key in `clipsend/secrets/` (git-ignored, keep it: another key can't update the app) |
 | Install | `adb install -r --user <ID> clipsend/clipsend.apk` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipsend` once one profile has it |
-| Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipsend/.ConfigReceiver --es hosts headscale.maximilien.leclei.net,100.64.0.1 --ei port 1765 --es key <key> --es pin <SHA-256 of the certificate> --es client "$(config/clipsend/clipsend_device_cert.sh phone-<ID>)"` (`openssl x509 -in secrets/clipsend_tls.crt -outform der \| sha256sum`; `--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
+| Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipsend/.ConfigReceiver --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key <key> --es pin <SHA-256 of the certificate> --es client "$(config/clipsend/clipsend_device_cert.sh phone-<ID>)"` (`openssl x509 -in secrets/clipsend_tls.crt -outform der \| sha256sum`; `--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
 | Permissions | `pm grant --user <ID> local.clipsend android.permission.ACCESS_LOCAL_NETWORK` |
 | Turn on | `adb shell settings put --user <ID> secure enabled_accessibility_services local.clipsend/local.clipsend.ClipService` and `... secure accessibility_enabled 1`; Owner also `pm grant --user 0 local.clipsend android.permission.READ_LOGS` |
 | Debug | `--ez debug true` to the same broadcast: logs (tag `ClipSend`) what happens; Owner's watcher then logs every line it reads |
 
 Switching profiles over adb sometimes leaves an empty password-like screen: turning the screen off and on again gets past it.
 
-
-**Privacy:** whatever is copied anywhere (a password from Proton Pass included, images and files too) reaches the clipboard of every one of these profiles, where the foreground app can read it, and the latest image or files are in every profile's file picker: TikTok, WeChat, Meta's apps, Discord, Reddit. Files in the `Syncthing` folder are likewise readable by apps with storage or media access in these profiles.
+**Privacy:** whatever is copied anywhere (a password from Proton Pass included, images and files too) reaches the clipboard of every one of these profiles, where the foreground app can read it, and the latest image or files are in every profile's file picker: TikTok, WeChat, Meta's apps, Discord, Reddit.
 
 ## Removed and disabled system apps
 
@@ -534,7 +483,7 @@ Paired with the desktop on 2026-11-26. GrapheneOS has no root here, so the port 
 - **Turn on:** Owner → Settings → System → Developer options → **Wireless debugging** (or its quick settings tile: Developer options → *Quick settings developer tiles*). Android turns it off after a restart and when the phone leaves the home Wi-Fi.
 - **Connect:** nothing to type. adb sees the phone on the LAN and connects by itself; `adb devices` lists it as `adb-39191FDJH003JE-8fGNet._adb-tls-connect._tcp` (model `Pixel_8`). Use that name with `adb -s`. If it does not show up: `adb mdns services`, then `adb connect <IP>:<port>` with the `_adb-tls-connect` line.
 - **Pair again** (new desktop, or after *Revoke USB debugging authorisations*): Wireless debugging → *Pair device with pairing code*, then `adb pair <IP>:<pairing port> <code>` on the desktop.
-- **Not over the tailnet:** Tailscale runs only in profile 21, and adbd runs outside it, so the phone's tailnet address does not carry adb.
+- **Not over the tailnet:** the phone is no longer on it (Tailscale removed from every profile on 2026-11-28).
 - Leave Wireless debugging off when it is not needed: while on, any computer on the home Wi-Fi can ask to pair (it still needs the code shown on the phone).
 
 ## Not captured here (do these too)

@@ -8,7 +8,7 @@ import android.util.Log;
 
 /**
  * adb shell am broadcast --user N -f 0x20 -n local.clipsend/.ConfigReceiver \
- *     --es hosts headscale.maximilien.leclei.net,100.64.0.1 --ei port 1765 --es key HEX \
+ *     --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key HEX \
  *     --es pin SHA256HEX --es client KEY:CERT [--es name NAME] [--ez debug true]
  * Any extra left out keeps its value. NAME defaults to phone-<profile ID>; PIN
  * is the SHA-256 of the hub's certificate; CLIENT is this device's, from

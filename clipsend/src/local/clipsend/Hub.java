@@ -37,7 +37,8 @@ import org.json.JSONObject;
 /**
  * The desktop's hub (x86-64_setup, config/clipsend/clipsend_hub.py), over
  * HTTPS with its own certificate, pinned, and this device's certificate,
- * named after its Headscale node (deleting the node revokes it). The token
+ * named after the device (phone-<ID>, s9...) and accepted only while that name
+ * is listed in the hub's devices file (deleting the line revokes it). The token
  * proves a request comes from Clip Send and not from another app of the
  * profile, which can reach the same port.
  */
@@ -60,13 +61,14 @@ final class Hub {
         }
     }
 
-    /** The host that answered last: the home network's or the tailnet's address. */
+    /** The host that answered last, as an index into the configured hosts. */
     private static volatile int current;
 
     /**
      * Connected to the first host that answers, starting with the last one
-     * that did: at home the desktop's home address (the phones use Proton
-     * VPN there), away its tailnet address (on Tailscale).
+     * that did: the desktop's public name, reached through Proton VPN at home
+     * and away. A tailnet address after it in the configured hosts is only a
+     * leftover fallback: no device is on the tailnet any more.
      */
     private static HttpURLConnection open(Context context, String path, int readTimeout,
             Consumer<HttpURLConnection> prepare) throws IOException {

@@ -11,7 +11,7 @@ Secrets are not in this file (this repository is public):
 ## 0. Get adb access
 
 1. **(Max)** Settings → System → About → press *Build* 7 times to unlock Developer options. Then in Developer options, turn on *USB debugging* and *Network debugging* (adb over TCP port 5555).
-2. From the desktop: `adb connect <TV IP>:5555`. **(Max)** On the TV, accept *Allow USB debugging?* with *Always allow from this computer* ticked.
+2. From the desktop, on the home Wi-Fi: `adb connect 192.168.2.14:5555` (the old tailnet address no longer works). **(Max)** On the TV, accept *Allow USB debugging?* with *Always allow from this computer* ticked.
 3. Leave Developer options on: the RetroArch automation (section 6) relies on adb-granted permissions.
 
 ## 1. Apps
@@ -199,7 +199,7 @@ Max's earlier Custom settings (before the reset) are kept on the desktop in `/ho
 
 ## 5. Network: Proton VPN
 
-The TV runs the **Proton VPN app** as its **always-on VPN** (lockdown/"block connections without VPN" **off**). Proton has one app for phones and TVs; on a TV it shows the TV interface.
+The TV runs the **Proton VPN app** as its **always-on VPN**, with lockdown ("block connections without VPN") **on** since 2026-11-28. Proton has one app for phones and TVs; on a TV it shows the TV interface.
 
 1. Install it from Obtainium (section 1). If GitHub rate-limits the TV (*Too many requests*, common while the TV has no VPN), download the same APK on the desktop and `adb install` it; Obtainium still tracks it.
 2. **(Max)** Open Proton VPN on the TV and sign in by scanning its QR code with a phone signed in to Proton (or *Trouble signing in?* for a code to enter on the website). The password is never typed on the TV.
@@ -207,7 +207,7 @@ The TV runs the **Proton VPN app** as its **always-on VPN** (lockdown/"block con
 4. Always-on:
    ```
    adb shell settings put secure always_on_vpn_app ch.protonvpn.android
-   adb shell settings put secure always_on_vpn_lockdown 0
+   adb shell settings put secure always_on_vpn_lockdown 1
    ```
 5. Check from the TV: `adb shell ping -c2 <desktop IP>` and `adb shell ping -c2 github.com` both answer; Jellyfin answers: `adb shell '(printf "GET /System/Info/Public HTTP/1.0\r\n\r\n"; sleep 3) | toybox nc <desktop IP> 8096 | head -1'` shows `HTTP/1.1 200 OK`.
 
@@ -314,27 +314,25 @@ mpv shows video through a CRT shader: **Philips 27PS55** by Syboxez, based on CR
    *Use gpu-next* is switched on in the same screen, but `vo=gpu` above takes precedence; the shader was made for `vo=gpu`.
 3. `input.conf`: not recorded (Advanced → Edit input.conf, not checked on 2026-11-25).
 
-### Syncthing-Fork (four folders)
+### Syncthing-Fork (three folders)
 
-The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its four folders with these local paths (read from the app on 2026-11-26, all *Up to Date*):
+The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its three folders with these local paths (read from the app on 2026-11-26, all *Up to Date*):
 
 | Folder ID | Local path on the TV | Type here |
 |---|---|---|
 | `consume#play#digital#content` | `/storage/emulated/0/consume#play#digital#content` (~9.3 GB: games for RetroArch) | receive only |
 | `consume#play#digital#self#RetroArch#saves` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/saves` | send & receive |
 | `consume#play#digital#self#RetroArch#states` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/states` | send & receive |
-| `Syncthing` | `/storage/emulated/0/Syncthing` | send & receive |
 
-The `Syncthing` folder moves files between all devices (the desktop's end is `~/cloud/Proton Drive/Syncthing`; the computers get it through Proton Drive). Added 2026-11-26 with *Add folder* (ID and label `Syncthing`, shared with desktop).
+The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clip Send replaces it.
 
 Saves and states sit in the 32-bit RetroArch's own media folder (`Android/media/com.retroarch/…`), not in `/storage/emulated/0/RetroArch` like on the phones and the tablet.
 
 Settings → Behaviour → **Autostart: on** (start at boot). It was off until 2026-11-26, so after a TV restart Syncthing stayed stopped until opened by hand. Keep Syncthing-Fork exempt from battery optimisation (section 2). If the desktop was reinstalled, its device ID is new.
 
-### Tailscale and Clip Send (2026-11-27)
+### Clip Send (2026-11-27)
 
-The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (2026-11-28; Tailscale uninstalled), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen), Clip Send as before.
-
+The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (2026-11-28; Tailscale was uninstalled then and its Headscale node `tv` deleted), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen), Clip Send as before.
 
 **Clip Send** (`clipsend/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart.
 

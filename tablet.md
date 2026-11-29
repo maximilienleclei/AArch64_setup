@@ -10,7 +10,7 @@ Use it to put the tablet back after a factory reset. Steps that need the screen 
 
 ## 1. Apps
 
-Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium), then import `android-nolock-portable-obtainium.json` (next to this file; one list shared by the S9, S10 and tablet, which run the same 11 Obtainium apps with the same settings; TiviMate is not in it): Obtainium → Settings → Import/export → *Obtainium import*, and install each app from Obtainium. Jellyfin asks which APK: pick `libre-release`; Proton VPN: `production-vanilla-direct-release`. Pick the `arm64-v8a` APK when a release offers several.
+Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium), then import `android-nolock-portable-obtainium.json` (next to this file; one list shared by the S9, S10 and tablet, which run the same 9 Obtainium apps with the same settings; TiviMate is not in it): Obtainium → Settings → Import/export → *Obtainium import*, and install each app from Obtainium. Jellyfin asks which APK: pick `libre-release`; Proton VPN: `production-vanilla-direct-release`. Pick the `arm64-v8a` APK when a release offers several.
 
 | App | Package | Version (2026-11-26) | Source |
 |---|---|---|---|
@@ -18,10 +18,8 @@ Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium),
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium: https://github.com/ProtonVPN/android-app |
 | Brave | `com.brave.browser` | 1.100.58 (1.100.59 offered) | Obtainium: https://github.com/brave/brave-browser |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium: https://github.com/heliborg/heliboard (APK `HeliBoard_<version>-release.apk`); the only keyboard |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium: https://github.com/tailscale/tailscale-android |
 | Jellyfin (mobile) | `org.jellyfin.mobile` | 2.7.3 | Obtainium: https://github.com/jellyfin/jellyfin-android |
 | mpv | `is.xyz.mpv` | 2026-09-17-release | Obtainium: https://github.com/mpv-android/mpv-android |
-| KDE Connect | `org.kde.kdeconnect_tp` | 1.37.3 | Obtainium: https://f-droid.org/en/packages/org.kde.kdeconnect_tp |
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium: https://buildbot.libretro.com/stable/ |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium: https://github.com/researchxxl/syncthing-android |
 | PipePipe (YouTube without ads, SponsorBlock built in) | `InfinityLoop1309.NewPipeEnhanced` | 5.6.0 | Obtainium: https://github.com/InfinityLoop1308/PipePipe (APK filter `arm64-v8a`; betas are GitHub pre-releases, which Obtainium skips) |
@@ -33,7 +31,7 @@ Samsung also installed three language packs itself (Bixby on-device English and 
 
 After adding, removing or changing an Obtainium app, do it on all three (S9, S10, tablet) — or change it on one, export, and import the export on the other two — then replace `android-nolock-portable-obtainium.json` with the export (Obtainium → Settings → Import/export → *Obtainium export*).
 
-Artemis was removed on 2026-11-26 (it could control the desktop through Apollo, and this device has no screen lock); the Headscale rules no longer let this device reach Apollo.
+Artemis was removed on 2026-11-26 (it could control the desktop through Apollo, and this device has no screen lock).
 
 ## 2. Removed and disabled system apps (bloat)
 
@@ -151,33 +149,34 @@ Removing Google before setup finishes can break the setup wizard: finish setup f
 | Home app | One UI Home (`com.sec.android.app.launcher`) |
 | Keyboard | **HeliBoard** (`helium314.keyboard/.latin.LatinIME`), the only one enabled; the built-in Samsung Keyboard (`com.samsung.android.honeyboard`) is disabled (section 2). `adb shell ime set helium314.keyboard/.latin.LatinIME` |
 | Always-on VPN | **Proton VPN**, *Block connections without VPN* **on**, at home and away; **Tailscale uninstalled** (2026-11-28): nothing here depends on the desktop for internet. The desktop is reached through the internet like any other place: Clip Send (`headscale.maximilien.leclei.net:1765`), Syncthing (`tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses) and Jellyfin (`https://jellyfin.maximilien.leclei.net:8920/<secret path>`, x86-64_setup's `secrets/jellyfin_path`; signed in as `max` with Quick Connect, approved from the desktop). Over adb: `settings put secure always_on_vpn_app ch.protonvpn.android`, `always_on_vpn_lockdown 1`, applied at the next restart (uninstalling the VPN app that was always-on clears both: set them after) |
-| Screen lock | Swipe (no PIN or password, since 2026-11-26): storage unlocks at boot, so Tailscale is up right after a restart. Anyone holding the tablet can use it, including KDE Connect (clipboard only); Artemis was removed for this reason |
+| Screen lock | Swipe (no PIN or password, since 2026-11-26): storage unlocks at boot, so the always-on VPN is up right after a restart. Anyone holding the tablet can use it; Artemis was removed for this reason |
 | Screen timeout | 30 seconds |
 | Adaptive brightness | Off |
 | Auto-rotate | On |
 | Developer options / USB debugging | On |
-| Battery optimisation exemptions | Jellyfin, Syncthing-Fork, KDE Connect |
+| Battery optimisation exemptions | Jellyfin, Syncthing-Fork |
 
 ```sh
-for p in org.jellyfin.mobile com.github.catfriend1.syncthingfork org.kde.kdeconnect_tp; do adb shell dumpsys deviceidle whitelist +$p; done
+for p in org.jellyfin.mobile com.github.catfriend1.syncthingfork; do adb shell dumpsys deviceidle whitelist +$p; done
 ```
 
 ## 4. App setup
 
-### Syncthing-Fork (four folders)
+### Syncthing-Fork (three folders)
 
-The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`, device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept the four folders it shares, with these local paths:
+The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`, device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept the three folders it shares, with these local paths:
 
 | Folder ID | Local path | Type here |
 |---|---|---|
 | `consume#play#digital#content` | `/storage/emulated/0/consume#play#digital#content` (~9.3 GB of games) | receive only |
 | `consume#play#digital#self#RetroArch#saves` | `/storage/emulated/0/RetroArch/saves` | send & receive |
 | `consume#play#digital#self#RetroArch#states` | `/storage/emulated/0/RetroArch/states` | send & receive |
-| `Syncthing` | `/storage/emulated/0/Syncthing` | send & receive |
 
-The `Syncthing` folder moves files between all devices: drop a file in on one, it appears on the others (the desktop's end is `~/cloud/Proton Drive/Syncthing`, so the computers get it through Proton Drive). Added 2026-11-26; on a phone with root it can be accepted through Syncthing-Fork's local API, otherwise add it in the app (this tablet has no root): *Add folder*, label and ID `Syncthing`, directory `/storage/emulated/0/Syncthing` (the *Advanced Directory Selection* button next to Directory), share with `desktop`. Checked both ways on the tablet on 2026-11-26.
+The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clip Send replaces it.
 
 If the desktop was reinstalled, its device ID is new: replace it here.
+
+The desktop device's **Addresses**: `tcp://headscale.maximilien.leclei.net:22000` (the desktop's public address) first; the old tailnet address `100.64.0.1` no longer works.
 
 In Syncthing-Fork → Settings → Behaviour, turn **Autostart** on so it starts at boot (it was off on the TV, where Syncthing then stayed stopped after every restart).
 
@@ -187,7 +186,7 @@ Its folder is `/storage/emulated/0/RetroArch`. Saves and states come back throug
 
 ## 5. Not captured here
 
-- Logins: Proton VPN, Tailscale (Headscale), Jellyfin, Brave.
+- Logins: Proton VPN, Jellyfin, Brave.
 - RetroArch config and playlists (`/storage/emulated/0/RetroArch/config`, `playlists`).
 - Samsung settings beyond the table above (display mode, S Pen, edge panels…).
 
@@ -195,27 +194,12 @@ Its folder is `/storage/emulated/0/RetroArch`. Saves and states come back throug
 
 Samsung's own system (user build): no rooted debugging, so no permanent fixed port.
 
-1. With the cable once: `adb tcpip 5555`. Until the next restart: `adb connect 192.168.2.145:5555` at home, `100.64.0.7:5555` over the tailnet from anywhere.
+1. With the cable once: `adb tcpip 5555`. Until the next restart: `adb connect 192.168.2.145:5555` on the home Wi-Fi (the old tailnet address `100.64.0.7` no longer works).
 2. After a restart: tap the **Wireless debugging** tile in quick settings (Developer options → *Quick settings developer tiles* → Wireless debugging; home Wi-Fi is "always allowed"), find the port with `adb mdns services`, `adb connect IP:PORT`, then `adb tcpip 5555` again.
 
-### Tailscale (Headscale tailnet, desktop as exit node away from home)
+### Tailscale (removed)
 
-The phone is on the tailnet of the desktop's own Headscale server, and uses the desktop as **exit node**: its internet traffic goes through the tailnet to the desktop and leaves through the desktop's Proton VPN (whose kill switch then also covers the phone). Syncthing is direct over the tailnet, at home or away.
-
-1. **(Max)** Tailscale app → log out of anything else → on the login screen, menu → **Use an alternate server** → `https://headscale.maximilien.leclei.net:8443` → **Log in**. The browser shows `headscale auth register --auth-id hskey-authreq-… --user USERNAME`.
-2. On the desktop: `sudo headscale auth register --auth-id <that id> --user max`, then `sudo headscale nodes rename -i <id> tablet` if it registered under another name (`sudo headscale nodes list`).
-3. Tailscale app → **Exit node** → **desktop**. *Allow LAN access*: off.
-4. Check: `adb shell curl -s https://api.ipify.org` shows the desktop's Proton VPN address, not the home one.
-
-Only one VPN runs at a time on Android, so Tailscale replaces the Proton VPN app as the active VPN. Tailscale is the always-on VPN with *Block connections without VPN* on: nothing leaves outside the VPN, even right after a restart.
-
-**When the desktop is off**, the tablet has no internet through the exit node. To fall back to Proton VPN: Settings → Connections → More connection settings → VPN → Tailscale (gear) → turn off *Always-on VPN* and *Block connections without VPN* → open Proton VPN and connect. Undo the same way when the desktop is back. Wi-Fi with a login page (hotels, airports) also needs lockdown off for the login.
-
-The tailnet address is fixed by Headscale (100.64.0.7); the desktop's Syncthing dials it first (`TAILNET` in `config/syncthing/syncthing_configure.py` of `x86-64_setup`).
-
-Tag it on the desktop: `sudo headscale nodes tag -i <id> -t tag:limited` (only the desktop's Syncthing, Jellyfin, KDE Connect and the exit node).
-
-Syncthing-Fork → desktop device → **Addresses**: `tcp://100.64.0.1:22000, tcp://192.168.2.12:22000, dynamic`.
+Tailscale was removed on 2026-11-28: the tablet no longer goes through the desktop (no exit node), and its Headscale node `tablet` was deleted (Headscale now has only the computers). Proton VPN is the always-on VPN (section 3).
 
 ### mpv (CRT shader)
 
@@ -239,30 +223,10 @@ Same settings on the S9, S10 and tablet (2026-11-26); everything else at HeliBoa
 - Emoji key: on. Language switch key: on.
 - Gesture typing: floating preview text off; the gesture-data promotion dialog dismissed for good.
 - Key sound and vibration: defaults.
-- Gesture typing uses Google's closed library `libjni_latinimegoogle.so` (arm64, SHA-256 `b1049983e6ac5cfc6d1c66e38959751044fad213dff0637a6cf1d2a2703e754f`): **(Max)** HeliBoard → Settings → Gesture Typing → load library → pick it from Download. It is not open source and not stored here.
+- Gesture typing uses Google's closed library `libjni_latinimegoogle.so` (arm64, SHA-256 `b1049983e6ac5cfc6d1c66e38959751044fad213dff0637a6cf1d2a2703e754f`): **(Max)** HeliBoard → Settings → Gesture Typing → load library → pick it (copy it to Download for this). HeliBoard keeps its own copy, so the file in Download was deleted afterwards (2026-11-28). It is not open source and not stored here.
 
 To copy them to another device: HeliBoard → Settings → Advanced → *Backup and restore* → Backup on a configured device, then Restore on the new one. The backup also holds HeliBoard's **clipboard history**: empty its `CLIPBOARD` table (`heliboard.db` inside the zip) before restoring it elsewhere.
 
 ### KDE Connect (removed)
 
 KDE Connect was removed on 2026-11-27: Clip Send (above) shares the clipboard, text, images and files, with the desktop and every other device.
-
-### KDE Connect (clipboard only; paired with the desktop)
-
-```sh
-adb shell pm grant org.kde.kdeconnect_tp android.permission.POST_NOTIFICATIONS
-adb shell dumpsys deviceidle whitelist +org.kde.kdeconnect_tp
-# Automatic phone → desktop clipboard (Android 10+ blocks background clipboard reads;
-# with log access KDE Connect notices copies). Android 13+ only offers *Allow one-time access*:
-# the prompt comes back whenever KDE Connect's process restarts (reboot, app update).
-adb shell pm grant org.kde.kdeconnect_tp android.permission.READ_LOGS
-adb shell appops set org.kde.kdeconnect_tp SYSTEM_ALERT_WINDOW allow
-```
-
-1. KDE Connect → *Pair new device* → ⋮ → *Add devices by IP* → `100.64.0.1` (the desktop's tailnet address, so it is found away from home too).
-2. Tap **desktop** → *Request pairing* (on the home Wi-Fi the desktop appears without step 1); accept on the desktop (`kdeconnect-cli -d <id> --pair`, ids from `kdeconnect-cli -l`).
-
-The Headscale access rules allow the desktop's KDE Connect ports (1714–1764) for this phone.
-
-On the desktop, KDE Connect accepts only the **clipboard** from this device; all its other plugins are off for it (no file sharing, remote input, commands, notifications, media control or file browsing), because the device has no screen lock. Set on the desktop per device: `busctl --user call org.kde.kdeconnect /modules/kdeconnect/devices/<id> org.kde.kdeconnect.device setPluginEnabled sb <plugin> false`, for every plugin except `kdeconnect_clipboard`; saved in `~/app/KDEConnect/.config/kdeconnect/<id>/config`.
-
