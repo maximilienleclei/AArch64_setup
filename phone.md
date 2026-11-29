@@ -114,7 +114,7 @@ Read over adb on 2026-11-29: a screenshot plus `uiautomator dump` of the launche
 | 22 | Molly | row 6: · · · Molly |
 | 23 | Brave | row 6: · · · Brave |
 | 24 | ByteDance | row 6: · · Mobile Legends: Bang Bang, TikTok |
-| 25 | RetroArch | row 5: · · RetroArch (AArch64), Syncthing-Fork; row 6 left empty on purpose (the one exception to the rule) |
+| 25 | RetroArch | row 5: · · RetroArch (AArch64), Syncthing-Fork; row 6 left empty on purpose: the 8BitDo FlipPad covers the bottom row (the one exception to the rule) |
 | 26 | Reddit | row 6: · · · Reddit |
 | 27 | Google | row 2: · · · Calendar; row 3: Chrome, Docs, Drive, Gemini; row 4: Gmail, Google, Google Earth, Maps; row 5: Meet, Play Store, Sheets, Slides; row 6: Translate, Waze, YouTube, YT Music |
 | 28 | Proton | row 5: Lumo, Proton Calendar, Proton Drive, Proton Mail; row 6: Proton Meet, Proton Pass, Proton VPN, Proton Wallet |
