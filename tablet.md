@@ -28,7 +28,7 @@ Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium),
 
 On 2026-11-26 the tablet was aligned with the S9 and S10: Proton Mail, Calendar, Drive, Pass and Meet, Signal, Aurora Store and Rain were removed (HeliBoard was reinstalled, with default settings). Its WebView (`com.google.android.webview`) is the system copy 140.0.7339.207 with an update to **157.0.8103.52** installed by Aurora on 2026-11-26, before Aurora was removed: nothing updates it now, and a reset goes back to 140.
 
-Samsung also installed three language packs itself (Bixby on-device English and French, English↔French translation); nothing to do for them.
+Samsung also installed three language packs itself (Bixby on-device English and French, English↔French translation); the two Bixby ones were removed on 2026-11-29 (section 2), the translation one stays.
 
 After adding, removing or changing an Obtainium app, do it on all three (S9, S10, tablet) — or change it on one, export, and import the export on the other two — then replace `android-nolock-portable-obtainium.json` with the export (Obtainium → Settings → Import/export → *Obtainium export*).
 
@@ -36,7 +36,7 @@ Artemis was removed on 2026-11-26 (it could control the desktop through Apollo, 
 
 ## 2. Removed and disabled system apps (bloat)
 
-Removed with `pm uninstall --user 0` (84 packages): all of Google (Play Store, Play services, Chrome, Gmail, Maps, YouTube, Gemini, Assistant, Messages, Meet…), Microsoft (OneDrive, Link to Windows), Samsung Cloud and Pass (Samsung Account, `com.osp.app.signin`, is kept, with no account signed in), Bixby, Secure Folder, Smart Switch, AR Emoji, Routines, Kids and Parental care, and others. They stay in the system image, so a reset or a One UI update can bring them back; re-run this.
+Removed with `pm uninstall --user 0` (131 packages): all of Google (Play Store, Play services, Chrome, Gmail, Maps, YouTube, Gemini, Assistant, Messages, Meet…), Microsoft (OneDrive, Link to Windows), Samsung Cloud and Pass (Samsung Account, `com.osp.app.signin`, is kept, with no account signed in), Bixby, Secure Folder, Smart Switch, AR Emoji, Routines, Kids and Parental care, and others. On 2026-11-29, 47 more: telemetry (`knox.analytics.uploader`, `dsms`, `da.daagent`), the text-to-speech voices except English (UK, US) and French, Bixby's leftovers, the phone parts (Phone, in-call screen, call and text on other devices), Contacts, Samsung Video, Interpreter, Reading glass, the Edge panels, clock pack, picture-frame widget, live wallpapers, game tools and Game Optimizing Service, Buds and earphone managers, the McAfee device security scan, Galaxy Store with its billing, and Samsung push. Find My Mobile (`com.samsung.android.fmm`) stays: Samsung protects it (`Failed to uninstall`, and `disable-user` is refused too); with no Samsung account it does nothing. They stay in the system image, so a reset or a One UI update can bring them back; re-run this.
 
 ```sh
 for p in \
@@ -86,24 +86,62 @@ for p in \
   com.microsoft.appmanager \
   com.microsoft.skydrive \
   com.mygalaxy.service \
+  com.samsung.SMT.lang_ar_ae_m00 \
+  com.samsung.SMT.lang_de_de_f00 \
+  com.samsung.SMT.lang_es_es_f00 \
+  com.samsung.SMT.lang_es_mx_f00 \
+  com.samsung.SMT.lang_es_us_f00 \
+  com.samsung.SMT.lang_hi_in_f00 \
+  com.samsung.SMT.lang_id_id_f00 \
+  com.samsung.SMT.lang_it_it_f00 \
+  com.samsung.SMT.lang_ja_jp_f00 \
+  com.samsung.SMT.lang_pl_pl_f00 \
+  com.samsung.SMT.lang_pt_br_f00 \
+  com.samsung.SMT.lang_ru_ru_f00 \
+  com.samsung.SMT.lang_th_th_f00 \
+  com.samsung.SMT.lang_vi_vn_f00 \
+  com.samsung.SMT.lang_zh_cn_f00 \
+  com.samsung.SMT.lang_zh_hk_f00 \
+  com.samsung.SMT.lang_zh_tw_f00 \
+  com.samsung.accessory.budsunitemgr \
+  com.samsung.android.app.clipboardedge \
+  com.samsung.android.app.clockpack \
+  com.samsung.android.app.contacts \
   com.samsung.android.app.dressroom \
+  com.samsung.android.app.earphonetypec \
+  com.samsung.android.app.interpreter \
   com.samsung.android.app.parentalcare \
+  com.samsung.android.app.readingglass \
   com.samsung.android.app.routines \
   com.samsung.android.app.sharelive \
+  com.samsung.android.app.taskedge \
   com.samsung.android.app.watchmanagerstub \
   com.samsung.android.aremoji \
   com.samsung.android.aremojieditor \
   com.samsung.android.aware.service \
   com.samsung.android.beaconmanager \
   com.samsung.android.bixby.agent \
+  com.samsung.android.bixby.ondevice.enus \
+  com.samsung.android.bixby.ondevice.frfr \
   com.samsung.android.bixby.wakeup \
+  com.samsung.android.bixbyvision.framework \
   com.samsung.android.callassistant \
+  com.samsung.android.callbgprovider \
+  com.samsung.android.da.daagent \
+  com.samsung.android.dialer \
   com.samsung.android.dqagent \
+  com.samsung.android.dsms \
   com.samsung.android.dynamiclock \
   com.samsung.android.easysetup \
   com.samsung.android.fast \
   com.samsung.android.forest \
+  com.samsung.android.game.gametools \
+  com.samsung.android.game.gos \
+  com.samsung.android.incallui \
+  com.samsung.android.intellivoiceservice \
   com.samsung.android.kidsinstaller \
+  com.samsung.android.knox.analytics.uploader \
+  com.samsung.android.mdecservice \
   com.samsung.android.mdx \
   com.samsung.android.mdx.kit \
   com.samsung.android.mobileservice \
@@ -113,17 +151,26 @@ for p in \
   com.samsung.android.scloud \
   com.samsung.android.service.peoplestripe \
   com.samsung.android.service.tagservice \
+  com.samsung.android.sm.devicesecurity \
+  com.samsung.android.smartcallprovider \
   com.samsung.android.smartsuggestions \
   com.samsung.android.smartswitchassistant \
   com.samsung.android.stickercenter \
+  com.samsung.android.video \
   com.samsung.android.visionintelligence \
   com.samsung.android.visual.cloudcore \
+  com.samsung.android.wallpaper.live \
+  com.samsung.android.widget.pictureframe \
+  com.samsung.gpuwatchapp \
   com.samsung.knox.securefolder \
   com.samsung.storyservice \
+  com.sec.android.app.billing \
+  com.sec.android.app.samsungapps \
   com.sec.android.diagmonagent \
   com.sec.android.easyMover \
   com.sec.android.easyMover.Agent \
   com.sec.android.mimage.avatarstickers \
+  com.sec.spp.push \
 ; do adb shell pm uninstall --user 0 "$p"; done
 ```
 
