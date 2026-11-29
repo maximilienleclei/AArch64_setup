@@ -31,14 +31,31 @@ Only Meta's own apps, which come with the system or which the system installs it
 - **Signed in** to a Meta account (accounts of type `com.meta`, `com.oculus`, `com.horizonworldsplatform`). Needed for Developer mode.
 - **Offline:** Wi-Fi off with no saved network, Bluetooth off, airplane mode off. Updates, the Store and casting therefore don't run; turn Wi-Fi on for a system update and back off afterwards.
 
+### Region
+
+- Language English (United Kingdom) (`system_locales=en-GB`), time zone `America/Toronto`, set automatically (`auto_time=1`, `auto_time_zone=1`).
+
 ### Display and power
 
 - Brightness manual (`screen_brightness=108`, `screen_brightness_mode=0`).
-- Screen timeout 24 hours (`screen_off_timeout=86400000`).
+- **Auto sleep 15 seconds** after the headset comes off (`dumpsys vrpowermanager`: `AutoSleepTime: 15000 ms`, proximity sensor on). Android's own screen timeout is 24 hours (`screen_off_timeout=86400000`), so only the proximity sensor puts it to sleep.
 - No lock screen (`lockscreen.disabled=1`).
+
+### Sound
+
+Volumes (Android's steps): built-in speakers 11, headphones 7 (media and calls), alarms 6, notifications and ring 5, system 7. UI sounds on (`sound_effects_enabled=1`).
+
+### Privacy
+
+- Location off (`location_mode=0`).
+- Backup off (`backup_enabled=0`; its transport app is also disabled, below).
+- No assistant or voice commands (`assistant` empty, Assistant app disabled).
 
 ### Input
 
+- Keyboard: Meta's own (`com.oculus.vrshell/...KeyboardInputMethodService`), the only one enabled.
+- Unknown sources allowed (`install_non_market_apps=1`), for sideloading.
+- Quest Link over USB available (`persist.ovr.usb.xrsp_enabled=1`).
 - **Hand tracking off** (Settings → Movement tracking → Hand and body tracking): controllers only. The setting itself is readable only with root (`oculuspreferences`), but `adb shell dumpsys oculus.internal.tracking.IHandTrackingService/default` shows `Left Hand Enabled: no` and `Right Hand Enabled: no`.
 
 ### Disabled system apps (bloat)
@@ -63,5 +80,5 @@ What they are, roughly: the Browser, TV, Guidebook (Guardian tutorial), Assistan
 
 ## 3. Not captured here
 
-- The Guardian boundary and controller settings, and the locomotion comfort settings (`horizonos:world_movement_*`, all at their values on 2026-11-29): redo in the headset.
+- Refresh rate, Guardian boundary and controller settings (Meta's own preferences store, `oculuspreferences`, root only), and the locomotion comfort settings (`horizonos:world_movement_*`, all at their values on 2026-11-29): redo in the headset.
 - The library and home layout (not readable over adb).
