@@ -10,6 +10,7 @@ Every profile is set up the same way, in this order:
 
 1. **Proton VPN first.** Download the APK from Proton VPN's GitHub releases. Use the same version for every profile during setup: install it once, then *Install in another user* for each new profile. Log in, turn the VPN on, and only then install anything else.
 2. **Obtainium for open-source apps.** If the profile needs any open-source app, install Obtainium (APK from its GitHub releases) and add those apps through it. Proton VPN is added to Obtainium **only in the Proton profile (28)**; that one Obtainium keeps the shared Proton VPN APK up to date for all profiles.
+   For updates to install by themselves (checked 2026-11-29 on every device): in each profile, *Install unknown apps* allowed for Obtainium (`adb shell appops get --user <N> dev.imranr.obtainium REQUEST_INSTALL_PACKAGES` says `allow`); Obtainium exempt from battery optimisation (`adb shell dumpsys deviceidle whitelist +dev.imranr.obtainium`, once per device, all profiles; without it Android put it in the *rare* or *restricted* standby bucket and its checks seldom ran); and Obtainium the installer of each app it tracks (`pm list packages -i --user <N>` shows `installer=dev.imranr.obtainium`), otherwise Android asks before every update. An app installed with adb is handed over by reinstalling its own APK: `adb shell pm install -r -i dev.imranr.obtainium --update-ownership --user <N> "$(adb shell pm path --user <N> <package> | sed 's/^package://')"` (same version, data kept). A profile that is not running checks nothing: only those allowed to run in the background (*Profile permissions and locks*) update while another one is in front.
 3. **Google Play services + Google Play Store only where needed.** The two come as a pair (sandboxed, from the GrapheneOS App Store). Install them only in profiles where an app needs on-time notifications (push), map/location features or other Google APIs.
 4. **Accrescent for Molly** (profile 22).
 5. **Aurora Store** for every profile whose apps can be installed without a Google Play account (anonymous login).
@@ -38,7 +39,7 @@ Read over adb on 2026-11-26 (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_se
 | 17 | rednote | none | – | no | no |
 | 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
-| 20 | Acode | **yes** (password, 2026-11-29) | – | **yes** (2026-11-29) | no |
+| 20 | Tailscale | **yes** (password, 2026-11-29) | – | **yes** (2026-11-29) | no |
 | 21 | Jellyfin | none | – | no | no |
 | 22 | Molly | none | – | no (2026-11-29) | no |
 | 23 | Brave | **yes** | 3 | **yes** | **yes** |
@@ -72,7 +73,7 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 | 17 | rednote | 6 |
 | 18 | Microsoft | 6 |
 | 19 | Anthropic | 5 |
-| 20 | Acode | 4 |
+| 20 | Tailscale | 4 |
 | 21 | Jellyfin | 5 |
 | 22 | Molly | 7 |
 | 23 | Brave | 6 |
@@ -212,17 +213,17 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
-### 20 – Acode
+### 20 – Tailscale
 
 | App | Package | Version | Source |
 |---|---|---|---|
 | Acode | `com.foxdebug.acode` | 1.13.5 | Obtainium |
-| aFreeRDP | `com.freerdp.afreerdp` | 3.33.0 | F-Droid's APK (`adb install --user 20`) |
+| aFreeRDP | `com.freerdp.afreerdp` | 3.33.0 | Obtainium: https://f-droid.org/packages/com.freerdp.afreerdp (first installed with adb from F-Droid's APK) |
 | Clip Send | `local.clipsend` | 1.0 | built here (`clipsend/`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
 
-Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 as the phone's only profile on the tailnet (named Tailscale until 2026-11-29, then **Acode**: rename it inside the profile, Settings → System → Multiple users → *You* → name): Proton VPN removed, Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode moved here from 21 (`pm install-existing --user 20 com.foxdebug.acode`), Obtainium added (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `android-nolock-portable-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
+Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 as the phone's only profile on the tailnet (named Tailscale, Acode for part of 2026-11-29, then **Tailscale** again: rename it inside the profile, Settings → System → Multiple users → *You* → name): Proton VPN removed, Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode moved here from 21 (`pm install-existing --user 20 com.foxdebug.acode`), Obtainium added (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `android-nolock-portable-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
 
 On the Headscale tailnet as node **`phone`** (100.64.0.5), tagged `tag:trusted` (full access to the computers, as legion, deck and macbook), with the **desktop as exit node** (checked: its public IP is the desktop's Proton VPN IP). It is the only Android device on the tailnet. To register it again:
 
@@ -591,7 +592,7 @@ Paired with the desktop on 2026-11-26. GrapheneOS has no root here, so the port 
 Set up and tested on 2026-11-29, including with the phone's Wi-Fi off (on mobile data). The phone opens an SSH connection to the desktop over the tailnet and carries its own adb port back with it, so nothing new is open to the internet: the port appears only on the desktop's localhost.
 
 1. **Before leaving** (or on any Wi-Fi at home): adb must be listening on port 5555 (*adb without a cable* above: Wireless debugging from Owner, then `adb tcpip 5555`). It stays open off Wi-Fi and across profile switches, but closes at every restart, and reopening it needs the home Wi-Fi.
-2. **On the phone:** profile 20 (Acode) → Acode → *Terminal*, then `tunnel`. It is `/usr/local/bin/tunnel` in Acode's Alpine, made with:
+2. **On the phone:** profile 20 (Tailscale) → Acode → *Terminal*, then `tunnel`. It is `/usr/local/bin/tunnel` in Acode's Alpine, made with:
    ```sh
    echo "while true; do ssh remote-adb; sleep 10; done" > /usr/local/bin/tunnel; chmod +x /usr/local/bin/tunnel
    ```

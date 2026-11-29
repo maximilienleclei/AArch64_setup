@@ -62,11 +62,12 @@ Obtainium refuses Android backups, so the export file is the only copy of its li
 - **Screensaver:** Jellyfin's (`settings put secure screensaver_components org.jellyfin.androidtv/org.jellyfin.androidtv.integration.dream.LibraryDreamService`, `screensaver_enabled 1`, `screensaver_activate_on_sleep 1`). ltvL's back button opens it (section 7).
 - **Timeouts:** screen off after 10 min (`system screen_off_timeout 600000`); sleep and attentive timeouts 24 h (`secure sleep_timeout 86400000`, `secure attentive_timeout 86400000`).
 - **Names and inputs:** device and Bluetooth name `tv`; HDMI 4 labelled **PC** (Settings → Channels & Inputs → External inputs); locale `en-CA`, time zone `America/Toronto`; backup off.
-- **Exempt from battery optimisation:** Termux, Key Mapper, Syncthing-Fork:
+- **Exempt from battery optimisation:** Termux, Key Mapper, Syncthing-Fork, Obtainium (its update checks):
   ```
   adb shell dumpsys deviceidle whitelist +com.termux
   adb shell dumpsys deviceidle whitelist +io.github.sds100.keymapper
   adb shell dumpsys deviceidle whitelist +com.github.catfriend1.syncthingfork
+  adb shell dumpsys deviceidle whitelist +dev.imranr.obtainium
   ```
 
 ### Removed and disabled system apps (bloat)

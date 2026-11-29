@@ -164,10 +164,10 @@ Removing Google before setup finishes can break the setup wizard: finish setup f
 | Language | English (Canada), `en-CA` |
 | Quick settings | Wireless debugging first, then Proton VPN *Quick connect* and Syncthing tiles |
 | Developer options / USB debugging | On |
-| Battery optimisation exemptions | Jellyfin, Syncthing-Fork |
+| Battery optimisation exemptions | Jellyfin, Syncthing-Fork, Obtainium (its update checks) |
 
 ```sh
-for p in org.jellyfin.mobile com.github.catfriend1.syncthingfork; do adb shell dumpsys deviceidle whitelist +$p; done
+for p in org.jellyfin.mobile com.github.catfriend1.syncthingfork dev.imranr.obtainium; do adb shell dumpsys deviceidle whitelist +$p; done
 ```
 
 ## 4. App setup
