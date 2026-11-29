@@ -244,7 +244,16 @@ Host desktop
   HostName 100.64.0.1
   User max
 ```
-(and the same for legion 100.64.0.2, deck 100.64.0.3, macbook 100.64.0.4).
+(and the same for legion 100.64.0.2, deck 100.64.0.3, macbook 100.64.0.4). It also has the entry for adb away from home (see *adb away from home*):
+```
+Host remote-adb
+HostName 100.64.0.1
+User max
+RemoteForward 15555 localhost:5555
+SessionType none
+ExitOnForwardFailure yes
+ServerAliveInterval 30
+```
 
 ### 21 – Jellyfin
 
@@ -565,8 +574,24 @@ Paired with the desktop on 2026-11-26. GrapheneOS has no root here, so the port 
 - **Connect:** nothing to type. adb sees the phone on the LAN and connects by itself; `adb devices` lists it as `adb-39191FDJH003JE-8fGNet._adb-tls-connect._tcp` (model `Pixel_8`). Use that name with `adb -s`. If it does not show up: `adb mdns services`, then `adb connect <IP>:<port>` with the `_adb-tls-connect` line.
 - **Pair again** (new desktop, or after *Revoke USB debugging authorisations*): Wireless debugging → *Pair device with pairing code*, then `adb pair <IP>:<pairing port> <code>` on the desktop.
 - **Only while Owner is in front:** Wireless debugging works only then. The phone's IP on the home Wi-Fi changes with the profile in front (one MAC address per profile). To keep adb across profile switches, connect through Wireless debugging, then run `adb tcpip 5555`: adb then keeps working across profile switches until a restart or `adb usb`.
-- **Not over the tailnet:** only profile 20 is on it (Tailscale removed from every profile except 20 on 2026-11-28, re-added there the same day), and Wireless debugging needs Owner in front.
+- **Not over the tailnet directly:** only profile 20 is on it (Tailscale removed from every profile except 20 on 2026-11-28, re-added there the same day), and Wireless debugging needs Owner in front. Away from home, the phone dials out instead (next section).
 - Leave Wireless debugging off when it is not needed: while on, any computer on the home Wi-Fi can ask to pair (it still needs the code shown on the phone).
+
+## adb away from home (reverse tunnel from Acode)
+
+Set up and tested on 2026-11-29, including with the phone's Wi-Fi off (on mobile data). The phone opens an SSH connection to the desktop over the tailnet and carries its own adb port back with it, so nothing new is open to the internet: the port appears only on the desktop's localhost.
+
+1. **Before leaving** (or on any Wi-Fi at home): adb must be listening on port 5555 (*adb without a cable* above: Wireless debugging from Owner, then `adb tcpip 5555`). It stays open off Wi-Fi and across profile switches, but closes at every restart, and reopening it needs the home Wi-Fi.
+2. **On the phone:** profile 20 (Acode) → Acode → *Terminal*, then:
+   ```sh
+   while true; do ssh remote-adb; sleep 10; done
+   ```
+   It reconnects by itself when the network changes. Close the terminal tab to stop it.
+3. **On the desktop:** `adb connect localhost:15555`, then `adb -s localhost:15555 …`.
+
+Limits:
+- **Profile 20 must stay running and unlocked.** Android runs at most 5 profiles at once and stops the least recently used one when another starts, which stops the tunnel; a stopped profile 20 can only be restarted by unlocking it (its password). Simplest: stay in profile 20 while the tunnel is needed, or don't open other profiles meanwhile.
+- **A dead connection** is dropped by the desktop after 90 s (x86-64_setup's `/etc/ssh/sshd_config.d/11-x86-64-setup-keepalive.conf`), which frees port 15555 for the next one.
 
 ## Not captured here (do these too)
 
