@@ -37,6 +37,10 @@ Only Meta's own apps, which come with the system or which the system installs it
 - Screen timeout 24 hours (`screen_off_timeout=86400000`).
 - No lock screen (`lockscreen.disabled=1`).
 
+### Input
+
+- **Hand tracking off** (Settings → Movement tracking → Hand and body tracking): controllers only. The setting itself is readable only with root (`oculuspreferences`), but `adb shell dumpsys oculus.internal.tracking.IHandTrackingService/default` shows `Left Hand Enabled: no` and `Right Hand Enabled: no`.
+
 ### Disabled system apps (bloat)
 
 27 Meta system apps are disabled for the user (`pm disable-user`, state `enabled=3`); none are uninstalled. To redo after a reset:
@@ -59,5 +63,5 @@ What they are, roughly: the Browser, TV, Guidebook (Guardian tutorial), Assistan
 
 ## 3. Not captured here
 
-- The Guardian boundary, controller and hand-tracking settings, and the locomotion comfort settings (`horizonos:world_movement_*`, all at their values on 2026-11-29): redo in the headset.
+- The Guardian boundary and controller settings, and the locomotion comfort settings (`horizonos:world_movement_*`, all at their values on 2026-11-29): redo in the headset.
 - The library and home layout (not readable over adb).
