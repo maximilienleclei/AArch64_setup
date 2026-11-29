@@ -38,7 +38,7 @@ Read over adb on 2026-11-26 (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_se
 | 17 | rednote | none | – | no | no |
 | 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
-| 20 | Tailscale | none | – | no | no |
+| 20 | Acode | none | – | no | no |
 | 21 | Jellyfin | none | – | no | no |
 | 22 | Molly | none | – | **yes** | no |
 | 23 | Brave | **yes** | 3 | **yes** | **yes** |
@@ -70,7 +70,7 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 | 17 | rednote | 6 |
 | 18 | Microsoft | 6 |
 | 19 | Anthropic | 5 |
-| 20 | Tailscale | 4 |
+| 20 | Acode | 4 |
 | 21 | Jellyfin | 5 |
 | 22 | Molly | 7 |
 | 23 | Brave | 6 |
@@ -87,7 +87,7 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 
 ## Apps per profile
 
-Source = the app that installed it (where to get it again). An app's APK is stored once per phone and its source is recorded per app, so "Obtainium" appears in profiles that don't have Obtainium. Obtainium itself is only in 20 Tailscale, 21 Jellyfin, 23 Brave, 25 RetroArch and 28 Proton. Install an app once (from Obtainium or Aurora in some profile), then enable it in every other profile listed below with *Settings → Apps → <app> → Install in another user* or `adb shell pm install-existing --user <N> <package>`. An update made in any profile updates all of them.
+Source = the app that installed it (where to get it again). An app's APK is stored once per phone and its source is recorded per app, so "Obtainium" appears in profiles that don't have Obtainium. Obtainium itself is only in 20 Acode, 21 Jellyfin, 23 Brave, 25 RetroArch and 28 Proton. Install an app once (from Obtainium or Aurora in some profile), then enable it in every other profile listed below with *Settings → Apps → <app> → Install in another user* or `adb shell pm install-existing --user <N> <package>`. An update made in any profile updates all of them.
 
 ### 0 – Owner
 
@@ -210,7 +210,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
-### 20 – Tailscale
+### 20 – Acode
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -219,7 +219,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
 
-Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 as the phone's only profile on the tailnet: Proton VPN removed, Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode moved here from 21 (`pm install-existing --user 20 com.foxdebug.acode`), Obtainium added (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `android-nolock-portable-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
+Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 as the phone's only profile on the tailnet (named Tailscale until 2026-11-29, then **Acode**: rename it inside the profile, Settings → System → Multiple users → *You* → name): Proton VPN removed, Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode moved here from 21 (`pm install-existing --user 20 com.foxdebug.acode`), Obtainium added (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `android-nolock-portable-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
 
 On the Headscale tailnet as node **`phone`** (100.64.0.5), tagged `tag:trusted` (full access to the computers, as legion, deck and macbook), with the **desktop as exit node** (checked: its public IP is the desktop's Proton VPN IP). It is the only Android device on the tailnet. To register it again:
 
@@ -232,6 +232,19 @@ On the Headscale tailnet as node **`phone`** (100.64.0.5), tagged `tag:trusted` 
    sudo headscale nodes tag -i <id> -t tag:trusted
    ```
 4. Tailscale → *Exit node* → desktop.
+
+**SSH to the computers from Acode** (2026-11-29). Acode → *Terminal* installs its Alpine Linux the first time. Then:
+```sh
+apk add openssh-client-default openssh-keygen curl
+mkdir -p ~/.ssh && ssh-keygen -t ed25519 -N "" -C max@acode -f ~/.ssh/id_ed25519
+```
+The public key (`~/.ssh/id_ed25519.pub`, `max@acode`, SHA256 `MftjqAYghU2GTXfL7QAKGzWnQ8fWFpxUeTvODnWn0nk`) is in x86-64_setup's `home_file/all/.ssh/authorized_keys`, which every computer gets; a new key replaces that line. `~/.ssh/config` in Acode names the computers (`ssh desktop`, `legion`, `deck`, `macbook`):
+```
+Host desktop
+  HostName 100.64.0.1
+  User max
+```
+(and the same for legion 100.64.0.2, deck 100.64.0.3, macbook 100.64.0.4).
 
 ### 21 – Jellyfin
 
@@ -464,6 +477,11 @@ Set up on 2026-11-26 in profile 21 (it used to live in the Dropbox profile, now 
 | `consume#play#digital#content` | `/storage/emulated/25/consume#play#digital#content` (create it in the picker) | Receive Only |
 | `consume#play#digital#self#RetroArch#saves` | `/storage/emulated/25/RetroArch/saves` | Send & Receive |
 | `consume#play#digital#self#RetroArch#states` | `/storage/emulated/25/RetroArch/states` | Send & Receive |
+| `consume#play#digital#self#RetroArch#config` | `/storage/emulated/25/RetroArch/config` | Send & Receive |
+| `consume#play#digital#self#RetroArch#shaders` | `/storage/emulated/25/RetroArch/shaders` | Send & Receive |
+| `consume#play#digital#self#RetroArch#system` | `/storage/emulated/25/RetroArch/system` | Send & Receive |
+
+**Shared RetroArch settings** (2026-11-29): the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device. Added here over Syncthing's API (its key from Syncthing-Fork → Import and Export → *Export Configuration*, read through the media index, the export then deleted). RetroArch here has **no cores yet** (its settings stayed in 21's private storage): Online Updater → Core Downloader, then, with a game running, Quick Menu → Shaders → *Video Shaders* on, so the shared CRT preset loads.
 
 5. Settings → Behaviour → **Autostart: on**.
 

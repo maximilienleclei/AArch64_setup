@@ -326,15 +326,20 @@ mpv shows video through a CRT shader: **Philips 27PS55** by Syboxez, based on CR
    *Use gpu-next* is switched on in the same screen, but `vo=gpu` above takes precedence; the shader was made for `vo=gpu`.
 3. `input.conf`: not recorded (Advanced → Edit input.conf, not checked on 2026-11-25).
 
-### Syncthing-Fork (three folders)
+### Syncthing-Fork (six folders)
 
-The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its three folders with these local paths (read from the app on 2026-11-26, all *Up to Date*):
+The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its six folders with these local paths (read from the app on 2026-11-26, all *Up to Date*):
 
 | Folder ID | Local path on the TV | Type here |
 |---|---|---|
 | `consume#play#digital#content` | `/storage/emulated/0/consume#play#digital#content` (~9.3 GB: games for RetroArch) | receive only |
 | `consume#play#digital#self#RetroArch#saves` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/saves` | send & receive |
 | `consume#play#digital#self#RetroArch#states` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/states` | send & receive |
+| `consume#play#digital#self#RetroArch#config` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/config` | send & receive |
+| `consume#play#digital#self#RetroArch#shaders` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/shaders` | send & receive |
+| `consume#play#digital#self#RetroArch#system` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/system` | send & receive |
+
+**Shared RetroArch settings** (2026-11-29): the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device.
 
 The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clip Send replaces it.
 
@@ -388,7 +393,7 @@ Mappings as of 2026-11-28, saved next to this file as `tv-keymapper.zip` (Key Ma
 
 ### RetroArch
 
-Config: `/sdcard/Android/data/com.retroarch/files/retroarch.cfg`. Set in it (Settings menus): video driver `vulkan`, menu `ozone`, *Swap OK/Cancel* on, `input_menu_toggle_gamepad_combo = 6`, auto save and auto load of states on, saves and states sorted into per-core folders, `aspect_ratio_index = 22`, audio `aaudio`, shaders on; core updater on the nightly `armeabi-v7a` buildbot. Global shader preset `RetroArch/config/global.slangp`: *crt-guest-philips-27ps55-syboxez* (from the online updater's slang shaders), warpX 0.03, warpY 0.04, the same look as mpv.
+Config: `/sdcard/Android/data/com.retroarch/files/retroarch.cfg`. Set in it (Settings menus): video driver `vulkan`, menu `ozone`, *Swap OK/Cancel* on, `input_menu_toggle_gamepad_combo = 6`, auto save and auto load of states on, saves and states sorted into per-core folders, `aspect_ratio_index = 22`, audio `aaudio`, shaders on; core updater on the nightly `armeabi-v7a` buildbot. Shader directory `video_shader_dir = "/storage/emulated/0/Android/media/com.retroarch/RetroArch/shaders"` (the synced folder, set 2026-11-29). Global shader preset `config/global.slangp` (synced, section *Syncthing-Fork*): *crt-guest-philips-27ps55-syboxez*, warpX 0.03, warpY 0.04, the same look as mpv. Core options for MAME and Mesen are in the synced `config` folder too.
 
 Cores (Online Updater → Core Downloader): Azahar, Beetle PSX HW, Dolphin, Flycast, Gambatte, Gearsystem, Genesis Plus GX, MAME, melonDS, Mesen, mGBA, Mupen64Plus-Next, PPSSPP, SameBoy.
 

@@ -172,15 +172,20 @@ for p in org.jellyfin.mobile com.github.catfriend1.syncthingfork; do adb shell d
 
 ## 4. App setup
 
-### Syncthing-Fork (three folders)
+### Syncthing-Fork (six folders)
 
-The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`, device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept the three folders it shares, with these local paths:
+The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`, device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept the six folders it shares, with these local paths:
 
 | Folder ID | Local path | Type here |
 |---|---|---|
 | `consume#play#digital#content` | `/storage/emulated/0/consume#play#digital#content` (~9.3 GB of games) | receive only |
 | `consume#play#digital#self#RetroArch#saves` | `/storage/emulated/0/RetroArch/saves` | send & receive |
 | `consume#play#digital#self#RetroArch#states` | `/storage/emulated/0/RetroArch/states` | send & receive |
+| `consume#play#digital#self#RetroArch#config` | `/storage/emulated/0/RetroArch/config` | send & receive |
+| `consume#play#digital#self#RetroArch#shaders` | `/storage/emulated/0/RetroArch/shaders` | send & receive |
+| `consume#play#digital#self#RetroArch#system` | `/storage/emulated/0/RetroArch/system` | send & receive |
+
+**Shared RetroArch settings** (2026-11-29): the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device.
 
 The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clip Send replaces it.
 
@@ -194,9 +199,8 @@ In Syncthing-Fork → Settings → Behaviour, turn **Autostart** on so it starts
 
 ### RetroArch
 
-Its folder is `/storage/emulated/0/RetroArch`. Saves and states come back through Syncthing; the rest (config, playlists, cheats) does not. Grant it *Files and media* access.
+Its folder is `/storage/emulated/0/RetroArch`. Saves, states, config, shaders and BIOS come back through Syncthing; playlists and cheats do not. In `/sdcard/Android/data/com.retroarch.aarch64/files/retroarch.cfg` (RetroArch stopped, `am force-stop com.retroarch.aarch64`, since it rewrites the file on exit): `video_shader_dir = "/storage/emulated/0/RetroArch/shaders"` and `video_shader_enable = "true"` (set 2026-11-29), so the shared CRT preset loads for every game. Video driver **Vulkan** (`video_driver = "vulkan"`, was `gl`, which can't run slang shaders). Grant it *Files and media* access.
 
-A global shader preset, `/storage/emulated/0/RetroArch/config/global.slangp` (2026-11-08), loads the CRT shader *crt-guest-philips-27ps55-syboxez* (warpX 0.03, warpY 0.04, as mpv). It references `/data/user/0/com.retroarch/shaders/…`, the 32-bit app's folder, not this app's (`com.retroarch.aarch64`): re-save it from RetroArch (Quick Menu → Shaders → Save → Global Preset) if the shader doesn't load.
 
 ## 5. Not captured here
 
