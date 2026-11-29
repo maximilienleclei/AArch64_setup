@@ -133,6 +133,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | App | Package | Version | Source |
 |---|---|---|---|
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 10 – Academia
@@ -156,6 +157,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Steam | `com.valvesoftware.android.steam.community` | 3.10.11 | Aurora Store |
 | Steam Chat | `com.valvesoftware.android.steam.friendsui` | 1.1 | Aurora Store |
@@ -167,6 +169,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | ConnectLife (Hisense) | `com.hisense.juconnect.connectlife` | 2.17.1 | Aurora Store |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 13 – Discord
@@ -188,6 +191,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | Communauto | `com.communauto.reservauto` | 2.12.1 | Aurora Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 15 – Taxi/Courrier
@@ -201,6 +205,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | DoorDash | `com.dd.doordash` | 15.295.4 | Aurora Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Lyft | `me.lyft.android` | 2026.37.3.1790148538 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | SkipTheDishes | `com.ncconsulting.skipthedishes_android` | 5.50.2 | Aurora Store |
@@ -215,6 +220,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | Alipay | `com.eg.android.AlipayGphone` | 12.12.16.7200 | Aurora Store |
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 17 – rednote
@@ -236,6 +242,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | Call of Duty: Mobile | `com.activision.callofduty.shooter` | 1.0.60 | Aurora Store |
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Hearthstone | `com.blizzard.wtcg.hearthstone` | 37.0.255790 | Aurora Store |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | LinkedIn | `com.linkedin.android` | 4.1.1276 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -256,6 +263,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | Acode | `com.foxdebug.acode` | 1.13.5 | Obtainium |
 | aFreeRDP | `com.freerdp.afreerdp` | 3.33.0 | Obtainium: https://f-droid.org/packages/com.freerdp.afreerdp (first installed with adb from F-Droid's APK) |
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
 
@@ -302,6 +310,7 @@ ServerAliveInterval 30
 | App | Package | Version | Source |
 |---|---|---|---|
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Jellyfin | `org.jellyfin.mobile` | 2.7.3 | Obtainium |
 | mpv | `is.xyz.mpv` | 2026-09-17 | Obtainium (reinstalled with `adb install --user 21`, `app-default-arm64-v8a-release.apk`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
@@ -348,6 +357,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Mobile Legends | `com.mobile.legends` | 2.2.16.12322 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | TikTok | `com.zhiliaoapp.musically` | 47.1.4 | Aurora Store |
@@ -357,6 +367,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | App | Package | Version | Source |
 |---|---|---|---|
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
@@ -370,6 +381,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Reddit | `com.reddit.frontpage` | 2026.38.0 | Aurora Store |
 
@@ -396,6 +408,7 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | Google Sheets | `com.google.android.apps.docs.editors.sheets` | 1.26.441.03.90 | Play Store |
 | Google Slides | `com.google.android.apps.docs.editors.slides` | 1.26.441.02.90 | Play Store |
 | Google Translate | `com.google.android.apps.translate` | 10.41.74.1009988391.3-release | Play Store |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Waze | `com.waze` | 5.26.5.0 | Play Store |
 | YouTube | `com.google.android.youtube` | 21.44.534 | Play Store |
@@ -487,6 +500,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | BMO | `com.bmo.mobile` | 6.34.0 | Aurora Store |
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | PayPal | `com.paypal.android.p2pmobile` | 10.20.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | RBC | `com.rbc.mobile.android` | 4.68.1 | Aurora Store |
@@ -497,6 +511,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | App | Package | Version | Source |
 |---|---|---|---|
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 
 ## Apps by source
 
@@ -600,11 +615,16 @@ Checked 2026-11-25 over adb (system packages only, profile by profile). Graphene
 - Owner: `com.android.privatespace` not installed (Private Space unused).
 
 **Choices to redo:**
-- AOSP keyboard (`com.android.inputmethod.latin`) **disabled** in the profiles that use HeliBoard or Gboard instead: 10 Academia, 13 Discord, 19 Anthropic, 22 Molly, 23 Brave, 27 Google, 28 Proton, 29 Meta, 30 D-BOX, 31 Tencent. Do it after the replacement keyboard is installed and selected:
+- **HeliBoard in every profile except 17 rednote** (since 2026-11-29), the only keyboard enabled and the default; 27 Google has it too but keeps **Gboard** active. For a profile:
   ```sh
-  for u in 10 13 19 22 23 27 28 29 30 31; do adb shell pm disable-user --user $u com.android.inputmethod.latin; done
+  adb shell pm install-existing --user <ID> helium314.keyboard
+  adb shell settings put --user <ID> secure enabled_input_methods helium314.keyboard/.latin.LatinIME
+  adb shell settings put --user <ID> secure default_input_method helium314.keyboard/.latin.LatinIME
   ```
-  17 rednote has Gboard but keeps the AOSP keyboard enabled.
+- AOSP keyboard (`com.android.inputmethod.latin`) **disabled** in every profile except 17 rednote, which has Gboard and keeps it. Do it after the replacement keyboard is installed and selected:
+  ```sh
+  for u in 0 $(seq 10 16) $(seq 18 33); do adb shell pm disable-user --user $u com.android.inputmethod.latin; done
+  ```
 - `app.grapheneos.gmscompat.config` **disabled** in 30 D-BOX:
   ```sh
   adb shell pm disable-user --user 30 app.grapheneos.gmscompat.config
