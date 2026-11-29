@@ -150,7 +150,7 @@ Removing Google before setup finishes can break the setup wizard: finish setup f
 |---|---|
 | Home app | One UI Home (`com.sec.android.app.launcher`) |
 | Keyboard | **HeliBoard** (`helium314.keyboard/.latin.LatinIME`), the only one enabled; the built-in Samsung Keyboard (`com.samsung.android.honeyboard`) is disabled (section 2). `adb shell ime set helium314.keyboard/.latin.LatinIME` |
-| Always-on VPN | **Tailscale**, *Block connections without VPN* on, desktop as exit node; **Proton VPN** app as the fallback when the desktop is off |
+| Always-on VPN | **Proton VPN**, *Block connections without VPN* on, by default (as the S9 and S10 since 2026-11-28; to switch from Tailscale: Settings → Connections → More connection settings → VPN → Proton VPN (gear) → *Always-on VPN*, *Block connections without VPN*). Away from home, **Tailscale** with the desktop as exit node (section on Tailscale), and back to Proton VPN on return. Clip Send reaches the desktop either way |
 | Screen lock | Swipe (no PIN or password, since 2026-11-26): storage unlocks at boot, so Tailscale is up right after a restart. Anyone holding the tablet can use it, including KDE Connect (clipboard only); Artemis was removed for this reason |
 | Screen timeout | 30 seconds |
 | Adaptive brightness | Off |
@@ -198,7 +198,7 @@ Samsung's own system (user build): no rooted debugging, so no permanent fixed po
 1. With the cable once: `adb tcpip 5555`. Until the next restart: `adb connect 192.168.2.145:5555` at home, `100.64.0.7:5555` over the tailnet from anywhere.
 2. After a restart: tap the **Wireless debugging** tile in quick settings (Developer options → *Quick settings developer tiles* → Wireless debugging; home Wi-Fi is "always allowed"), find the port with `adb mdns services`, `adb connect IP:PORT`, then `adb tcpip 5555` again.
 
-### Tailscale (Headscale tailnet, desktop as exit node)
+### Tailscale (Headscale tailnet, desktop as exit node away from home)
 
 The phone is on the tailnet of the desktop's own Headscale server, and uses the desktop as **exit node**: its internet traffic goes through the tailnet to the desktop and leaves through the desktop's Proton VPN (whose kill switch then also covers the phone). Syncthing is direct over the tailnet, at home or away.
 
