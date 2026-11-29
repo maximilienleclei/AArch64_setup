@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "settings": {
+    "show_time_in_status_bar": true,
+    "show_notifications_widget_in_status_bar": false,
+    "back_button_action": "SCREENSAVER",
+    "show_category_titles": false,
+    "show_inputs_widget_in_status_bar": false,
+    "show_wifi_widget_in_status_bar": false,
+    "app_banner_shape": "premium",
+    "gradient_uuid": "00000000-0000-0000-0000-000000000000",
+    "time_format": "hh:mm a",
+    "show_date_in_status_bar": true,
+    "show_network_indicator_in_status_bar": false,
+    "show_app_names_below_icons": false,
+    "accent_color": "7C4DFF",
+    "date_format": "MMM d, y",
+    "time_based_wallpaper_enabled": false
+  },
+  "apps": [
+    {
+      "packageName": "com.leanbitlab.ltvL",
+      "name": "LTvLauncher",
+      "version": "2026.08.10",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.sony.dtv.tvx",
+      "name": "TV",
+      "version": "14.1.12-S",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.sony.dtv.timers",
+      "name": "Timers & Clock",
+      "version": "7.1.A.0.15",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.sony.dtv.notificationcenter",
+      "name": "BRAVIA notifications",
+      "version": "2.0.2-S",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "org.jellyfin.androidtv",
+      "name": "Jellyfin",
+      "version": "0.20.0",
+      "hidden": false,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.porter.tvremote",
+      "name": "TV Remote",
+      "version": "1.7",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.android.tv.settings",
+      "name": "Settings",
+      "version": "1.0",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "io.gh.reisxd.tizentube.cobalt",
+      "name": "TizenTube",
+      "version": "2.0.3",
+      "hidden": false,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "tv.ifvod.classic",
+      "name": "爱壹帆",
+      "version": "2.4.5",
+      "hidden": false,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "is.xyz.mpv",
+      "name": "mpv",
+      "version": "2026-09-17-release",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.sony.dtv.sonytab",
+      "name": "Sony Tab",
+      "version": "1.3.0",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "dev.imranr.obtainium",
+      "name": "Obtainium",
+      "version": "1.7.5",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "io.github.sds100.keymapper",
+      "name": "Key Mapper",
+      "version": "4.7.2-foss",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "ar.tvplayer.tv",
+      "name": "TiviMate",
+      "version": "5.3.3",
+      "hidden": false,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.retroarch",
+      "name": "RetroArch",
+      "version": "1.22.2_GIT",
+      "hidden": false,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.brave.browser",
+      "name": "Brave",
+      "version": "1.100.58",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.aurora.store",
+      "name": "Aurora Store",
+      "version": "4.8.5",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.github.catfriend1.syncthingfork",
+      "name": "Syncthing-Fork",
+      "version": "2.1.7.1",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "me.zhanghai.android.files",
+      "name": "Material Files",
+      "version": "1.7.5",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.termux",
+      "name": "Termux",
+      "version": "0.118.3",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "com.termux.boot",
+      "name": "Termux:Boot",
+      "version": "0.8.1",
+      "hidden": true,
+      "lastLaunchedAt": null
+    },
+    {
+      "packageName": "ch.protonvpn.android",
+      "name": "Proton VPN",
+      "version": "5.21.57.0",
+      "hidden": true,
+      "lastLaunchedAt": null
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "TV Apps",
+      "sort": 1,
+      "type": 1,
+      "rowHeight": 80,
+      "columnsCount": 5,
+      "order": 0
+    }
+  ],
+  "appsCategories": [
+    {
+      "categoryId": 1,
+      "appPackageName": "ar.tvplayer.tv",
+      "order": 5
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "ch.protonvpn.android",
+      "order": 22
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.android.tv.settings",
+      "order": 10
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.aurora.store",
+      "order": 16
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.brave.browser",
+      "order": 15
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.github.catfriend1.syncthingfork",
+      "order": 17
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.leanbitlab.ltvL",
+      "order": 6
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.porter.tvremote",
+      "order": 4
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.retroarch",
+      "order": 13
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.sony.dtv.notificationcenter",
+      "order": 5
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.sony.dtv.sonytab",
+      "order": 10
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.sony.dtv.timers",
+      "order": 2
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.sony.dtv.tvx",
+      "order": 4
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.termux",
+      "order": 20
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "com.termux.boot",
+      "order": 21
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "dev.imranr.obtainium",
+      "order": 7
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "io.gh.reisxd.tizentube.cobalt",
+      "order": 6
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "io.github.sds100.keymapper",
+      "order": 11
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "is.xyz.mpv",
+      "order": 9
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "me.zhanghai.android.files",
+      "order": 19
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "org.jellyfin.androidtv",
+      "order": 1
+    },
+    {
+      "categoryId": 1,
+      "appPackageName": "tv.ifvod.classic",
+      "order": 0
+    }
+  ],
+  "spacers": []
+}

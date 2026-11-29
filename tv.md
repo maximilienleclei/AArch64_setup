@@ -336,13 +336,39 @@ The TV runs **Proton VPN** as its always-on VPN with *Block connections without 
 
 **Clip Send** (`clipsend/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart.
 
+### ltvL launcher (home screen)
+
+Settings as of 2026-11-28, saved next to this file as `tv-ltvl-backup.json` (ltvL → gear → System → Backup & Restore → *Export Backup*, which writes to `/sdcard/Android/data/com.leanbitlab.ltvL/files/downloads/`). To restore: `adb push tv-ltvl-backup.json /sdcard/Android/data/com.leanbitlab.ltvL/files/downloads/`, then *Import Backup*.
+
+- **Home row** (one section, *TV Apps*, 5 columns): Jellyfin, RetroArch, TiviMate, TizenTube, 爱壹帆. No favourites.
+- **Hidden** (Applications → hidden tab): Aurora Store, BRAVIA notifications, Brave, Key Mapper, LTvLauncher, Material Files, Obtainium, Proton VPN, Settings, Sony Tab, Syncthing-Fork, TV, TV Remote, Termux, Termux:Boot, Timers & Clock, mpv. They open from Key Mapper's buttons (below) or Applications.
+- **Interface:** theme *Premium*, accent *Purple* (`7C4DFF`), wallpaper *Gradient* (time-based off). Status bar: date and time only (format `MMM d, y`, `hh:mm a`), not hidden automatically. Miscellaneous: app card highlight animation on, click sound on key press on, category titles off, app names below icons off, highlight outline on the home screen kept, app selector transition animation on, *Continue Watching* on the home screen on.
+- **System:** *Back button action*: screensaver.
+- **Accessibility:** ltvL is the default launcher; *Home Button Fix (Google TV)* off (not needed: Google TV's launcher is removed).
+
+### Key Mapper (remote buttons)
+
+Mappings as of 2026-11-28, saved next to this file as `tv-keymapper.zip` (Key Mapper → ⋮ → *Export all*, which writes to `/sdcard/Download/`). To restore: `adb push tv-keymapper.zip /sdcard/Download/`, then Key Mapper → ⋮ → *Import*. All short presses, any input device, no constraints. Several buttons send the same Android key code (196, "Button 9"); Key Mapper tells them apart by scan code.
+
+| Trigger (Key Mapper's name) | Key code / scan code | Action |
+|---|---|---|
+| TV Input | 178 / 563 | Toggle Bluetooth |
+| Button 11 | 198 / 543 | Open Obtainium |
+| Notification | 83 / 646 | Open Android settings |
+| Guide | 172 / 362 | Open Proton VPN |
+| Button 9 | 196 / 496 | Open TiviMate |
+| Button 4 | 191 / 583 | Open Jellyfin |
+| Scan code 491 | 196 / 491 | nothing (the button is blocked) |
+| Scan code 490 | 196 / 490 | nothing (the button is blocked) |
+| Fn+Right Shift | 196 / 485 | Open TizenTube |
+| Button Mode | 110 / 317 | Open RetroArch |
+
 ### KDE Connect (removed)
 
 KDE Connect was removed on 2026-11-27: Clip Send (above) replaces its clipboard sharing.
 
 ### Not captured here
 
-- **Key Mapper** remappings: export them from Key Mapper (Backup) and keep the file next to this one.
 - **TiviMate:** playlists and EPG sources.
 - **Logins:** Jellyfin, Brave, TizenTube and the others.
 
