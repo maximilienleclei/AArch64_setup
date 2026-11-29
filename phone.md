@@ -58,6 +58,8 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 
 *Run in background* is the user restriction `no_run_in_background` (shown by `dumpsys user`); only Owner's Settings can change it (`pm set-user-restriction` from adb is refused). A profile without it is stopped as soon as you switch away. At most **5 profiles run at once**, Owner and the one in front included (fixed in GrapheneOS, no setting), so 3 places are left for Acode, Brave, Proton and Meta: when another profile starts, Android stops the least recently used one. Nothing starts them after a restart: open each once (unlocking those with a password), least important first, then go back to the one in use.
 
+**Night Light** (each profile its own): *Scheduled at a custom time*, 17:00–07:00, in every profile but 17 rednote (off, 21:00–09:00 left as found). A fixed schedule rather than *Sunset to sunrise*, which needs location. Over adb: `settings put --user <ID> secure night_display_auto_mode 1`, `night_display_custom_start_time 61200000`, `night_display_custom_end_time 25200000` (milliseconds after midnight). The S9, S10 and TV have no night light.
+
 ## Profiles
 
 | # | Profile | Apps installed by you |

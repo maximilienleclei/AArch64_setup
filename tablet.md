@@ -156,7 +156,7 @@ Removing Google before setup finishes can break the setup wizard: finish setup f
 | Auto-rotate | On |
 | Device and Bluetooth name | `tablet` |
 | Dark mode | On |
-| Eye comfort shield | Custom schedule, 19:00–07:00 |
+| Eye comfort shield | Custom schedule, 17:00–07:00 (since 2026-11-29, was 19:00; a fixed schedule rather than *Sunset to sunrise*, which needs location): `settings put system blue_light_filter_on_time 1020` (minutes after midnight), `blue_light_filter_off_time 420` |
 | Navigation | Gestures |
 | Location, Wi-Fi and Bluetooth scanning | Off |
 | Touch sounds | Off |
