@@ -333,9 +333,8 @@ Settings → Behaviour → **Autostart: on** (start at boot). It was off until 2
 
 ### Tailscale and Clip Send (2026-11-27)
 
-The TV is on the desktop's tailnet as **`tv`** (`100.64.0.17`, `tag:limited`): Tailscale (the same APK as the phones, from the Pixel) is the always-on VPN with *Block connections without VPN*, the desktop as exit node, so its internet leaves through the desktop's Proton VPN. Set over adb (`settings put secure always_on_vpn_app com.tailscale.ipn`, `always_on_vpn_lockdown 1`, `appops set com.tailscale.ipn ACTIVATE_VPN allow`, then a restart); the login (Settings → Accounts → ⋮ → *Use an alternate server* → `https://headscale.maximilien.leclei.net:8443`) shows a QR code, whose link is in `adb logcat` (`/register/hskey-authreq-…`) for `sudo headscale auth register`. Tailscale reaches the desktop directly over the home Wi-Fi.
+The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (2026-11-28; Tailscale uninstalled), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen), Clip Send as before.
 
-The lockdown blocks the home network, so everything reaches the desktop at its tailnet address: Jellyfin's server is `http://100.64.0.1:8096` (picked from *Discovered servers*, which kept the login), and the desktop dials the TV's Syncthing at `tcp://100.64.0.17:22000` (`TAILNET` in x86-64_setup's `config/syncthing/syncthing_configure.py`).
 
 **Clip Send** (`clipsend/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart.
 
