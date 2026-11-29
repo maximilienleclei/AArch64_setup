@@ -7,10 +7,14 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.PixelFormat;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Process;
 import android.util.Log;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import org.json.JSONObject;
 
@@ -23,8 +27,9 @@ import org.json.JSONObject;
  * registers a clipboard listener (only for that line: "Denying clipboard access
  * to local.clipsend ... for user N"), and Owner's {@link Watcher}, which may
  * read the log, tells the hub. This service waits on the hub, which answers
- * either "read" (this profile copied: {@link ReadActivity} comes to the front
- * for a moment to read and send it) or a new clip from elsewhere (downloaded
+ * either "read" (this profile copied: a focused 1x1 overlay window reads and
+ * sends it, or {@link ReadActivity} from the front when the window gets no
+ * focus) or a new clip from elsewhere (downloaded
  * and written to this profile's clipboard; writing is allowed from the
  * background).
  *
@@ -99,7 +104,64 @@ public class ClipService extends AccessibilityService {
         }
     }
 
+    /** How long the overlay waits for the focus before the reader comes to the front instead. */
+    private static final long OVERLAY_FOCUS_WAIT_MS = 700;
+
+    /**
+     * Reads the clipboard through a 1x1 window of this accessibility service:
+     * a window with the focus is what Android lets read the clipboard, and
+     * unlike an activity it doesn't pause the app in front (Brave turned a
+     * full-screen video into picture-in-picture each time the reader came to
+     * the front). The reader activity is the fallback when the window gets no
+     * focus.
+     */
     private void read() {
+        WindowManager windows = getSystemService(WindowManager.class);
+        boolean[] settled = {false};
+        View probe = new View(this) {
+            @Override
+            public void onWindowFocusChanged(boolean hasFocus) {
+                super.onWindowFocusChanged(hasFocus);
+                if (!hasFocus || settled[0]) {
+                    return;
+                }
+                settled[0] = true;
+                ReadActivity.readClipboard(ClipService.this);
+                handler.post(() -> removeQuietly(windows, this));
+            }
+        };
+        WindowManager.LayoutParams params = new WindowManager.LayoutParams(
+                1, 1, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                        | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+                PixelFormat.TRANSLUCENT);
+        params.gravity = Gravity.TOP | Gravity.START;
+        try {
+            windows.addView(probe, params);
+        } catch (RuntimeException e) {
+            debug("no overlay: " + e);
+            readThroughActivity();
+            return;
+        }
+        handler.postDelayed(() -> {
+            if (!settled[0]) {
+                settled[0] = true;
+                removeQuietly(windows, probe);
+                debug("the overlay got no focus: reading from the front");
+                readThroughActivity();
+            }
+        }, OVERLAY_FOCUS_WAIT_MS);
+    }
+
+    private static void removeQuietly(WindowManager windows, View view) {
+        try {
+            windows.removeViewImmediate(view);
+        } catch (RuntimeException ignored) {
+            // Already gone
+        }
+    }
+
+    private void readThroughActivity() {
         try {
             startActivity(new Intent(this, ReadActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
