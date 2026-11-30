@@ -161,9 +161,10 @@ final class Hub {
     }
 
     /** {"read": true}, a clip's description, or null when nothing came. */
-    static JSONObject waitFor(Context context, long after) throws Exception {
+    static JSONObject waitFor(Context context, long after, boolean start) throws Exception {
         String name = Config.load(context).name;
-        HttpURLConnection connection = open(context, "/wait/" + name + "?after=" + after, 70_000);
+        HttpURLConnection connection = open(context,
+                "/wait/" + name + "?after=" + after + (start ? "&start=1" : ""), 70_000);
         try {
             int code = connection.getResponseCode();
             if (code == 204) {

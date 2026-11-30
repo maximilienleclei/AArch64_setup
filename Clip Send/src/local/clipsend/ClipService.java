@@ -82,9 +82,14 @@ public class ClipService extends AccessibilityService {
 
     /** One long request at a time; the hub answers when there is something. */
     private void waitOnHub() {
+        // Started: the profile was stopped, and Android emptied its clipboard.
+        // The first answer from the hub asks for the current clip again, even
+        // one this profile sent.
+        boolean start = true;
         while (connected) {
             try {
-                JSONObject answer = Hub.waitFor(this, Config.lastId(this));
+                JSONObject answer = Hub.waitFor(this, Config.lastId(this), start);
+                start = false;
                 if (answer == null) {
                     continue;
                 }
