@@ -290,7 +290,7 @@ Same settings on the S9, S10 and tablet (2026-11-26); everything else at HeliBoa
 - Key sound and vibration: defaults.
 - Gesture typing uses Google's closed library `libjni_latinimegoogle.so` (arm64, SHA-256 `b1049983e6ac5cfc6d1c66e38959751044fad213dff0637a6cf1d2a2703e754f`): **(Max)** HeliBoard → Settings → Gesture Typing → load library → pick it (copy it to Download for this). HeliBoard keeps its own copy, so the file in Download was deleted afterwards (2026-11-28). It is not open source and not stored here.
 
-To copy them to another device: HeliBoard → Settings → Advanced → *Backup and restore* → Backup on a configured device, then Restore on the new one. The backup also holds HeliBoard's **clipboard history**: empty its `CLIPBOARD` table (`heliboard.db` inside the zip) before restoring it elsewhere.
+To copy them to another device: restore `heliboard-settings.zip` (next to this file; made on the S9 on 2026-11-29, clipboard and learned words left out) with HeliBoard → Settings → Advanced → *Backup and restore* → Restore, then load the gesture library. Or make a fresh Backup on a configured device and Restore it on the new one. The backup also holds HeliBoard's **clipboard history**: empty its `CLIPBOARD` table (`heliboard.db` inside the zip) before restoring it elsewhere.
 
 ### Clip Send (clipboard: text, images, files)
 

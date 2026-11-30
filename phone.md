@@ -510,7 +510,6 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | App | Package | Version | Source |
 |---|---|---|---|
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
-| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 
 ## Apps by source
 
@@ -522,6 +521,41 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 - **Play Store**: Chargemap, Chrome, Gboard, Gemini, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, RedNote (Xiaohongshu), Waze, YouTube, YouTube Music
 - **manual APK**: Aurora Store, Epic Games Store, Obtainium
 - **built here** (`Clip Send/`): Clip Send
+
+## Who updates what
+
+Checked on 2026-11-29 in every profile. Each app has **one** updater:
+
+- **Obtainium**, one per profile that has it, each tracking a different set:
+  - 20 Tailscale: Acode, aFreeRDP, Tailscale
+  - 21 Jellyfin: Jellyfin, mpv
+  - 23 Brave: Brave, HeliBoard (for every profile)
+  - 25 RetroArch: RetroArch (AArch64), Syncthing-Fork
+  - 28 Proton: Proton Calendar, Drive, Lumo, Mail, Meet, Pass, Wallet, and Proton VPN (for every profile)
+  - Each of the five also tracks Obtainium itself (left that way on purpose).
+- **Aurora Store** updates only the apps it installed: in every profile that has it (10–16, 18, 19, 24, 26, 29–32), Aurora → More → Settings → Updates → *Filter apps from other sources* → **Filter all other installers** on. Without it, Aurora offered the Play Store build of Proton VPN over the Obtainium one. After turning it on, pull down on the Updates tab to refresh the list.
+- **Play Store** (17, 27), **Accrescent** (22), **Epic Games Store** (31) and the **GrapheneOS App Store** update their own apps.
+
+## HeliBoard (settings)
+
+In every profile that has it (all but 17 rednote, 27 Google and 33), set on 2026-11-29, the same as the S9, S10 and tablet; everything else at HeliBoard's defaults:
+
+- Languages: **English (Canada)** and **French (Canada)**.
+- Emoji key on, language switch key on.
+- Gesture typing on, floating preview text off, the gesture-data promotion dialog dismissed for good.
+- Gesture typing uses Google's closed library `libjni_latinimegoogle.so` (arm64, SHA-256 `b1049983e6ac5cfc6d1c66e38959751044fad213dff0637a6cf1d2a2703e754f`, from `https://github.com/erkserkserks/openboard/raw/46fdf2b550035ca69299ce312fa158e7ade36967/app/src/main/jniLibs/arm64-v8a/libjni_latinimegoogle.so`; not stored here). Each profile keeps its own copy.
+
+`heliboard-settings.zip` (next to this file) holds these settings: a HeliBoard backup made on the S9 with its clipboard history emptied and its learned words and library checksum left out. For each profile:
+
+1. Put both files in that profile's Download, over adb, while the profile runs:
+   ```sh
+   adb shell "content insert --user <ID> --uri content://media/external/downloads --bind _display_name:s:heliboard-settings.zip --bind relative_path:s:Download/ --bind mime_type:s:application/zip"
+   adb shell "content query --user <ID> --uri content://media/external/downloads --projection _id --where \"_display_name='heliboard-settings.zip'\""
+   adb shell content write --user <ID> --uri content://media/external/downloads/<_id> < heliboard-settings.zip
+   ```
+   (the same for `libjni_latinimegoogle.so`, type `application/octet-stream`).
+2. HeliBoard → Settings → Advanced → *Backup and restore* → **Restore** → `heliboard-settings.zip`; then Advanced → *Load gesture typing library* → **Load library** → `libjni_latinimegoogle.so` (the dialog then offers *Delete library*: loaded).
+3. Delete both from Download: `adb shell "content delete --user <ID> --uri content://media/external/downloads --where \"_display_name='<name>'\""`.
 
 ## Syncthing-Fork (profile 25 RetroArch)
 
@@ -614,15 +648,15 @@ Checked 2026-11-25 over adb (system packages only, profile by profile). Graphene
 - Owner: `com.android.privatespace` not installed (Private Space unused).
 
 **Choices to redo:**
-- **HeliBoard in every profile except 17 rednote and 27 Google** (since 2026-11-29), the only keyboard enabled and the default; those two use **Gboard**. For a profile:
+- **HeliBoard in every profile except 17 rednote, 27 Google and 33** (since 2026-11-29), the only keyboard enabled and the default; 17 and 27 use **Gboard**, 33 (unused, see *Known bug: profiles above ID 32*) the AOSP keyboard. For a profile:
   ```sh
   adb shell pm install-existing --user <ID> helium314.keyboard
   adb shell settings put --user <ID> secure enabled_input_methods helium314.keyboard/.latin.LatinIME
   adb shell settings put --user <ID> secure default_input_method helium314.keyboard/.latin.LatinIME
   ```
-- AOSP keyboard (`com.android.inputmethod.latin`) **disabled** in every profile except 17 rednote, which has Gboard and keeps it (Android leaves it *disabled until used* there). Do it after the replacement keyboard is installed and selected:
+- AOSP keyboard (`com.android.inputmethod.latin`) **disabled** in every profile except 17 rednote, which has Gboard and keeps it (Android leaves it *disabled until used* there), and 33, where it is the keyboard. Do it after the replacement keyboard is installed and selected:
   ```sh
-  for u in 0 $(seq 10 16) $(seq 18 33); do adb shell pm disable-user --user $u com.android.inputmethod.latin; done
+  for u in 0 $(seq 10 16) $(seq 18 32); do adb shell pm disable-user --user $u com.android.inputmethod.latin; done
   ```
 - `app.grapheneos.gmscompat.config` **disabled** in 30 D-BOX:
   ```sh
