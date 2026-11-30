@@ -542,6 +542,7 @@ In every profile that has it (all but 17 rednote, 27 Google and 33), set on 2026
 
 - Languages: **English (Canada)** and **French (Canada)**.
 - Emoji key on, language switch key on.
+- Vibrate on keypress **on**, also in Do Not Disturb (*Vibrate in do not disturb mode*).
 - Gesture typing on, floating preview text off, the gesture-data promotion dialog dismissed for good.
 - Gesture typing uses Google's closed library `libjni_latinimegoogle.so` (arm64, SHA-256 `b1049983e6ac5cfc6d1c66e38959751044fad213dff0637a6cf1d2a2703e754f`, from `https://github.com/erkserkserks/openboard/raw/46fdf2b550035ca69299ce312fa158e7ade36967/app/src/main/jniLibs/arm64-v8a/libjni_latinimegoogle.so`; not stored here). Each profile keeps its own copy.
 
