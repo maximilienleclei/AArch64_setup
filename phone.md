@@ -333,12 +333,12 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | App | Package | Version | Source |
 |---|---|---|---|
 | Accrescent (app store) | `app.accrescent.client` | 0.29.1 | Accrescent |
-| Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
-| Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
 | Molly (Signal fork) | `im.molly.app` | v8.19.2-4 | Accrescent |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+
+No Google Play since 2026-11-30: Molly gets its notifications over its own WebSocket instead of Google's push (FCM), so sandboxed Google Play services and the Play Store were uninstalled here. GrapheneOS's GmsCompat apps (`app.grapheneos.gmscompat`, `.config`, `.lib`) stay: they are part of the system and in every profile, Play or not, and do nothing without Play. The profile can't run in the background, so Molly's messages arrive when 22 is opened, as before.
 
 ### 23 – Brave
 
