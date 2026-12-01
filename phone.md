@@ -39,10 +39,10 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 17 | rednote | none | – | no | no |
 | 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
-| 20 | Headscale | **yes** (password) | 2 | **yes** | no |
+| 20 | Headscale | **yes** (password) | 2 | no | no |
 | 21 | Jellyfin | none | – | no | no |
 | 22 | Molly | none | – | no | no |
-| 23 | Brave | **yes** | 3 | **yes** | **yes** |
+| 23 | Brave | **yes** | 3 | no | **yes** |
 | 24 | ByteDance | none | – | no | no |
 | 25 | RetroArch | none | – | no | no |
 | 26 | Reddit | none | – | no | no |
@@ -56,7 +56,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 
 Profiles without a screen lock still have their own encryption, but it unlocks without any input when you switch to them. GrapheneOS also blocks the microphone for profiles running in the background (`no_record_audio`); that is automatic, not a setting.
 
-*Run in background* is the user restriction `no_run_in_background` (shown by `dumpsys user`); only Owner's Settings can change it (`pm set-user-restriction` from adb is refused). A profile without it is stopped as soon as you switch away. At most **5 profiles run at once**, Owner and the one in front included (fixed in GrapheneOS, no setting), so 3 places are left for Acode, Brave, Proton and Meta: when another profile starts, Android stops the least recently used one. Nothing starts them after a restart: open each once (unlocking those with a password), least important first, then go back to the one in use.
+*Run in background* is the user restriction `no_run_in_background` (shown by `dumpsys user`); only Owner's Settings can change it (`pm set-user-restriction` from adb is refused). A profile without it is stopped as soon as you switch away. At most **5 profiles run at once**, Owner and the one in front included (fixed in GrapheneOS, no setting), so 3 places are left; only Proton and Meta use them (Headscale and Brave stopped running in the background on 2026-12-01), so neither is pushed out any more. Nothing starts them after a restart: open each once (Proton unlocks with its password), then go back to the one in use.
 
 **Night Light** (each profile its own): *Scheduled at a custom time*, 17:00–07:00, in every profile but 17 rednote (off, 21:00–09:00 left as found). A fixed schedule rather than *Sunset to sunrise*, which needs location. Over adb: `settings put --user <ID> secure night_display_auto_mode 1`, `night_display_custom_start_time 61200000`, `night_display_custom_end_time 25200000` (milliseconds after midnight). The S9, S10 and TV have no night light.
 
@@ -763,11 +763,11 @@ Tested including with the phone's Wi-Fi off (on mobile data). The phone opens an
    ```sh
    echo "while true; do ssh remote-adb; sleep 10; done" > /usr/local/bin/tunnel; chmod +x /usr/local/bin/tunnel
    ```
-   It reconnects by itself when the network changes, and keeps running with another profile in front. Close the terminal tab to stop it.
+   It reconnects by itself when the network changes. It stops when you leave profile 20 (it doesn't run in the background), so adb works only while 20 is in front. Close the terminal tab to stop it.
 3. **On the desktop:** `adb connect localhost:15555`, then `adb -s localhost:15555 …`.
 
 Limits:
-- **Profile 20 must stay running.** It is allowed to run in the background (*Profile permissions and locks*), and Acode is exempt from battery optimisation (`adb shell dumpsys deviceidle whitelist +com.foxdebug.acode`) so the tunnel survives the screen being off. It still stops when three other background profiles (Brave, Proton, Meta) were used after it, or at a restart; then only unlocking it (its password) brings it back.
+- **Only while profile 20 is in front.** It doesn't run in the background (since 2026-12-01; *Profile permissions and locks*): leaving it stops Tailscale and the tunnel, so the phone is reachable over adb only from inside profile 20. To have the tunnel survive switching profiles, allow 20 to run in the background again (Owner → Settings → System → Multiple users → Headscale).
 - **A dead connection** is dropped by the desktop after 90 s (x86-64_setup's `/etc/ssh/sshd_config.d/11-x86-64-setup-keepalive.conf`), which frees port 15555 for the next one.
 
 ## Not captured here (do these too)
