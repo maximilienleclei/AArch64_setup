@@ -1,6 +1,6 @@
 # Phone (Pixel 8): setup map
 
-Snapshot taken 2026-11-23 over adb. GrapheneOS build 2026111301 (Android 17), security patch 2026-11-01, bootloader re-locked.
+Snapshot over adb on 2026-11-23, kept up to date since. GrapheneOS build 2026111301 (Android 17), security patch 2026-11-01, bootloader re-locked.
 
 Use it to rebuild the phone after a loss: create the same profiles, then install each profile's apps from the source listed.
 
@@ -10,7 +10,7 @@ Every profile is set up the same way, in this order:
 
 1. **Proton VPN first.** Download the APK from Proton VPN's GitHub releases. Use the same version for every profile during setup: install it once, then *Install in another user* for each new profile. Log in, turn the VPN on, and only then install anything else.
 2. **Obtainium for open-source apps.** If the profile needs any open-source app, install Obtainium (APK from its GitHub releases) and add those apps through it. Proton VPN is added to Obtainium **only in the Proton profile (28)**; that one Obtainium keeps the shared Proton VPN APK up to date for all profiles.
-   For updates to install by themselves (checked 2026-11-29 on every device): in each profile, *Install unknown apps* allowed for Obtainium (`adb shell appops get --user <N> dev.imranr.obtainium REQUEST_INSTALL_PACKAGES` says `allow`); Obtainium exempt from battery optimisation (`adb shell dumpsys deviceidle whitelist +dev.imranr.obtainium`, once per device, all profiles; without it Android put it in the *rare* or *restricted* standby bucket and its checks seldom ran); and Obtainium the installer of each app it tracks (`pm list packages -i --user <N>` shows `installer=dev.imranr.obtainium`), otherwise Android asks before every update. An app installed with adb is handed over by reinstalling its own APK: `adb shell pm install -r -i dev.imranr.obtainium --update-ownership --user <N> "$(adb shell pm path --user <N> <package> | sed 's/^package://')"` (same version, data kept). A profile that is not running checks nothing: only those allowed to run in the background (*Profile permissions and locks*) update while another one is in front.
+   For updates to install by themselves (on every device): in each profile, *Install unknown apps* allowed for Obtainium (`adb shell appops get --user <N> dev.imranr.obtainium REQUEST_INSTALL_PACKAGES` says `allow`); Obtainium exempt from battery optimisation (`adb shell dumpsys deviceidle whitelist +dev.imranr.obtainium`, once per device, all profiles; without it Android put it in the *rare* or *restricted* standby bucket and its checks seldom ran); and Obtainium the installer of each app it tracks (`pm list packages -i --user <N>` shows `installer=dev.imranr.obtainium`), otherwise Android asks before every update. An app installed with adb is handed over by reinstalling its own APK: `adb shell pm install -r -i dev.imranr.obtainium --update-ownership --user <N> "$(adb shell pm path --user <N> <package> | sed 's/^package://')"` (same version, data kept). A profile that is not running checks nothing: only those allowed to run in the background (*Profile permissions and locks*) update while another one is in front.
 3. **Google Play services + Google Play Store only where needed.** The two come as a pair (sandboxed, from the GrapheneOS App Store). Install them only in profiles where an app needs on-time notifications (push), map/location features or other Google APIs.
 4. **Accrescent for Molly** (profile 22).
 5. **Aurora Store** for every profile whose apps can be installed without a Google Play account (anonymous login).
@@ -24,7 +24,7 @@ Profiles with a user ID **above 32** (here: 33) have storage problems. This is a
 
 ## Profile permissions and locks
 
-Read over adb on 2026-11-26 (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set them in Owner → Settings → System → Multiple users → <profile> (background, calls/SMS) and inside each profile → Settings → Security (lock, fingerprint).
+Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set them in Owner → Settings → System → Multiple users → <profile> (background, calls/SMS) and inside each profile → Settings → Security (lock, fingerprint).
 
 | # | Profile | Screen lock | Fingerprints | Run in background | Calls & SMS |
 |---|---|---|---|---|---|
@@ -39,12 +39,12 @@ Read over adb on 2026-11-26 (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_se
 | 17 | rednote | none | – | no | no |
 | 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
-| 20 | Tailscale | **yes** (password, 2026-11-29) | – | **yes** (2026-11-29) | no |
+| 20 | Tailscale | **yes** (password) | – | **yes** | no |
 | 21 | Jellyfin | none | – | no | no |
-| 22 | Molly | none | – | no (2026-11-29) | no |
+| 22 | Molly | none | – | no | no |
 | 23 | Brave | **yes** | 3 | **yes** | **yes** |
 | 24 | ByteDance | none | – | no | no |
-| 25 | RetroArch | none | – | no (2026-11-29) | no |
+| 25 | RetroArch | none | – | no | no |
 | 26 | Reddit | none | – | no | no |
 | 27 | Google | none | – | no | no |
 | 28 | Proton | **yes** | 2 | **yes** | **yes** |
@@ -92,7 +92,7 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 
 ## Home screens
 
-Read over adb on 2026-11-29: a screenshot plus `uiautomator dump` of the launcher in each profile, switching with `am switch-user` (the five profiles with a screen lock unlocked by hand when they came up). Each switch gives the phone a new Wi-Fi address (.30, .31, .32 and so on) and wireless debugging a new port, so adb has to reconnect each time (`adb mdns services`, then `adb connect`). Launcher3 (Quickstep) uses a grid of 4 columns × 6 rows.
+Read over adb: a screenshot plus `uiautomator dump` of the launcher in each profile, switching with `am switch-user` (the five profiles with a screen lock unlocked by hand when they came up). Each switch gives the phone a new Wi-Fi address (.30, .31, .32 and so on) and wireless debugging a new port, so adb has to reconnect each time (`adb mdns services`, then `adb connect`). Launcher3 (Quickstep) uses a grid of 4 columns × 6 rows.
 
 **The rule:** one page, no search bar, the dock empty. The apps go in alphabetical order, read left to right then top to bottom, and are packed into the bottom-right corner: the last app sits bottom right, the bottom row fills first, and an incomplete row is the top one, pushed to the right.
 
@@ -126,7 +126,7 @@ Read over adb on 2026-11-29: a screenshot plus `uiautomator dump` of the launche
 
 ## Quick settings
 
-Each profile has its own tiles, read on 2026-11-30 with `adb shell settings --user <N> get secure sysui_qs_tiles` (a profile that isn't running answers too). To set them: `adb shell settings --user <N> put secure sysui_qs_tiles <list>`; a profile that isn't running picks the change up when it next starts.
+Each profile has its own tiles, read with `adb shell settings --user <N> get secure sysui_qs_tiles` (a profile that isn't running answers too). To set them: `adb shell settings --user <N> put secure sysui_qs_tiles <list>`; a profile that isn't running picks the change up when it next starts.
 
 | Profiles | Tiles, in order (`sysui_qs_tiles`) |
 |---|---|
@@ -163,7 +163,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 
 ### 11 – Valve
 
-GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or shared-storage files left in any profile).
+No GameNative or Steam Link (uninstalled with their data, in every profile).
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -289,7 +289,7 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
 
-Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 as the phone's only profile on the tailnet (named Tailscale, Acode for part of 2026-11-29, then **Tailscale** again: rename it inside the profile, Settings → System → Multiple users → *You* → name): Proton VPN removed, Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode moved here from 21 (`pm install-existing --user 20 com.foxdebug.acode`), Obtainium added (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `s9-s10-tablet-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
+The phone's only profile on the tailnet (its name is set inside the profile, Settings → System → Multiple users → *You* → name). No Proton VPN; Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode with `pm install-existing --user 20 com.foxdebug.acode`, Obtainium (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `s9-s10-tablet-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
 
 On the Headscale tailnet as node **`phone`** (100.64.0.5), tagged `tag:trusted` (full access to the computers, as legion, deck and macbook), with the **desktop as exit node** (checked: its public IP is the desktop's Proton VPN IP). It is the only Android device on the tailnet. To register it again:
 
@@ -303,7 +303,7 @@ On the Headscale tailnet as node **`phone`** (100.64.0.5), tagged `tag:trusted` 
    ```
 4. Tailscale → *Exit node* → desktop.
 
-**SSH to the computers from Acode** (2026-11-29). Acode → *Terminal* installs its Alpine Linux the first time. Then:
+**SSH to the computers from Acode**. Acode → *Terminal* installs its Alpine Linux the first time. Then:
 ```sh
 apk add openssh-client-default openssh-keygen curl
 mkdir -p ~/.ssh && ssh-keygen -t ed25519 -N "" -C max@phone -f ~/.ssh/id_ed25519
@@ -325,7 +325,7 @@ ExitOnForwardFailure yes
 ServerAliveInterval 30
 ```
 
-**The computers' screens from aFreeRDP** (2026-11-29). The computers run KRDP (x86-64_setup, `setup_krdp_server`), which listens on their tailnet address only, so the phone views and controls them from this profile alone; the other way round is scrcpy. aFreeRDP is FreeRDP's own client (the library under KRDP and KRDC), installed with `adb install --user 20` from F-Droid's arm64 build (`https://f-droid.org/repo/com.freerdp.afreerdp_<versionCode>.apk`: the code ending in 3 is arm64-v8a) To have this profile's Obtainium update it (same F-Droid signature), in profile 20: `adb shell am start -a android.intent.action.VIEW -d 'obtainium://add/https://f-droid.org/packages/com.freerdp.afreerdp' dev.imranr.obtainium`, then *Add*. One bookmark per computer (made on 2026-11-29): *Label* and *Hostname* `desktop`, `legion`, `deck` and `macbook` (MagicDNS; or 100.64.0.1–4), *Credentials* user `max` and the password the computers share (x86-64_setup's `secrets/krdp_password`, not the login password), saved in the bookmark; everything else left at its default. aFreeRDP cannot import bookmarks and its database is private (no root), so they were typed over adb (`New Connection`, then each field's dialog, `input text`, *Save*). The first connection asks to accept the computer's certificate (kept across its reboots).
+**The computers' screens from aFreeRDP**. The computers run KRDP (x86-64_setup, `setup_krdp_server`), which listens on their tailnet address only, so the phone views and controls them from this profile alone; the other way round is scrcpy. aFreeRDP is FreeRDP's own client (the library under KRDP and KRDC), installed with `adb install --user 20` from F-Droid's arm64 build (`https://f-droid.org/repo/com.freerdp.afreerdp_<versionCode>.apk`: the code ending in 3 is arm64-v8a) To have this profile's Obtainium update it (same F-Droid signature), in profile 20: `adb shell am start -a android.intent.action.VIEW -d 'obtainium://add/https://f-droid.org/packages/com.freerdp.afreerdp' dev.imranr.obtainium`, then *Add*. One bookmark per computer (made on 2026-11-29): *Label* and *Hostname* `desktop`, `legion`, `deck` and `macbook` (MagicDNS; or 100.64.0.1–4), *Credentials* user `max` and the password the computers share (x86-64_setup's `secrets/krdp_password`, not the login password), saved in the bookmark; everything else left at its default. aFreeRDP cannot import bookmarks and its database is private (no root), so they were typed over adb (`New Connection`, then each field's dialog, `input text`, *Save*). The first connection asks to accept the computer's certificate (kept across its reboots).
 
 ### 21 – Jellyfin
 
@@ -339,7 +339,7 @@ ServerAliveInterval 30
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
-Renamed from Tailscale on 2026-11-28 (Tailscale was removed from it that day): Acode moved to 20, RetroArch and Syncthing-Fork moved to 25, Artemis (`com.limelight.noir`) uninstalled from the phone. Its RetroArch files, ROM copy and their folders were deleted (saves and states checked to be on the desktop first). Its Obtainium tracks Jellyfin and mpv.
+No Tailscale, Acode (profile 20), RetroArch or Syncthing-Fork (profile 25) here. No Artemis anywhere on the phone. Its Obtainium tracks Jellyfin and mpv.
 
 **mpv** has the TV's CRT shader (`tv.md`, *mpv (CRT shader)*), with this profile's storage in the path. adb can't write another profile's storage directly; the shader went in through the media index: `adb exec-in "content write --user 21 --uri content://media/external/file/<id>" < tv-mpv-crt.glsl`, `<id>` from `content query --user 21 --uri content://media/external/file --projection _id:_data --where "_data LIKE '%is.xyz.mpv/crt.glsl'"` (a new file: `content insert --user 21 --uri content://media/external/file --bind _display_name:s:crt.glsl --bind relative_path:s:Android/media/is.xyz.mpv/`). mpv → Settings → Advanced: *Use gpu-next* on, and *Edit mpv.conf*:
 ```
@@ -347,7 +347,7 @@ vo=gpu
 gpu-context=android
 gpu-api=opengl
 glsl-shader="/storage/emulated/21/Android/media/is.xyz.mpv/crt.glsl"
-``` Always-on VPN: Proton VPN, with *Block connections without VPN* (on since 2026-11-28).
+``` Always-on VPN: Proton VPN, with *Block connections without VPN*.
 
 Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`), signed in as `max` with Quick Connect (approved from the desktop).
 
@@ -362,7 +362,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | Molly (Signal fork) | `im.molly.app` | v8.19.2-4 | Accrescent |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
-No Google Play since 2026-11-30: Molly gets its notifications over its own WebSocket instead of Google's push (FCM), so sandboxed Google Play services and the Play Store were uninstalled here. GrapheneOS's GmsCompat apps (`app.grapheneos.gmscompat`, `.config`, `.lib`) stay: they are part of the system and in every profile, Play or not, and do nothing without Play. The profile can't run in the background, so Molly's messages arrive when 22 is opened, as before.
+No Google Play: Molly gets its notifications over its own WebSocket instead of Google's push (FCM), so sandboxed Google Play services and the Play Store aren't installed here. GrapheneOS's GmsCompat apps (`app.grapheneos.gmscompat`, `.config`, `.lib`) stay: they are part of the system and in every profile, Play or not, and do nothing without Play. The profile can't run in the background, so Molly's messages arrive when 22 is opened.
 
 ### 23 – Brave
 
@@ -400,7 +400,7 @@ No Google Play since 2026-11-30: Molly gets its notifications over its own WebSo
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
 
-Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch and Syncthing-Fork moved here from 21 (see *Syncthing-Fork* below). RetroArch's own settings and cores were in 21's private storage: redo them here. Its Obtainium tracks RetroArch and Syncthing-Fork (added with `obtainium://app/` links, as in 20; Proton VPN only in 28, rule 2 above). Always-on VPN: Proton VPN, with *Block connections without VPN*.
+RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). Its Obtainium tracks RetroArch and Syncthing-Fork (added with `obtainium://app/` links, as in 20; Proton VPN only in 28, rule 2 above). Always-on VPN: Proton VPN, with *Block connections without VPN*.
 
 ### 26 – Reddit
 
@@ -559,7 +559,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 
 ## Who updates what
 
-Checked on 2026-11-29 in every profile. Each app has **one** updater:
+Each app has **one** updater, in every profile:
 
 - **Obtainium**, one per profile that has it, each tracking a different set:
   - 20 Tailscale: Acode, aFreeRDP, Tailscale
@@ -573,7 +573,7 @@ Checked on 2026-11-29 in every profile. Each app has **one** updater:
 
 ## HeliBoard (settings)
 
-In every profile that has it (all but 17 rednote, 27 Google and 33), set on 2026-11-29, the same as the S9, S10 and tablet; everything else at HeliBoard's defaults:
+In every profile that has it (all but 17 rednote, 27 Google and 33), the same as the S9, S10 and tablet; everything else at HeliBoard's defaults:
 
 - Languages: **English (Canada)** and **French (Canada)**.
 - Emoji key on, language switch key on.
@@ -595,9 +595,9 @@ In every profile that has it (all but 17 rednote, 27 Google and 33), set on 2026
 
 ## Syncthing-Fork (profile 25 RetroArch)
 
-Profile 25 does not run in the background (since 2026-11-29), so it syncs only while RetroArch is the profile in front: saves made elsewhere arrive when you open it, and its own saves leave before you switch away (give it a moment).
+Profile 25 does not run in the background, so it syncs only while RetroArch is the profile in front: saves made elsewhere arrive when you open it, and its own saves leave before you switch away (give it a moment).
 
-Set up on 2026-11-26 in profile 21 (it used to live in the Dropbox profile, now emptied); moved to 25 on 2026-11-28 with a new device ID (the old profile-21 device was removed from the desktop). The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`, where this phone is `phone`). A new install has a new device ID: put it there and re-run the desktop's `x86-64-setup-syncthing-configure`.
+In profile 25. The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`, where this phone is `phone`). A new install has a new device ID: put it there and re-run the desktop's `x86-64-setup-syncthing-configure`.
 
 1. Grant it all-files access and notifications, and exempt it from battery optimisation:
    ```sh
@@ -618,31 +618,30 @@ Set up on 2026-11-26 in profile 21 (it used to live in the Dropbox profile, now 
 | `consume#play#digital#RetroArch#shaders` | `/storage/emulated/25/RetroArch/shaders` | Send & Receive |
 | `consume#play#digital#RetroArch#system` | `/storage/emulated/25/RetroArch/system` | Send & Receive |
 
-**Renamed on 2026-11-30** (the desktop's folders moved from `consume/play/digital/self/RetroArch` to `consume/play/digital/RetroArch`): the five RetroArch folder IDs lost their `#self`. Done over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`): each old folder's whole configuration (path, type, Trash Can versioning) was re-added under the new ID and label, and the old one removed; the files, `.stignore` files and `.stfolder` markers stayed where they were. The API key came from `config.xml` with `adb root` where there is root (S9, S10), otherwise from an *Export Configuration* deleted right after reading it. **Two lessons from it:** (1) Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs (the S9 went back to the old IDs ten minutes later): after such a change, restart it (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). (2) Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those (they hold only a `DO_NOT_DELETE` note) on the desktop.
+**Changing a folder's ID** (when the desktop's path moves): over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`; the API key from `config.xml` with `adb root` where there is root, otherwise from an *Export Configuration* deleted right after reading it), re-add the folder's whole configuration (path, type, Trash Can versioning) under the new ID and label, then remove the old one; the files, `.stignore` files and `.stfolder` markers stay where they are. Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs: restart it afterwards (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those on the desktop (they hold only a `DO_NOT_DELETE` note).
 
 
-**Shared RetroArch settings** (2026-11-29): the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device. Added here over Syncthing's API (its key from Syncthing-Fork → Import and Export → *Export Configuration*, read through the media index, the export then deleted). RetroArch here has **no cores yet** (its settings stayed in 21's private storage): Online Updater → Core Downloader, then, with a game running, Quick Menu → Shaders → *Video Shaders* on, so the shared CRT preset loads.
+**Shared RetroArch settings**: the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device. Added here over Syncthing's API (its key from Syncthing-Fork → Import and Export → *Export Configuration*, read through the media index, the export then deleted). RetroArch here has **no cores yet** (its settings stayed in 21's private storage): Online Updater → Core Downloader, then, with a game running, Quick Menu → Shaders → *Video Shaders* on, so the shared CRT preset loads.
 
 5. Settings → Behaviour → **Autostart: on**.
 
-Profile 25 no longer runs in the background (since 2026-11-29; see the note at the top of this section). Its always-on VPN is Proton VPN with *Block connections without VPN*; it dials the desktop at its public address, `tcp://headscale.maximilien.leclei.net:22000`.
+Profile 25 doesn't run in the background (see the note at the top of this section). Its always-on VPN is Proton VPN with *Block connections without VPN*; it dials the desktop at its public address, `tcp://headscale.maximilien.leclei.net:22000`.
 
 ## Clipboard Sync in every profile (phone-<ID>)
 
-**Every profile** shares the clipboard through Clipboard Sync: 0 Owner, 10, 13, 22, 24, 26, 28, 29 and 31 since 2026-11-26, all the others since 2026-11-29. The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every device (including the other profiles, the S9, S10, tablet and TV). They first (2026-11-26) also got the S9's setup without RetroArch (Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, KDE Connect); all of it is removed since.
+**Every profile** shares the clipboard through Clipboard Sync. The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every device (including the other profiles, the S9, S10, tablet and TV).
 
 **What stays on a device:** a received clip is saved in Clipboard Sync's private cache (images and files are pasted from there). It keeps the last 3 clips, and when the hub's clear arrives (10 minutes after a copy, 1 hour for files; x86-64_setup's `clipboard_sync_hub.py`), every older clip is deleted: only the blank clear is left. The computers do the same. Android's clipboard itself is only in memory.
 
-Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): its Clipboard Sync device name (its certificate, and its line in the hub's devices file). Their Headscale nodes (`phone-0`, `phone-10`, `phone-13`, `phone-22`, `phone-24`, `phone-26`, `phone-28`, `phone-29`, `phone-31`) were deleted on 2026-11-28. (Profile 25 is `phone` in Syncthing.)
+Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): its Clipboard Sync device name (its certificate, and its line in the hub's devices file). (Profile 25 is `phone` in Syncthing.)
 
 1. **VPN: Proton VPN, at home and away.** Every profile uses its own Proton VPN connection (always-on, *Block connections without VPN*), so the profiles don't share an exit. Over adb, for a stopped profile (applies when it next starts; a running one needs `am stop-user`):
    ```sh
    adb shell settings put --user <ID> secure always_on_vpn_app ch.protonvpn.android
    adb shell settings put --user <ID> secure always_on_vpn_lockdown 1
    ```
-   Set 2026-11-27: Proton VPN in 10, 13, 22, 23, 24, 26, 28, 29, 31; Owner too on 2026-11-28 (Proton VPN installed there with `pm install-existing --user 0 ch.protonvpn.android`, then signed in). Tailscale was uninstalled from every profile except 20 on 2026-11-28 (re-added there the same day); the desktop is no longer an exit node for these profiles.
-2. **Syncthing-Fork:** removed from these profiles on 2026-11-28 (`pm uninstall --user <ID> com.github.catfriend1.syncthingfork`): they had only the shared drop folder, which Clipboard Sync replaced (Share → *Copy everywhere*). Syncthing stays in profile 25 (RetroArch saves and states, the ROMs).
-3. **KDE Connect:** set up here at first (clipboard only), removed on 2026-11-27 from every profile: Clipboard Sync replaces it.
+   Owner got Proton VPN with `pm install-existing --user 0 ch.protonvpn.android`, then signed in. Only profile 20 has Tailscale; the desktop is not an exit node.
+2. **No Syncthing-Fork or KDE Connect** in these profiles: Clipboard Sync carries clips and files (Share → *Copy everywhere*). Syncthing is only in profile 25 (RetroArch saves and states, the ROMs).
 
 **Clipboard: Clipboard Sync** (the app in `Clipboard Sync/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect (removed) couldn't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped).
 
@@ -651,7 +650,7 @@ How it works, the desktop being the hub (`x86-64-setup-clipboard-sync`, x86-64_s
 1. Android writes a line to the system log, shared by all profiles, each time it keeps an app of profile N from a new clipboard. Clipboard Sync registers a clipboard listener only to produce that line.
 2. Clipboard Sync in **Owner** reads the log (it may: the prompt shows there) and tells the hub "profile N copied". It runs as a foreground service ("Sending the other profiles' copies"), because Android runs accessibility services only in the profile on screen.
 3. Clipboard Sync in profile N waits on the hub, which answers "read": an invisible window comes to the front for a moment (the only way Android lets an app read the clipboard), and the clip goes to the hub.
-4. The hub makes it the current clip: on the desktop clipboard, and for every other profile, which downloads it and writes it to its own clipboard (allowed from the background). A profile not running gets it when opened, once Clipboard Sync connects (a few seconds). That includes the profile the copy came from: Android empties a profile's clipboard when it stops it, so on starting, Clipboard Sync asks the hub once for the current clip even if it sent it (`/wait?start=1`, since 2026-11-30; before, a copy was lost in its own profile after switching away and back).
+4. The hub makes it the current clip: on the desktop clipboard, and for every other profile, which downloads it and writes it to its own clipboard (allowed from the background). A profile not running gets it when opened, once Clipboard Sync connects (a few seconds). That includes the profile the copy came from: Android empties a profile's clipboard when it stops it, so on starting, Clipboard Sync asks the hub once for the current clip even if it sent it (`/wait?start=1`; otherwise a copy would be lost in its own profile after switching away and back).
 5. A copy on the desktop, or on another computer or device, becomes the current clip the same way.
 6. Ten minutes after a copy (files: an hour), the hub replaces it with a single space everywhere, so a copy (a password) does not linger: copy again right before pasting if more time passed.
 
@@ -659,13 +658,13 @@ Images and files on the phone: the clipboard holds them as files of Clipboard Sy
 
 Not sent back: a profile writing a clip it received is a copy too for Android; the hub ignores that profile's notices from the moment it hands the clip over until 3 s after the profile comes back waiting (once the clip is written), and one copy logged twice is read once. Clipboard Sync never sends a clip it wrote itself (its label is "Clipboard Sync").
 
-The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). The tailnet fallback address `100.64.0.1`, which the first profiles also listed, was removed from all of them on 2026-11-29. Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipboard_sync_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/config/clipboard_sync/clipboard_sync_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipboard_sync_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clipboard Sync/devices` on the desktop (one name per line, `#` comments allowed; `clipboard_sync_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
+The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipboard_sync_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/config/clipboard_sync/clipboard_sync_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipboard_sync_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clipboard Sync/devices` on the desktop (one name per line, `#` comments allowed; `clipboard_sync_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
 
 What you see: after each copy, Android's "Clipboard Sync pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clipboard Sync update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive).
 
 | | |
 |---|---|
-| Installed | every profile, 0 and 10–33 (accessibility service *Clipboard Sync* on). Renamed from Clip Send (`local.clipsend`) on 2026-11-30: a new package, so it was installed next to the old one, configured, and the old one uninstalled, profile by profile. 23 Brave and 32 Banking (screen lock) were done while unlocked by hand. |
+| Installed | every profile, 0 and 10–33 (accessibility service *Clipboard Sync* on). 23 Brave and 32 Banking have a screen lock: unlock them by hand before setting them up over adb. |
 | Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash "Clipboard Sync/build.sh"`; signing key in `Clipboard Sync/secrets/` (git-ignored, keep it: another key can't update the app) |
 | Install | `adb install -r --user <ID> "Clipboard Sync/clipboardsync.apk"` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipboardsync` once one profile has it |
 | Update | rebuild, then `adb install -r "Clipboard Sync/clipboardsync.apk"` **without** `--user` on every device that has it: the Pixel (reaches all its profiles), S9, S10, tablet and TV (`adb connect 192.168.2.14:5555` first if it isn't listed), then the desktop hub if it changed (`sudo install -m 755 x86-64_setup/config/clipboard_sync/clipboard_sync_hub.py /usr/local/bin/x86-64-setup-clipboard-sync`, `systemctl --user restart x86-64-setup-clipboard-sync`). **Then tell Max to tap *Allow* on the log-access prompt** in the Pixel's Owner, on the S9, S10 and tablet (Android 13+ asks again whenever the app restarts; the TV, on Android 12, doesn't ask). Check with the hub's log (`journalctl --user -u x86-64-setup-clipboard-sync`) that each device is back waiting |
@@ -680,7 +679,7 @@ Switching profiles over adb sometimes leaves an empty password-like screen: turn
 
 ## Brightness Sync in every profile
 
-Android keeps a screen brightness per profile, so switching profiles used to change it. **Brightness Sync** (the app in `Brightness Sync/`, built here, Pixel only) makes it one brightness: each profile starts with the brightness last set in any profile. Installed in every profile, 0 and 10–33, on 2026-11-30.
+Android keeps a screen brightness per profile, so switching profiles would change it. **Brightness Sync** (the app in `Brightness Sync/`, built here, Pixel only) makes it one brightness: each profile starts with the brightness last set in any profile. Installed in every profile, 0 and 10–33.
 
 How it works: in the profile on screen (its accessibility service is the only part that runs, and Android binds it in the profile on screen only), it writes each change of the profile's brightness and auto-brightness mode to two global settings, shared by every profile (`settings get global brightness_sync_level`, `brightness_sync_mode`). When a profile comes on screen, its copy sets the profile's brightness to them; for 2 s after that, a change to another value is taken for Android loading the profile's own brightness and undone. No network, no running Owner needed. It reads nothing on screen.
 
@@ -696,7 +695,7 @@ Not on the S9, S10, tablet or TV: one profile each, nothing to carry over; and t
 
 ## Pi Remote
 
-Installed in **20 Tailscale** on 2026-12-01 (certificate `pi-phone-20`), configured and checked: the app lists the desktop's folders and presets.
+Installed in **20 Tailscale** (certificate `pi-phone-20`), configured and checked: the app lists the desktop's folders and presets.
 
 **Pi** (the app in `Pi Remote/`, package `local.piremote`, built here) starts and uses Pi sessions on the desktop, with nothing typed there: pick any folder of the desktop (type its path, *Browse…* the desktop's folders or take a *Recent…* one) and a local preset, then chat; answers stream in (their Markdown rendered), tool calls and their output show folded (tap to open), *Stop* interrupts; the menu's *Show work* (kept) hides thinking, tool calls and the words between them, leaving the messages and the answers, and the menu closes the session. The desktop side is x86-64_setup's `app/Pi/remote.py` (its `app/Pi/README.md`, "Pi Remote"): local presets only, no web tools, an unused session closes after 30 minutes.
 
@@ -712,7 +711,7 @@ It belongs in **20 Tailscale**, the only profile on the tailnet: the hub listens
 
 ## Removed and disabled system apps
 
-Checked 2026-11-25 over adb (system packages only, profile by profile). GrapheneOS ships almost no bloat, and nothing was debloated by hand beyond the choices below.
+Checked over adb (system packages only, profile by profile). GrapheneOS ships almost no bloat, and nothing was debloated by hand beyond the choices below.
 
 **GrapheneOS defaults, nothing to redo:**
 - Every secondary profile (10–33) lacks the same 16 system packages, which GrapheneOS installs only for Owner: SIM/eSIM/carrier and virtualization parts (`com.google.euiccpixel*`, `com.google.android.iwlan`, `com.google.android.rilextension`, `com.android.qns`, `com.android.rkpdapp`, `com.android.DeviceAsWebcam`, `com.android.pacprocessor`, `com.android.proxyhandler`, `com.android.statementservice`, `com.android.appsearch.*`, `com.android.compos.payload`, `com.android.microdroid.empty_payload`, `com.android.privatespace`).
@@ -720,7 +719,7 @@ Checked 2026-11-25 over adb (system packages only, profile by profile). Graphene
 - Owner: `com.android.privatespace` not installed (Private Space unused).
 
 **Choices to redo:**
-- **HeliBoard in every profile except 17 rednote, 27 Google and 33** (since 2026-11-29), the only keyboard enabled and the default; 17 and 27 use **Gboard**, 33 (unused, see *Known bug: profiles above ID 32*) the AOSP keyboard. For a profile:
+- **HeliBoard in every profile except 17 rednote, 27 Google and 33**, the only keyboard enabled and the default; 17 and 27 use **Gboard**, 33 (unused, see *Known bug: profiles above ID 32*) the AOSP keyboard. For a profile:
   ```sh
   adb shell pm install-existing --user <ID> helium314.keyboard
   adb shell settings put --user <ID> secure enabled_input_methods helium314.keyboard/.latin.LatinIME
@@ -739,14 +738,14 @@ Profile numbers come from creation order; after a rebuild, check them with `adb 
 
 ## adb without a cable (Wireless debugging, home Wi-Fi only)
 
-Paired with the desktop on 2026-11-26. GrapheneOS has no root here, so the port cannot be fixed: Wireless debugging picks a new port each time it starts, and the desktop finds it by mDNS.
+Paired with the desktop. GrapheneOS has no root here, so the port cannot be fixed: Wireless debugging picks a new port each time it starts, and the desktop finds it by mDNS.
 
 - **Turn on:** Owner → Settings → System → Developer options → **Wireless debugging** (or its quick settings tile: Developer options → *Quick settings developer tiles*). Android turns it off after a restart and when the phone leaves the home Wi-Fi.
 - **Connect:** nothing to type. adb sees the phone on the LAN and connects by itself; `adb devices` lists it as `adb-39191FDJH003JE-8fGNet._adb-tls-connect._tcp` (model `Pixel_8`). Use that name with `adb -s`. If it does not show up: `adb mdns services`, then `adb connect <IP>:<port>` with the `_adb-tls-connect` line.
 - **Pair again** (new desktop, or after *Revoke USB debugging authorisations*): Wireless debugging → *Pair device with pairing code*, then `adb pair <IP>:<pairing port> <code>` on the desktop.
 - **Only while Owner is in front:** Wireless debugging works only then. The phone's IP on the home Wi-Fi changes with the profile in front (one MAC address per profile). To keep adb across profile switches, connect through Wireless debugging, then run `adb tcpip 5555`: adb then keeps working across profile switches until a restart or `adb usb`.
-- **Not over the tailnet directly:** only profile 20 is on it (Tailscale removed from every profile except 20 on 2026-11-28, re-added there the same day), and Wireless debugging needs Owner in front. Away from home, the phone dials out instead (next section).
-- **Known bugs when driving profiles over adb** (2026-11-29, while setting HeliBoard up in every profile):
+- **Not over the tailnet directly:** only profile 20 is on it, and Wireless debugging needs Owner in front. Away from home, the phone dials out instead (next section).
+- **Known bugs when driving profiles over adb**:
   - **Stuck lock screen after a profile switch.** After `am switch-user <ID>`, even a profile without a screen lock can stay behind the lock screen: `dumpsys window` shows `mCurrentFocus=... u0 NotificationShade` (or `isKeyguardShowing=true`) and swiping up does nothing. **Fix: turn the screen off and back on, then swipe up:** `adb shell input keyevent KEYCODE_SLEEP`, wait 2 s, `adb shell input keyevent KEYCODE_WAKEUP`, then `adb shell input swipe 540 2000 540 600 200`.
   - **adb drops after a profile switch.** The phone takes a new address with each profile (.30, .31, .32…); sometimes it also stops answering on the advertised port (`adb mdns services` still lists it, but the port is closed), or leaves the Wi-Fi for a minute. **Fix:** in Owner, turn **Wireless debugging** off and on; it then advertises a new port and adb reconnects (`adb mdns services`, `adb connect <IP>:<port>`). The address Wireless debugging shows in Owner is Proton VPN's (`10.2.0.2`), not the Wi-Fi one: read that in Settings → Network & internet → Internet → the network.
   - **Screen timeout.** Every profile turns the screen off after 30 s, which brings the lock screen back mid-work: raise it while working in a profile and put it back after (`settings put --user <ID> system screen_off_timeout 600000`, then `30000`).
@@ -754,14 +753,14 @@ Paired with the desktop on 2026-11-26. GrapheneOS has no root here, so the port 
 
 ## adb away from home (reverse tunnel from Acode)
 
-Set up and tested on 2026-11-29, including with the phone's Wi-Fi off (on mobile data). The phone opens an SSH connection to the desktop over the tailnet and carries its own adb port back with it, so nothing new is open to the internet: the port appears only on the desktop's localhost.
+Tested including with the phone's Wi-Fi off (on mobile data). The phone opens an SSH connection to the desktop over the tailnet and carries its own adb port back with it, so nothing new is open to the internet: the port appears only on the desktop's localhost.
 
 1. **Before leaving** (or on any Wi-Fi at home): adb must be listening on port 5555 (*adb without a cable* above: Wireless debugging from Owner, then `adb tcpip 5555`). It stays open off Wi-Fi and across profile switches, but closes at every restart, and reopening it needs the home Wi-Fi.
 2. **On the phone:** profile 20 (Tailscale) → Acode → *Terminal*, then `tunnel`. It is `/usr/local/bin/tunnel` in Acode's Alpine, made with:
    ```sh
    echo "while true; do ssh remote-adb; sleep 10; done" > /usr/local/bin/tunnel; chmod +x /usr/local/bin/tunnel
    ```
-   It reconnects by itself when the network changes, and keeps running with another profile in front (tested 2026-11-29). Close the terminal tab to stop it.
+   It reconnects by itself when the network changes, and keeps running with another profile in front. Close the terminal tab to stop it.
 3. **On the desktop:** `adb connect localhost:15555`, then `adb -s localhost:15555 …`.
 
 Limits:

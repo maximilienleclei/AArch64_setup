@@ -1,6 +1,6 @@
 # TV: setup map
 
-Snapshot taken 2026-11-25 over adb; VPN switched from WireGuard to the Proton VPN app on 2026-11-26. Sony BRAVIA XR-65X90L (model `BRAVIA_VH22`), Google TV on Android 12, build `STT2.230505.001.S136`, security patch 2026-05-01. 32-bit ARM (`armeabi-v7a`).
+Snapshot over adb on 2026-11-25, kept up to date since. Sony BRAVIA XR-65X90L (model `BRAVIA_VH22`), Google TV on Android 12, build `STT2.230505.001.S136`, security patch 2026-05-01. 32-bit ARM (`armeabi-v7a`).
 
 Use it to put the TV back after a factory reset. An agent with adb access to the TV can do almost everything below; steps that need the remote or a secret are marked **(Max)**.
 
@@ -11,17 +11,17 @@ Secrets are not in this file (this repository is public):
 ## 0. Get adb access
 
 1. **(Max)** Settings → System → About → press *Build* 7 times to unlock Developer options. Then in Developer options, turn on *USB debugging* and *Network debugging* (adb over TCP port 5555).
-2. From the desktop, on the home Wi-Fi: `adb connect 192.168.2.14:5555` (the old tailnet address no longer works). **(Max)** On the TV, accept *Allow USB debugging?* with *Always allow from this computer* ticked.
+2. From the desktop, on the home Wi-Fi: `adb connect 192.168.2.14:5555`. **(Max)** On the TV, accept *Allow USB debugging?* with *Always allow from this computer* ticked.
 3. Leave Developer options on: the RetroArch automation (section 6) relies on adb-granted permissions.
 
 ## 1. Apps
 
-Install Obtainium first (manual APK from its GitHub releases). Then import `tv-obtainium.json` (next to this file, exported from the TV's Obtainium on 2026-11-26): Obtainium → Settings → Import. That re-adds every Obtainium app below with its exact source; install each from Obtainium. Pick the `armeabi-v7a` APK whenever a release offers several.
+Install Obtainium first (manual APK from its GitHub releases). Then import `tv-obtainium.json` (next to this file, exported from the TV's Obtainium): Obtainium → Settings → Import. That re-adds every Obtainium app below with its exact source; install each from Obtainium. Pick the `armeabi-v7a` APK whenever a release offers several.
 
 | App | Package | Version (2026-11-25) | Source |
 |---|---|---|---|
 | Obtainium | `dev.imranr.obtainium` | 1.7.5 | https://github.com/ImranR98/Obtainium (manual APK the first time, then tracks itself) |
-| Aurora Store | `com.aurora.store` | 4.8.5 | Obtainium: https://auroraoss.com/api/files. Kept to update **Android System WebView** (`com.google.android.webview`): the TV has no Google Play, and Aurora installed and updates it (158.0.8127.92 on 2026-11-26) |
+| Aurora Store | `com.aurora.store` | 4.8.5 | Obtainium: https://auroraoss.com/api/files. Kept to update **Android System WebView** (`com.google.android.webview`): the TV has no Google Play, and Aurora installed and updates it |
 | Brave | `com.brave.browser` | 1.100.58 | Obtainium: https://github.com/brave/brave-browser (APK `BraveMonoarm.apk`) |
 | Jellyfin (Android TV) | `org.jellyfin.androidtv` | 0.20.0 | Obtainium: https://github.com/jellyfin/jellyfin-androidtv |
 | Key Mapper | `io.github.sds100.keymapper` | 4.7.2-foss | Obtainium: https://github.com/keymapperorg/KeyMapper (FOSS build) |
@@ -201,7 +201,7 @@ Picture settings are stored per input; everything below is for the **Apps** inpu
 
 | Mode | State |
 |---|---|
-| Custom | **Factory default** (reset 2026-11-25). The everyday mode. |
+| Custom | **Factory default**. The everyday mode. |
 | Game | Factory default except **Adv. color adjustment → Adv. color temperature: Basic → B-Gain = Min** (blue removed; reach Min by pressing Left until it stops). Used for RetroArch (section 6). |
 | Cinema, Standard, Vivid, Graphics, Photo | Factory default, unused. |
 | Dolby Vision Dark / Bright / Vivid | Factory default; the TV switches to these by itself for Dolby Vision content. |
@@ -212,7 +212,7 @@ Max's earlier Custom settings (before the reset) are kept on the desktop in `/ho
 
 ## 5. Network: Proton VPN
 
-The TV runs the **Proton VPN app** as its **always-on VPN**, with lockdown ("block connections without VPN") **on** since 2026-11-28. Proton has one app for phones and TVs; on a TV it shows the TV interface.
+The TV runs the **Proton VPN app** as its **always-on VPN**, with lockdown ("block connections without VPN") **on**. Proton has one app for phones and TVs; on a TV it shows the TV interface.
 
 1. Install it from Obtainium (section 1). If GitHub rate-limits the TV (*Too many requests*, common while the TV has no VPN), download the same APK on the desktop and `adb install` it; Obtainium still tracks it.
 2. **(Max)** Open Proton VPN on the TV and sign in by scanning its QR code with a phone signed in to Proton (or *Trouble signing in?* for a code to enter on the website). The password is never typed on the TV.
@@ -325,11 +325,11 @@ mpv shows video through a CRT shader: **Philips 27PS55** by Syboxez, based on CR
    glsl-shader="/storage/emulated/0/Android/media/is.xyz.mpv/crt.glsl"
    ```
    *Use gpu-next* is switched on in the same screen, but `vo=gpu` above takes precedence; the shader was made for `vo=gpu`.
-3. `input.conf`: not recorded (Advanced → Edit input.conf, not checked on 2026-11-25).
+3. `input.conf`: not recorded (Advanced → Edit input.conf, not checked).
 
 ### Syncthing-Fork (six folders)
 
-The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its six folders with these local paths (read from the app on 2026-11-26, all *Up to Date*):
+The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its six folders with these local paths:
 
 | Folder ID | Local path on the TV | Type here |
 |---|---|---|
@@ -340,22 +340,20 @@ The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthin
 | `consume#play#digital#RetroArch#shaders` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/shaders` | send & receive |
 | `consume#play#digital#RetroArch#system` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/system` | send & receive |
 
-**Renamed on 2026-11-30** (the desktop's folders moved from `consume/play/digital/self/RetroArch` to `consume/play/digital/RetroArch`): the five RetroArch folder IDs lost their `#self`. Done over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`): each old folder's whole configuration (path, type, Trash Can versioning) was re-added under the new ID and label, and the old one removed; the files, `.stignore` files and `.stfolder` markers stayed where they were. The API key came from `config.xml` with `adb root` where there is root (S9, S10), otherwise from an *Export Configuration* deleted right after reading it. **Two lessons from it:** (1) Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs (the S9 went back to the old IDs ten minutes later): after such a change, restart it (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). (2) Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those (they hold only a `DO_NOT_DELETE` note) on the desktop.
+**Changing a folder's ID** (when the desktop's path moves): over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`; the API key from `config.xml` with `adb root` where there is root, otherwise from an *Export Configuration* deleted right after reading it), re-add the folder's whole configuration (path, type, Trash Can versioning) under the new ID and label, then remove the old one; the files, `.stignore` files and `.stfolder` markers stay where they are. Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs: restart it afterwards (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those on the desktop (they hold only a `DO_NOT_DELETE` note).
 
 
-**Shared RetroArch settings** (2026-11-29): the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device.
-
-The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clipboard Sync replaces it.
+**Shared RetroArch settings**: the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device.
 
 `saves` and `states` each have a `.stignore` (device-local, not synced) with one rule, `(?d).nomedia`, so the `.nomedia` files never conflict between devices. Versioning keeps old copies in each folder's `.stversions`.
 
 Saves and states sit in the 32-bit RetroArch's own media folder (`Android/media/com.retroarch/…`), not in `/storage/emulated/0/RetroArch` like on the phones and the tablet.
 
-Settings → Behaviour → **Autostart: on** (start at boot). It was off until 2026-11-26, so after a TV restart Syncthing stayed stopped until opened by hand. Keep Syncthing-Fork exempt from battery optimisation (section 2). If the desktop was reinstalled, its device ID is new.
+Settings → Behaviour → **Autostart: on** (start at boot). Without it, Syncthing stays stopped after a TV restart until opened by hand. Keep Syncthing-Fork exempt from battery optimisation (section 2). If the desktop was reinstalled, its device ID is new.
 
-### Clipboard Sync (2026-11-27)
+### Clipboard Sync
 
-The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (2026-11-28; Tailscale was uninstalled then and its Headscale node `tv` deleted), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home it connects over the LAN, 192.168.2.12, which Proton's *Allow LAN connections* permits), Clipboard Sync at `headscale.maximilien.leclei.net:1765`.
+The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (no Tailscale), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home it connects over the LAN, 192.168.2.12, which Proton's *Allow LAN connections* permits), Clipboard Sync at `headscale.maximilien.leclei.net:1765`.
 
 **Clipboard Sync** (`Clipboard Sync/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart. Set up as on the S9, from this folder (`X=../x86-64_setup`):
 ```sh
@@ -403,7 +401,7 @@ Cores (Online Updater → Core Downloader): Azahar, Beetle PSX HW, Dolphin, Flyc
 
 ### KDE Connect (removed)
 
-KDE Connect was removed on 2026-11-27: Clipboard Sync (above) replaces its clipboard sharing.
+No KDE Connect: Clipboard Sync (above) replaces its clipboard sharing.
 
 ### Not captured here
 
