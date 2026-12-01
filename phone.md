@@ -39,7 +39,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 17 | rednote | none | – | no | no |
 | 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
-| 20 | Tailscale | **yes** (password) | – | **yes** | no |
+| 20 | Headscale | **yes** (password) | – | **yes** | no |
 | 21 | Jellyfin | none | – | no | no |
 | 22 | Molly | none | – | no | no |
 | 23 | Brave | **yes** | 3 | **yes** | **yes** |
@@ -62,33 +62,35 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 
 ## Profiles
 
-| # | Profile | Apps installed by you |
-|---|---|---|
-| 0 | Owner | 2 |
-| 10 | Academia | 8 |
-| 11 | Valve | 7 |
-| 12 | Hisense | 4 |
-| 13 | Discord | 5 |
-| 14 | Communauto | 6 |
-| 15 | Taxi/Courrier | 12 |
-| 16 | Alibaba | 5 |
-| 17 | rednote | 6 |
-| 18 | Microsoft | 6 |
-| 19 | Anthropic | 5 |
-| 20 | Tailscale | 4 |
-| 21 | Jellyfin | 5 |
-| 22 | Molly | 7 |
-| 23 | Brave | 6 |
-| 24 | ByteDance | 5 |
-| 25 | RetroArch | 5 |
-| 26 | Reddit | 4 |
-| 27 | Google | 23 |
-| 28 | Proton | 11 |
-| 29 | Meta | 12 |
-| 30 | D-BOX | 11 |
-| 31 | Tencent | 23 |
-| 32 | Banking | 7 |
-| 33 | 33 | 1 |
+Each profile's icon (the user picker, the quick settings' user button) is a coloured circle from Android's eight default colours, read off a screenshot of the user picker; several profiles share a colour.
+
+| # | Profile | Apps installed by you | Icon colour |
+|---|---|---|---|
+| 0 | Owner | 2 | red (`#E46962`) |
+| 10 | Academia | 8 | blue (`#4C8DF6`) |
+| 11 | Valve | 7 | purple (`#AF5CF7`) |
+| 12 | Hisense | 4 | cyan (`#4ECDE6`) |
+| 13 | Discord | 5 | purple (`#AF5CF7`) |
+| 14 | Communauto | 6 | green (`#1EA446`) |
+| 15 | Taxi/Courrier | 12 | yellow (`#FBBC04`) |
+| 16 | Alibaba | 5 | red (`#E46962`) |
+| 17 | rednote | 6 | pink (`#F439A0`) |
+| 18 | Microsoft | 6 | blue (`#4C8DF6`) |
+| 19 | Anthropic | 5 | orange (`#FA903E`) |
+| 20 | Headscale | 5 | pink (`#F439A0`) |
+| 21 | Jellyfin | 5 | purple (`#AF5CF7`) |
+| 22 | Molly | 7 | purple (`#AF5CF7`) |
+| 23 | Brave | 6 | orange (`#FA903E`) |
+| 24 | ByteDance | 5 | cyan (`#4ECDE6`) |
+| 25 | RetroArch | 5 | blue (`#4C8DF6`) |
+| 26 | Reddit | 4 | red (`#E46962`) |
+| 27 | Google | 23 | green (`#1EA446`) |
+| 28 | Proton | 11 | purple (`#AF5CF7`) |
+| 29 | Meta | 12 | blue (`#4C8DF6`) |
+| 30 | D-BOX | 11 | orange (`#FA903E`) |
+| 31 | Tencent | 23 | green (`#1EA446`) |
+| 32 | Banking | 7 | yellow (`#FBBC04`) |
+| 33 | 33 | 1 | purple (`#AF5CF7`) |
 
 ## Home screens
 
@@ -109,7 +111,7 @@ Read over adb: a screenshot plus `uiautomator dump` of the launcher in each prof
 | 17 | rednote | row 6: · · · rednote |
 | 18 | Microsoft | row 6: · Call of Duty, Hearthstone, LinkedIn |
 | 19 | Anthropic | row 6: · · · Claude |
-| 20 | Tailscale | row 6: · · Acode, aFreeRDP |
+| 20 | Headscale | row 6: · Acode, aFreeRDP, Pi |
 | 21 | Jellyfin | row 6: · · · Jellyfin |
 | 22 | Molly | row 6: · · · Molly |
 | 23 | Brave | row 6: · · · Brave |
@@ -277,7 +279,7 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
-### 20 – Tailscale
+### 20 – Headscale
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -286,7 +288,8 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
+| Obtainium | `dev.imranr.obtainium` | 1.7.5 | manual APK |
+| Pi | `local.piremote` | 1.0 | built here (`Pi Remote/`) |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
 
 The phone's only profile on the tailnet (its name is set inside the profile, Settings → System → Multiple users → *You* → name). No Proton VPN; Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode with `pm install-existing --user 20 com.foxdebug.acode`, Obtainium (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `s9-s10-tablet-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
@@ -562,7 +565,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 Each app has **one** updater, in every profile:
 
 - **Obtainium**, one per profile that has it, each tracking a different set:
-  - 20 Tailscale: Acode, aFreeRDP, Tailscale
+  - 20 Headscale: Acode, aFreeRDP, Tailscale
   - 21 Jellyfin: Jellyfin, mpv
   - 23 Brave: Brave, HeliBoard (for every profile)
   - 25 RetroArch: RetroArch (AArch64), Syncthing-Fork
@@ -695,11 +698,11 @@ Not on the S9, S10, tablet or TV: one profile each, nothing to carry over; and t
 
 ## Pi Remote
 
-Installed in **20 Tailscale** (certificate `pi-phone-20`), configured and checked: the app lists the desktop's folders and presets.
+Installed in **20 Headscale** (certificate `pi-phone-20`), configured and checked: the app lists the desktop's folders and presets.
 
 **Pi** (the app in `Pi Remote/`, package `local.piremote`, built here) starts and uses Pi sessions on the desktop, with nothing typed there: pick any folder of the desktop (tap the folder row to browse its folders, or take a *Recent…* one; paths aren't typed) and a local preset, then chat; answers stream in (their Markdown rendered), tool calls and their output show folded (tap to open), *Stop* interrupts; the menu's *Show work* (kept) hides thinking, tool calls and the words between them, leaving the messages and the answers, and the menu closes the session. The desktop side is x86-64_setup's `app/Pi/remote.py` (its `app/Pi/README.md`, "Pi Remote"): local presets only, no web tools, an unused session closes after 30 minutes.
 
-It belongs in **20 Tailscale**, the only profile on the tailnet: the hub listens on the desktop's tailnet address only (`100.64.0.1:1766`, as KRDP), so nothing is open to the internet and the other profiles (behind Proton VPN) can't reach it. On top, Clipboard Sync's certificates; and a device is accepted only while its name is in the desktop's `~/app/Pi/remote-devices`, a list of its own (whoever holds that certificate can run anything on the desktop that Pi can).
+It belongs in **20 Headscale**, the only profile on the tailnet: the hub listens on the desktop's tailnet address only (`100.64.0.1:1766`, as KRDP), so nothing is open to the internet and the other profiles (behind Proton VPN) can't reach it. On top, Clipboard Sync's certificates; and a device is accepted only while its name is in the desktop's `~/app/Pi/remote-devices`, a list of its own (whoever holds that certificate can run anything on the desktop that Pi can).
 
 | | |
 |---|---|
@@ -756,7 +759,7 @@ Paired with the desktop. GrapheneOS has no root here, so the port cannot be fixe
 Tested including with the phone's Wi-Fi off (on mobile data). The phone opens an SSH connection to the desktop over the tailnet and carries its own adb port back with it, so nothing new is open to the internet: the port appears only on the desktop's localhost.
 
 1. **Before leaving** (or on any Wi-Fi at home): adb must be listening on port 5555 (*adb without a cable* above: Wireless debugging from Owner, then `adb tcpip 5555`). It stays open off Wi-Fi and across profile switches, but closes at every restart, and reopening it needs the home Wi-Fi.
-2. **On the phone:** profile 20 (Tailscale) → Acode → *Terminal*, then `tunnel`. It is `/usr/local/bin/tunnel` in Acode's Alpine, made with:
+2. **On the phone:** profile 20 (Headscale) → Acode → *Terminal*, then `tunnel`. It is `/usr/local/bin/tunnel` in Acode's Alpine, made with:
    ```sh
    echo "while true; do ssh remote-adb; sleep 10; done" > /usr/local/bin/tunnel; chmod +x /usr/local/bin/tunnel
    ```
