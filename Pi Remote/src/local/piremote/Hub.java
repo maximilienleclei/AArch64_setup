@@ -62,7 +62,7 @@ final class Hub {
 
     /** Connected to the first host that answers, starting with the last one that did. */
     private static HttpURLConnection open(Context context, String method, String path,
-            int readTimeout, boolean body) throws IOException {
+            int readTimeout, byte[] body) throws IOException {
         Config config = Config.load(context);
         if (!config.complete()) {
             throw new NotConfigured();
@@ -80,9 +80,11 @@ final class Hub {
             connection.setConnectTimeout(3000);
             connection.setReadTimeout(readTimeout);
             connection.setRequestMethod(method);
-            if (body) {
+            if (body != null) {
+                // Before connect(): too late after it ("Already connected").
                 connection.setDoOutput(true);
                 connection.setRequestProperty("Content-Type", "application/json");
+                connection.setFixedLengthStreamingMode(body.length);
             }
             try {
                 connection.connect();
@@ -151,12 +153,11 @@ final class Hub {
      */
     static JSONObject call(Context context, String method, String path, JSONObject body,
             int readTimeout) throws IOException {
-        boolean post = "POST".equals(method);
-        HttpURLConnection connection = open(context, method, path, readTimeout, post);
+        byte[] bytes = "POST".equals(method)
+                ? (body == null ? "{}" : body.toString()).getBytes(StandardCharsets.UTF_8) : null;
+        HttpURLConnection connection = open(context, method, path, readTimeout, bytes);
         try {
-            if (post) {
-                byte[] bytes = (body == null ? "{}" : body.toString()).getBytes(StandardCharsets.UTF_8);
-                connection.setFixedLengthStreamingMode(bytes.length);
+            if (bytes != null) {
                 try (OutputStream out = connection.getOutputStream()) {
                     out.write(bytes);
                 }
