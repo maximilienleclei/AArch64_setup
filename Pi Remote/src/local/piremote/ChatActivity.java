@@ -43,6 +43,11 @@ public class ChatActivity extends Activity {
     private ScrollView scroll;
     private LinearLayout column;
     private TextView status;
+    /** A question from the desktop (a web search, a page fetch) and its two buttons. */
+    private LinearLayout approval;
+    private TextView approvalText;
+    private Button approve;
+    private String approvalId;
     private EditText input;
     private Button send;
     private Button stop;
@@ -85,6 +90,26 @@ public class ChatActivity extends Activity {
         scroll = new ScrollView(this);
         scroll.addView(column);
         root.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+
+        approval = new LinearLayout(this);
+        approval.setOrientation(LinearLayout.VERTICAL);
+        approval.setPadding(2 * pad, pad, 2 * pad, pad / 2);
+        approval.setBackgroundColor(0x263F7FD0);
+        approval.setVisibility(View.GONE);
+        approvalText = new TextView(this);
+        approvalText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        approval.addView(approvalText);
+        LinearLayout choices = new LinearLayout(this);
+        choices.setGravity(Gravity.END);
+        Button block = new Button(this);
+        block.setText("Block");
+        block.setOnClickListener(v -> answer(false));
+        choices.addView(block);
+        approve = new Button(this);
+        approve.setOnClickListener(v -> answer(true));
+        choices.addView(approve);
+        approval.addView(choices);
+        root.addView(approval);
 
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
@@ -253,6 +278,8 @@ public class ChatActivity extends Activity {
             column.removeView(partial.remove(partial.size() - 1));
         }
         showOrHideWork();
+        JSONArray questions = update.optJSONArray("approvals");
+        showApproval(questions == null || questions.length() == 0 ? null : questions.optJSONObject(0));
         version = update.optLong("version");
         busy = update.optBoolean("busy");
         ended = update.optBoolean("ended");
@@ -260,6 +287,42 @@ public class ChatActivity extends Activity {
         showState(null);
         if (atBottom) {
             scroll.post(() -> scroll.scrollTo(0, column.getHeight()));
+        }
+    }
+
+    /** The desktop's first open question, or none. */
+    private void showApproval(JSONObject question) {
+        if (question == null) {
+            approvalId = null;
+            approval.setVisibility(View.GONE);
+            return;
+        }
+        approvalId = question.optString("id");
+        String title = question.optString("title");
+        android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(title);
+        text.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, title.length(),
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.append("\n").append(question.optString("text"));
+        String note = question.optString("note");
+        if (!note.isEmpty()) {
+            text.append("\n\n").append(note);
+        }
+        approvalText.setText(text);
+        approve.setText(question.optString("ok", "Allow"));
+        approval.setVisibility(View.VISIBLE);
+    }
+
+    private void answer(boolean allow) {
+        if (approvalId == null) {
+            return;
+        }
+        try {
+            JSONObject body = new JSONObject().put("id", approvalId).put("allow", allow);
+            approval.setVisibility(View.GONE);
+            approvalId = null;
+            command("POST", "/approval", body, null);
+        } catch (org.json.JSONException e) {
+            throw new IllegalStateException(e);
         }
     }
 
