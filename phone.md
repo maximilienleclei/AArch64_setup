@@ -694,7 +694,9 @@ Not on the S9, S10, tablet or TV: one profile each, nothing to carry over; and t
 | Turn on | append `:local.brightnesssync/local.brightnesssync.SyncService` to the profile's `secure enabled_accessibility_services` (keep Clipboard Sync's entry), `secure accessibility_enabled 1` |
 | Debug | `adb logcat -s BrightnessSync` (it logs only a missing permission) |
 
-## Pi Remote (not installed yet)
+## Pi Remote
+
+Installed in **20 Tailscale** on 2026-12-01 (certificate `pi-phone-20`), configured and checked: the app lists the desktop's folders and presets.
 
 **Pi** (the app in `Pi Remote/`, package `local.piremote`, built here) starts and uses Pi sessions on the desktop, with nothing typed there: pick a folder and a local preset, then chat; answers stream in, tool calls and their output show folded (tap to open), *Stop* interrupts, the menu closes the session. The desktop side is x86-64_setup's `app/Pi/remote.py` (its `app/Pi/README.md`, "Pi Remote"): local presets only, no web tools, an unused session closes after 30 minutes.
 
