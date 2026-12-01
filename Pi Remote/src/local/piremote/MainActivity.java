@@ -112,10 +112,17 @@ public class MainActivity extends Activity {
         start.setText("Start");
         start.setEnabled(false);
         start.setOnClickListener(v -> startSession());
+        // Resume…: a saved conversation (the phone's or a terminal's), with the model chosen above.
+        Button resume = new Button(this);
+        resume.setText("Resume…");
+        resume.setOnClickListener(v -> pickSaved());
+        LinearLayout buttons = new LinearLayout(this);
+        buttons.addView(start);
+        buttons.addView(resume);
         LinearLayout.LayoutParams startParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         startParams.topMargin = pad;
-        column.addView(start, startParams);
+        column.addView(buttons, startParams);
 
         ScrollView scroll = new ScrollView(this);
         scroll.addView(column);
@@ -271,10 +278,18 @@ public class MainActivity extends Activity {
         String trimmed = path.replaceAll("/+$", "");
         String name = trimmed.isEmpty() ? "/" : trimmed.substring(trimmed.lastIndexOf('/') + 1);
         Config.prefs(this).edit().putString("folder", path).putString("preset", model).apply();
+        try {
+            launch(new JSONObject().put("folder", path).put("preset", model), name);
+        } catch (org.json.JSONException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Asks the hub for a session (BODY) and opens it under NAME. */
+    private void launch(JSONObject body, String name) {
         start.setEnabled(false);
         new Thread(() -> {
             try {
-                JSONObject body = new JSONObject().put("folder", path).put("preset", model);
                 JSONObject answer = Hub.call(this, "POST", "/sessions", body, 60_000);
                 String id = answer == null ? "" : answer.optString("id");
                 main.post(() -> {
@@ -292,6 +307,62 @@ public class MainActivity extends Activity {
                 });
             }
         }, "piremote-start").start();
+    }
+
+    /** Lists the saved conversations; the one picked is resumed with the model selected. */
+    private void pickSaved() {
+        int preset = presets.getSelectedItemPosition();
+        if (preset < 0 || preset >= presetNames.size()) {
+            showError("Pick a model first.");
+            return;
+        }
+        String model = presetNames.get(preset);
+        new Thread(() -> {
+            try {
+                JSONArray saved = Hub.get(this, "/saved").optJSONArray("saved");
+                main.post(() -> showSaved(saved == null ? new JSONArray() : saved, model));
+            } catch (Exception e) {
+                main.post(() -> showError(Hub.describe(e)));
+            }
+        }, "piremote-saved").start();
+    }
+
+    private void showSaved(JSONArray saved, String model) {
+        if (saved.length() == 0) {
+            showError("No saved conversations yet.");
+            return;
+        }
+        TypedValue accent = new TypedValue();
+        getTheme().resolveAttribute(android.R.attr.colorAccent, accent, true);
+        CharSequence[] labels = new CharSequence[saved.length()];
+        for (int i = 0; i < labels.length; i++) {
+            JSONObject item = saved.optJSONObject(i);
+            String title = item.optString("title");
+            if (title.isEmpty()) {
+                title = "(no message)";
+            }
+            String details = item.optString("name") + " · "
+                    + DateUtils.getRelativeTimeSpanString(item.optLong("updated") * 1000)
+                    + " · " + item.optString("model", "?") + " · " + item.optInt("messages") + " messages";
+            SpannableString label = new SpannableString(title + "\n" + details);
+            label.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 0, title.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            label.setSpan(new ForegroundColorSpan(accent.data), 0, title.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            label.setSpan(new ForegroundColorSpan(0xFF8A8A8A), title.length() + 1, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            label.setSpan(new RelativeSizeSpan(0.85f), title.length() + 1, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            labels[i] = label;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Resume with " + model)
+                .setItems(labels, (d, which) -> {
+                    JSONObject item = saved.optJSONObject(which);
+                    try {
+                        launch(new JSONObject().put("resume", item.optString("id")).put("preset", model),
+                                item.optString("name"));
+                    } catch (org.json.JSONException e) {
+                        throw new IllegalStateException(e);
+                    }
+                })
+                .show();
     }
 
     /** The field's folder, or the hub's home when it's empty. */
