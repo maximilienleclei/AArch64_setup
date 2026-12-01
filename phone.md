@@ -698,7 +698,7 @@ Not on the S9, S10, tablet or TV: one profile each, nothing to carry over; and t
 
 Installed in **20 Tailscale** on 2026-12-01 (certificate `pi-phone-20`), configured and checked: the app lists the desktop's folders and presets.
 
-**Pi** (the app in `Pi Remote/`, package `local.piremote`, built here) starts and uses Pi sessions on the desktop, with nothing typed there: pick a folder and a local preset, then chat; answers stream in, tool calls and their output show folded (tap to open), *Stop* interrupts, the menu closes the session. The desktop side is x86-64_setup's `app/Pi/remote.py` (its `app/Pi/README.md`, "Pi Remote"): local presets only, no web tools, an unused session closes after 30 minutes.
+**Pi** (the app in `Pi Remote/`, package `local.piremote`, built here) starts and uses Pi sessions on the desktop, with nothing typed there: pick any folder of the desktop (type its path, *Browse…* the desktop's folders or take a *Recent…* one) and a local preset, then chat; answers stream in, tool calls and their output show folded (tap to open), *Stop* interrupts, the menu closes the session. The desktop side is x86-64_setup's `app/Pi/remote.py` (its `app/Pi/README.md`, "Pi Remote"): local presets only, no web tools, an unused session closes after 30 minutes.
 
 It belongs in **20 Tailscale**, the only profile on the tailnet: the hub listens on the desktop's tailnet address only (`100.64.0.1:1766`, as KRDP), so nothing is open to the internet and the other profiles (behind Proton VPN) can't reach it. On top, Clipboard Sync's certificates; and a device is accepted only while its name is in the desktop's `~/app/Pi/remote-devices`, a list of its own (whoever holds that certificate can run anything on the desktop that Pi can).
 

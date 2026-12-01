@@ -1,6 +1,7 @@
 package local.piremote;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
@@ -14,6 +15,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
@@ -25,17 +27,21 @@ import org.json.JSONObject;
 
 /**
  * The sessions running on the desktop (tap one to open it) and a form to start
- * a new one: a project folder and a model preset, both offered by the hub.
+ * a new one: any folder of the desktop (typed, browsed or a recent one) and a
+ * model preset offered by the hub.
  */
 public class MainActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private TextView message;
     private LinearLayout sessions;
-    private Spinner folders;
+    private EditText folder;
     private Spinner presets;
     private Button start;
-    /** Sent to the hub, in the order of the spinners' labels. */
+    /** Recent folders (the hub's shortcuts): their paths and names. */
     private final List<String> folderPaths = new ArrayList<>();
+    private final List<String> folderNames = new ArrayList<>();
+    /** Where browsing starts when the field is empty. */
+    private String home = "/home/max";
     private final List<String> presetNames = new ArrayList<>();
     private int loads;
 
@@ -59,8 +65,21 @@ public class MainActivity extends Activity {
 
         column.addView(heading("New session"));
         column.addView(label("Project folder"));
-        folders = new Spinner(this);
-        column.addView(folders);
+        folder = new EditText(this);
+        folder.setSingleLine(true);
+        folder.setHint("/home/max/…");
+        folder.setText(Config.prefs(this).getString("folder", ""));
+        column.addView(folder);
+        LinearLayout folderButtons = new LinearLayout(this);
+        Button browse = new Button(this);
+        browse.setText("Browse…");
+        browse.setOnClickListener(v -> new FolderPicker(this, folder::setText).show(startPath()));
+        folderButtons.addView(browse);
+        Button recent = new Button(this);
+        recent.setText("Recent…");
+        recent.setOnClickListener(v -> pickRecent());
+        folderButtons.addView(recent);
+        column.addView(folderButtons);
         column.addView(label("Model"));
         presets = new Spinner(this);
         column.addView(presets);
@@ -125,11 +144,23 @@ public class MainActivity extends Activity {
 
     private void showSetup(JSONObject setup) {
         SharedPreferences prefs = Config.prefs(this);
-        fill(folders, setup.optJSONArray("folders"), "path", "name", folderPaths,
-                prefs.getString("folder", null));
+        home = setup.optString("home", home);
+        folderPaths.clear();
+        folderNames.clear();
+        JSONArray recent = setup.optJSONArray("folders");
+        for (int i = 0; recent != null && i < recent.length(); i++) {
+            JSONObject item = recent.optJSONObject(i);
+            if (item != null) {
+                folderPaths.add(item.optString("path"));
+                folderNames.add(item.optString("name"));
+            }
+        }
+        if (folder.getText().toString().trim().isEmpty() && !folderPaths.isEmpty()) {
+            folder.setText(folderPaths.get(0));
+        }
         fill(presets, setup.optJSONArray("presets"), "name", "label", presetNames,
                 prefs.getString("preset", null));
-        start.setEnabled(!folderPaths.isEmpty() && !presetNames.isEmpty());
+        start.setEnabled(!presetNames.isEmpty());
     }
 
     /** Shows each item's LABEL, keeps its KEY; selects LAST, the previous choice, if offered. */
@@ -202,14 +233,18 @@ public class MainActivity extends Activity {
     }
 
     private void startSession() {
-        int folder = folders.getSelectedItemPosition();
         int preset = presets.getSelectedItemPosition();
-        if (folder < 0 || folder >= folderPaths.size() || preset < 0 || preset >= presetNames.size()) {
+        String path = folder.getText().toString().trim();
+        if (path.isEmpty()) {
+            showError("Pick a folder first.");
             return;
         }
-        String path = folderPaths.get(folder);
+        if (preset < 0 || preset >= presetNames.size()) {
+            return;
+        }
         String model = presetNames.get(preset);
-        String name = folders.getSelectedItem().toString();
+        String trimmed = path.replaceAll("/+$", "");
+        String name = trimmed.isEmpty() ? "/" : trimmed.substring(trimmed.lastIndexOf('/') + 1);
         Config.prefs(this).edit().putString("folder", path).putString("preset", model).apply();
         start.setEnabled(false);
         new Thread(() -> {
@@ -232,6 +267,27 @@ public class MainActivity extends Activity {
                 });
             }
         }, "piremote-start").start();
+    }
+
+    /** The field's folder, or the hub's home when it's empty. */
+    private String startPath() {
+        String path = folder.getText().toString().trim();
+        return path.startsWith("/") ? path : home;
+    }
+
+    private void pickRecent() {
+        if (folderPaths.isEmpty()) {
+            showError("No recent folders yet.");
+            return;
+        }
+        String[] labels = new String[folderPaths.size()];
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = folderNames.get(i) + "\n" + folderPaths.get(i);
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Recent folders")
+                .setItems(labels, (d, which) -> folder.setText(folderPaths.get(which)))
+                .show();
     }
 
     private void openChat(String id, String name) {
