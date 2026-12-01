@@ -587,11 +587,14 @@ Set up on 2026-11-26 in profile 21 (it used to live in the Dropbox profile, now 
 | Folder ID | Path | Type |
 |---|---|---|
 | `consume#play#digital#content` | `/storage/emulated/25/consume#play#digital#content` (create it in the picker) | Receive Only |
-| `consume#play#digital#self#RetroArch#saves` | `/storage/emulated/25/RetroArch/saves` | Send & Receive |
-| `consume#play#digital#self#RetroArch#states` | `/storage/emulated/25/RetroArch/states` | Send & Receive |
-| `consume#play#digital#self#RetroArch#config` | `/storage/emulated/25/RetroArch/config` | Send & Receive |
-| `consume#play#digital#self#RetroArch#shaders` | `/storage/emulated/25/RetroArch/shaders` | Send & Receive |
-| `consume#play#digital#self#RetroArch#system` | `/storage/emulated/25/RetroArch/system` | Send & Receive |
+| `consume#play#digital#RetroArch#saves` | `/storage/emulated/25/RetroArch/saves` | Send & Receive |
+| `consume#play#digital#RetroArch#states` | `/storage/emulated/25/RetroArch/states` | Send & Receive |
+| `consume#play#digital#RetroArch#config` | `/storage/emulated/25/RetroArch/config` | Send & Receive |
+| `consume#play#digital#RetroArch#shaders` | `/storage/emulated/25/RetroArch/shaders` | Send & Receive |
+| `consume#play#digital#RetroArch#system` | `/storage/emulated/25/RetroArch/system` | Send & Receive |
+
+**Renamed on 2026-11-30** (the desktop's folders moved from `consume/play/digital/self/RetroArch` to `consume/play/digital/RetroArch`): the five RetroArch folder IDs lost their `#self`. Done over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`): each old folder's whole configuration (path, type, Trash Can versioning) was re-added under the new ID and label, and the old one removed; the files, `.stignore` files and `.stfolder` markers stayed where they were. The API key came from `config.xml` with `adb root` where there is root (S9, S10), otherwise from an *Export Configuration* deleted right after reading it. **Two lessons from it:** (1) Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs (the S9 went back to the old IDs ten minutes later): after such a change, restart it (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). (2) Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those (they hold only a `DO_NOT_DELETE` note) on the desktop.
+
 
 **Shared RetroArch settings** (2026-11-29): the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device. Added here over Syncthing's API (its key from Syncthing-Fork → Import and Export → *Export Configuration*, read through the media index, the export then deleted). RetroArch here has **no cores yet** (its settings stayed in 21's private storage): Online Updater → Core Downloader, then, with a game running, Quick Menu → Shaders → *Video Shaders* on, so the shared CRT preset loads.
 
