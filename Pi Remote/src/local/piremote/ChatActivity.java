@@ -37,6 +37,8 @@ import org.json.JSONObject;
 public class ChatActivity extends Activity {
     static final String EXTRA_ID = "id";
     static final String EXTRA_NAME = "name";
+    /** A session running in a terminal on the desktop: followed, not closed, from here. */
+    static final String EXTRA_DESKTOP = "desktop";
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private String id;
@@ -152,7 +154,9 @@ public class ChatActivity extends Activity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         menu.add(0, 2, 0, "Show work").setCheckable(true).setChecked(showWork);
-        menu.add(0, 1, 0, "Close session");
+        if (!getIntent().getBooleanExtra(EXTRA_DESKTOP, false)) {
+            menu.add(0, 1, 0, "Close session");
+        }
         return true;
     }
 

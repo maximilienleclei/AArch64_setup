@@ -247,7 +247,11 @@ public class MainActivity extends Activity {
         row.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         int pad = BlockView.dp(this, 10);
         row.setPadding(0, pad, 0, pad);
+        boolean desktop = "desktop".equals(session.optString("origin"));
         StringBuilder text = new StringBuilder(name).append(" · ").append(state);
+        if (desktop) {
+            text.append(" · desktop");
+        }
         String title = session.optString("title", "");
         if (!title.isEmpty() && !session.isNull("title")) {
             text.append('\n').append(title);
@@ -260,7 +264,7 @@ public class MainActivity extends Activity {
         TypedValue ripple = new TypedValue();
         getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
         row.setBackgroundResource(ripple.resourceId);
-        row.setOnClickListener(v -> openChat(id, name));
+        row.setOnClickListener(v -> openChat(id, name, desktop));
         return row;
     }
 
@@ -396,9 +400,14 @@ public class MainActivity extends Activity {
     }
 
     private void openChat(String id, String name) {
+        openChat(id, name, false);
+    }
+
+    private void openChat(String id, String name, boolean desktop) {
         startActivity(new Intent(this, ChatActivity.class)
                 .putExtra(ChatActivity.EXTRA_ID, id)
-                .putExtra(ChatActivity.EXTRA_NAME, name));
+                .putExtra(ChatActivity.EXTRA_NAME, name)
+                .putExtra(ChatActivity.EXTRA_DESKTOP, desktop));
     }
 
     private void showError(String text) {
