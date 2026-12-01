@@ -200,7 +200,7 @@ Removing Google before setup finishes can break the setup wizard: finish setup f
 | Screen lock | Swipe (no PIN or password): storage unlocks at boot, so the always-on VPN is up right after a restart. Anyone holding the tablet can use it, which is why Artemis isn't installed |
 | Screen timeout | 30 seconds |
 | Adaptive brightness | Off |
-| Auto-rotate | On |
+| Auto-rotate | Off, locked in landscape (`adb shell settings put system user_rotation 0`, then `settings put system accelerometer_rotation 0`; rotation 0 is landscape on this tablet) |
 | Device and Bluetooth name | `tablet` |
 | Dark mode | On |
 | Eye comfort shield | Custom schedule, 17:00–07:00 (a fixed schedule rather than *Sunset to sunrise*, which needs location): `settings put system blue_light_filter_on_time 1020` (minutes after midnight), `blue_light_filter_off_time 420` |
