@@ -136,6 +136,10 @@ Each profile has its own tiles, read with `adb shell settings --user <N> get sec
 | 10 to 32 | Internet, Bluetooth, Do Not Disturb, Flashlight, Camera access, Location, Microphone access, QR code scanner (`wifi,bt,dnd,flashlight,cameratoggle,location,mictoggle,qr_code_scanner`): the Owner's tiles with Do Not Disturb in place of Mobile data |
 | 33 | not arranged: Android's defaults (`wifi,bt,airplane,dnd,flashlight,rotation,alarm,screenrecord,battery,mictoggle,cameratoggle,location,night`) |
 
+## Auto-rotate
+
+**Off** in every profile (`accelerometer_rotation` 0): each profile has its own, `adb shell settings --user <N> put system accelerometer_rotation 0` (works for a profile that isn't running).
+
 ## Apps per profile
 
 Source = the app that installed it (where to get it again). An app's APK is stored once per phone and its source is recorded per app, so "Obtainium" appears in profiles that don't have Obtainium. Obtainium itself is only in 20 Acode, 21 Jellyfin, 23 Brave, 25 RetroArch and 28 Proton. Install an app once (from Obtainium or Aurora in some profile), then enable it in every other profile listed below with *Settings → Apps → <app> → Install in another user* or `adb shell pm install-existing --user <N> <package>`. An update made in any profile updates all of them.
