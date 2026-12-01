@@ -40,6 +40,12 @@ final class BlockView extends TextView {
                 setPadding(pad + pad / 2, pad, pad + pad / 2, pad);
                 setBackground(rounded(context, 0x403F7FD0));
                 break;
+            case "queued":
+                // Sent, but Pi takes it in only when the current step ends.
+                setPadding(pad + pad / 2, pad, pad + pad / 2, pad);
+                setBackground(rounded(context, 0x203F7FD0));
+                setAlpha(0.6f);
+                break;
             case "thinking":
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
                 setTypeface(null, Typeface.ITALIC);
@@ -82,7 +88,7 @@ final class BlockView extends TextView {
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         int gap = dp(getContext(), 4);
         params.setMargins(0, gap, 0, gap);
-        if ("user".equals(kind)) {
+        if ("user".equals(kind) || "queued".equals(kind)) {
             params.gravity = Gravity.END;
             params.leftMargin = dp(getContext(), 48);
         } else if ("info".equals(kind)) {
