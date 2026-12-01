@@ -8,14 +8,18 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.format.DateUtils;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
 import android.util.TypedValue;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
@@ -27,14 +31,15 @@ import org.json.JSONObject;
 
 /**
  * The sessions running on the desktop (tap one to open it) and a form to start
- * a new one: any folder of the desktop (typed, browsed or a recent one) and a
+ * a new one: any folder of the desktop (browsed, or a recent one) and a
  * model preset offered by the hub.
  */
 public class MainActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private TextView message;
     private LinearLayout sessions;
-    private EditText folder;
+    /** The folder picked (Browse… or Recent…); not typed. */
+    private TextView folder;
     private Spinner presets;
     private Button start;
     /** Recent folders (the hub's shortcuts): their paths and names. */
@@ -65,10 +70,12 @@ public class MainActivity extends Activity {
 
         column.addView(heading("New session"));
         column.addView(label("Project folder"));
-        folder = new EditText(this);
-        folder.setSingleLine(true);
-        folder.setHint("/home/max/…");
+        folder = new TextView(this);
+        folder.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        folder.setPadding(0, BlockView.dp(this, 6), 0, BlockView.dp(this, 6));
+        folder.setHint("Browse or pick a recent folder");
         folder.setText(Config.prefs(this).getString("folder", ""));
+        folder.setOnClickListener(v -> new FolderPicker(this, folder::setText).show(startPath()));
         column.addView(folder);
         LinearLayout folderButtons = new LinearLayout(this);
         Button browse = new Button(this);
@@ -280,9 +287,18 @@ public class MainActivity extends Activity {
             showError("No recent folders yet.");
             return;
         }
-        String[] labels = new String[folderPaths.size()];
+        // The name stands out (bold, the accent colour); the path under it is grey.
+        TypedValue accent = new TypedValue();
+        getTheme().resolveAttribute(android.R.attr.colorAccent, accent, true);
+        CharSequence[] labels = new CharSequence[folderPaths.size()];
         for (int i = 0; i < labels.length; i++) {
-            labels[i] = folderNames.get(i) + "\n" + folderPaths.get(i);
+            String name = folderNames.get(i);
+            SpannableString label = new SpannableString(name + "\n" + folderPaths.get(i));
+            label.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 0, name.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            label.setSpan(new ForegroundColorSpan(accent.data), 0, name.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            label.setSpan(new ForegroundColorSpan(0xFF8A8A8A), name.length() + 1, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            label.setSpan(new RelativeSizeSpan(0.85f), name.length() + 1, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            labels[i] = label;
         }
         new AlertDialog.Builder(this)
                 .setTitle("Recent folders")
