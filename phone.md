@@ -39,7 +39,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 17 | rednote | none | – | no | no |
 | 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
-| 20 | Headscale | **yes** (password) | – | **yes** | no |
+| 20 | Headscale | **yes** (password) | 2 | **yes** | no |
 | 21 | Jellyfin | none | – | no | no |
 | 22 | Molly | none | – | no | no |
 | 23 | Brave | **yes** | 3 | **yes** | **yes** |
