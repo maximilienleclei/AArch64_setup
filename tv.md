@@ -174,7 +174,7 @@ The sound system is a Hisense AX5140Q soundbar (5.1.4, Dolby Atmos/TrueHD/DTS:X)
 | A/V sync | Auto | |
 | Digital audio out | Auto 1 | |
 | Dolby Digital Plus output | Dolby Digital Plus | |
-| Pass through mode | Off | |
+| **Pass through mode** | **Auto** | With Off, a Dolby Digital Plus Atmos stream an app hands over untouched (Jellyfin, music included) plays as silence. |
 
 ### Power
 
@@ -304,9 +304,11 @@ Pitfall: `pkill -f retroarch-game-mode` inside `adb shell '…'` kills the adb s
 | Direct stream live TV | On |
 | Audio output | Direct |
 | Audio night mode | Off |
-| Prefer FFmpeg for audio playback | Off |
+| **Prefer FFmpeg for audio playback** | **Off** |
 
 Why the bitstream settings are forced: Android on this TV only learns what the soundbar accepts from the old ARC handshake, where Sony's firmware asks about Dolby Digital Plus alone. eARC capabilities never reach apps. On *Auto*, Jellyfin therefore refuses TrueHD/DTS/DD at the start of playback. The server then transcodes, re-encodes 4K video to H.264, burns image subtitles in and loses Dolby Vision. The AX5140Q decodes all four formats, so *Enable* is correct. If the sound system ever changes (TV speakers, Bluetooth headphones), set these back to *Auto*.
+
+Why *Prefer FFmpeg* is off: with it on, the app decodes every Dolby track itself and sends the soundbar 2-channel PCM, so no Atmos and not even 5.1. With it off, Dolby Digital Plus Atmos (E-AC-3 JOC, the Atmos music in `listen#content`) leaves the TV untouched. Check over adb while a track plays: `adb shell dumpsys media.metrics | grep 'event#=create' | tail -1` shows `encoding=AUDIO_FORMAT_E_AC3_JOC` with `flags=AUDIO_OUTPUT_FLAG_DIRECT`. A setting changed during playback takes effect only after the app is restarted (`adb shell am force-stop org.jellyfin.androidtv`).
 
 ### mpv (CRT shader)
 
