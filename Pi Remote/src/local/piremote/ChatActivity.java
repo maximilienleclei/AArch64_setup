@@ -1,0 +1,295 @@
+package local.piremote;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.InputType;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/**
+ * One session: its conversation, kept up to date by a long poll while on
+ * screen, a field to prompt it (queued by the hub while it works), Stop.
+ *
+ * <p>The column holds the finished blocks first, then those of the answer
+ * still streaming ("partial"), which every update replaces.
+ */
+public class ChatActivity extends Activity {
+    static final String EXTRA_ID = "id";
+    static final String EXTRA_NAME = "name";
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private String id;
+    private ScrollView scroll;
+    private LinearLayout column;
+    private TextView status;
+    private EditText input;
+    private Button send;
+    private Button stop;
+    /** Finished blocks shown: the first views of the column. */
+    private int finished;
+    private final List<BlockView> partial = new ArrayList<>();
+    private long version;
+    private boolean busy;
+    private boolean ended;
+    /** What the hub says the session is doing ("loading the model…"), or null. */
+    private String hubStatus;
+    /** Bumped to stop the poller: a poller works only for its own generation. */
+    private volatile int generation;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        id = getIntent().getStringExtra(EXTRA_ID);
+        String name = getIntent().getStringExtra(EXTRA_NAME);
+        setTitle(name == null ? "Pi" : name);
+        if (getActionBar() != null) {
+            getActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+        int pad = BlockView.dp(this, 8);
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+
+        status = new TextView(this);
+        status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        status.setPadding(2 * pad, pad / 2, 2 * pad, pad / 2);
+        status.setAlpha(0.8f);
+        root.addView(status);
+
+        column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        column.setPadding(pad + pad / 2, pad, pad + pad / 2, pad);
+        scroll = new ScrollView(this);
+        scroll.addView(column);
+        root.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.BOTTOM);
+        bar.setPadding(pad, 0, pad, pad / 2);
+        input = new EditText(this);
+        input.setHint("Prompt");
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        input.setMaxLines(6);
+        bar.addView(input, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        stop = new Button(this);
+        stop.setText("Stop");
+        stop.setOnClickListener(v -> command("POST", "/abort", null, null));
+        bar.addView(stop);
+        send = new Button(this);
+        send.setText("Send");
+        send.setOnClickListener(v -> sendPrompt());
+        bar.addView(send);
+        root.addView(bar);
+
+        setContentView(root);
+        showState(null);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        poll();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // The poll under way ends with its answer; nothing more is asked.
+        generation++;
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add(0, 1, 0, "Close session");
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        if (item.getItemId() == 1) {
+            new AlertDialog.Builder(this)
+                    .setMessage("Close this session? Pi stops and the conversation ends.")
+                    .setPositiveButton("Close", (dialog, which) -> command("DELETE", "", null, this::finish))
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    /** Long polls the hub until onStop, for this activity's blocks and state. */
+    private void poll() {
+        int mine = ++generation;
+        int startHave = finished;
+        long startVersion = version;
+        new Thread(() -> {
+            int have = startHave;
+            long known = startVersion;
+            while (mine == generation) {
+                try {
+                    JSONObject update = Hub.call(this, "GET",
+                            "/sessions/" + id + "?have=" + have + "&version=" + known, null, 70_000);
+                    if (update == null) {
+                        // Nothing new, but the hub answered: no error to show.
+                        onMain(mine, () -> showState(null));
+                        continue;
+                    }
+                    if (have > update.optInt("total")) {
+                        // The hub has fewer blocks than shown (restarted?): start again.
+                        have = 0;
+                        known = 0;
+                        onMain(mine, this::clear);
+                        continue;
+                    }
+                    JSONArray blocks = update.optJSONArray("blocks");
+                    have += blocks == null ? 0 : blocks.length();
+                    known = update.optLong("version");
+                    onMain(mine, () -> apply(update));
+                } catch (Hub.Refused e) {
+                    if (e.code == 404) {
+                        onMain(mine, () -> {
+                            ended = true;
+                            showState("Session not found: it has ended.");
+                        });
+                        return;
+                    }
+                    failed(mine, e);
+                } catch (Exception e) {
+                    failed(mine, e);
+                }
+            }
+        }, "piremote-poll").start();
+    }
+
+    /** Shows the problem and waits a little before the next try. */
+    private void failed(int mine, Exception e) {
+        onMain(mine, () -> showState(Hub.describe(e)));
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private void onMain(int mine, Runnable action) {
+        main.post(() -> {
+            if (mine == generation && !isDestroyed()) {
+                action.run();
+            }
+        });
+    }
+
+    private void clear() {
+        column.removeAllViews();
+        partial.clear();
+        finished = 0;
+        version = 0;
+    }
+
+    private void apply(JSONObject update) {
+        boolean atBottom = column.getHeight() == 0
+                || scroll.getScrollY() + scroll.getHeight() >= column.getHeight() - BlockView.dp(this, 48);
+        JSONArray blocks = update.optJSONArray("blocks");
+        for (int i = 0; blocks != null && i < blocks.length(); i++) {
+            BlockView view = new BlockView(this, blocks.optJSONObject(i));
+            column.addView(view, finished++, view.params());
+        }
+        // Grows the streaming blocks in place while they keep their kind
+        // (an expanded one stays expanded), replaces the others.
+        JSONArray streaming = update.optJSONArray("partial");
+        int count = streaming == null ? 0 : streaming.length();
+        for (int i = 0; i < count; i++) {
+            JSONObject block = streaming.optJSONObject(i);
+            if (i < partial.size() && partial.get(i).kind.equals(block.optString("kind"))) {
+                partial.get(i).set(block);
+            } else {
+                while (partial.size() > i) {
+                    column.removeView(partial.remove(partial.size() - 1));
+                }
+                BlockView view = new BlockView(this, block);
+                partial.add(view);
+                column.addView(view, view.params());
+            }
+        }
+        while (partial.size() > count) {
+            column.removeView(partial.remove(partial.size() - 1));
+        }
+        version = update.optLong("version");
+        busy = update.optBoolean("busy");
+        ended = update.optBoolean("ended");
+        hubStatus = update.isNull("status") ? null : update.optString("status", null);
+        showState(null);
+        if (atBottom) {
+            scroll.post(() -> scroll.scrollTo(0, column.getHeight()));
+        }
+    }
+
+    /** The status line (PROBLEM, or what the session is doing) and the buttons. */
+    private void showState(String problem) {
+        String text = problem;
+        if (text == null) {
+            text = ended ? "ended" : hubStatus != null && !hubStatus.isEmpty() ? hubStatus
+                    : busy ? "working…" : "";
+        }
+        status.setText(text);
+        status.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
+        stop.setVisibility(busy && !ended ? View.VISIBLE : View.GONE);
+        send.setEnabled(!ended);
+        input.setEnabled(!ended);
+    }
+
+    private void sendPrompt() {
+        String text = input.getText().toString().trim();
+        if (text.isEmpty()) {
+            return;
+        }
+        input.setText("");
+        try {
+            command("POST", "/prompt", new JSONObject().put("text", text), null);
+        } catch (org.json.JSONException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** One request about this session, in the background; DONE runs on success. */
+    private void command(String method, String path, JSONObject body, Runnable done) {
+        new Thread(() -> {
+            try {
+                Hub.call(this, method, "/sessions/" + id + path, body, 15_000);
+                if (done != null) {
+                    main.post(done);
+                }
+            } catch (Exception e) {
+                main.post(() -> {
+                    if (body != null && input.getText().length() == 0) {
+                        // The prompt didn't get there: give it back.
+                        input.setText(body.optString("text"));
+                    }
+                    Toast.makeText(this, Hub.describe(e), Toast.LENGTH_LONG).show();
+                });
+            }
+        }, "piremote-command").start();
+    }
+}

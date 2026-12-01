@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light or dark with the system. Not edge to edge (Android 15 makes it
+         the default): the action bar and the keyboard then keep their room. -->
+    <style name="Theme" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+    <color name="icon_background">#FF1F2A44</color>
+</resources>
