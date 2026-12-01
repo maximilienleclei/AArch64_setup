@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.app.Activity;
 import android.os.Bundle;

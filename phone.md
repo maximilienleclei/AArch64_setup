@@ -142,7 +142,8 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -153,7 +154,8 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Duo Mobile | `com.duosecurity.duomobile` | 4.122.0 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Nextcloud | `com.nextcloud.client` | 35.0.0 | Aurora Store |
 | Outlook | `com.microsoft.office.outlook` | 5.2638.0 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -166,7 +168,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Steam | `com.valvesoftware.android.steam.community` | 3.10.11 | Aurora Store |
@@ -177,7 +180,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | ConnectLife (Hisense) | `com.hisense.juconnect.connectlife` | 2.17.1 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -189,7 +193,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Discord | `com.discord` | 347.12 - Stable | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ### 14 – Communauto
@@ -197,7 +202,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Communauto | `com.communauto.reservauto` | 2.12.1 | Aurora Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
@@ -210,7 +216,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Bolt | `ee.mtakso.client` | CA.227.1 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | DiDi | `com.sdu.didi.psnger` | 8.0.14 | Aurora Store |
 | DoorDash | `com.dd.doordash` | 15.295.4 | Aurora Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
@@ -229,7 +236,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 | AliExpress | `com.alibaba.aliexpresshd` | 8.180.1 | Aurora Store |
 | Alipay | `com.eg.android.AlipayGphone` | 12.12.16.7200 | Aurora Store |
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -237,7 +245,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Gboard | `com.google.android.inputmethod.latin` | 18.6.3.1002251336-release-arm64-v8a | Play Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
@@ -250,7 +259,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Call of Duty: Mobile | `com.activision.callofduty.shooter` | 1.0.60 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Hearthstone | `com.blizzard.wtcg.hearthstone` | 37.0.255790 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | LinkedIn | `com.linkedin.android` | 4.1.1276 | Aurora Store |
@@ -262,7 +272,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Claude | `com.anthropic.claude` | 1.261002.20 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -272,7 +283,8 @@ GameNative and Steam Link uninstalled on 2026-11-29 (no package, private data or
 |---|---|---|---|
 | Acode | `com.foxdebug.acode` | 1.13.5 | Obtainium |
 | aFreeRDP | `com.freerdp.afreerdp` | 3.33.0 | Obtainium: https://f-droid.org/packages/com.freerdp.afreerdp (first installed with adb from F-Droid's APK) |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
@@ -319,7 +331,8 @@ ServerAliveInterval 30
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Jellyfin | `org.jellyfin.mobile` | 2.7.3 | Obtainium |
 | mpv | `is.xyz.mpv` | 2026-09-17 | Obtainium (reinstalled with `adb install --user 21`, `app-default-arm64-v8a-release.apk`) |
@@ -344,7 +357,8 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 |---|---|---|---|
 | Accrescent (app store) | `app.accrescent.client` | 0.29.1 | Accrescent |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Molly (Signal fork) | `im.molly.app` | v8.19.2-4 | Accrescent |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
@@ -355,7 +369,8 @@ No Google Play since 2026-11-30: Molly gets its notifications over its own WebSo
 | App | Package | Version | Source |
 |---|---|---|---|
 | Brave | `com.brave.browser` | 1.97.59 | Obtainium |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
@@ -366,7 +381,8 @@ No Google Play since 2026-11-30: Molly gets its notifications over its own WebSo
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Mobile Legends | `com.mobile.legends` | 2.2.16.12322 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -376,7 +392,8 @@ No Google Play since 2026-11-30: Molly gets its notifications over its own WebSo
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -390,7 +407,8 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Reddit | `com.reddit.frontpage` | 2026.38.0 | Aurora Store |
@@ -402,7 +420,8 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | Android Auto | `com.google.android.projection.gearhead` | 17.6.663454-release | GrapheneOS App Store |
 | Chargemap | `com.chargemap_beta.android` | 4.64.5 | Play Store |
 | Chrome | `com.android.chrome` | 156.0.8078.79 | Play Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Gboard | `com.google.android.inputmethod.latin` | 18.6.3.1002251336-release-arm64-v8a | Play Store |
 | Gemini | `com.google.android.apps.bard` | 1.0.995038376 | Play Store |
 | Gmail | `com.google.android.gm` | 2026.10.26.1012468012.Release | Play Store |
@@ -427,7 +446,8 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton Calendar | `me.proton.android.calendar` | 2.34.1 | Obtainium |
@@ -448,7 +468,8 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Instagram | `com.instagram.android` | 449.0.0.52.84 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Messenger | `com.facebook.orca` | 580.0.0.49.91 | Aurora Store |
 | Meta AI / Meta View | `com.facebook.stella` | 290.1.0.42.163 | Aurora Store |
 | Meta Quest (Horizon) | `com.oculus.twilight` | 391.0.0.20.229 | Aurora Store |
@@ -462,7 +483,8 @@ Emptied on 2026-11-26 to match profile 18. Set up on 2026-11-28 with RetroArch a
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Claude | `com.anthropic.claude` | 1.261002.20 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Confluence | `com.atlassian.android.confluence.core` | 5.22.2.6 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Jira | `com.atlassian.android.jira.core` | 2026.19.7 | Aurora Store |
@@ -483,7 +505,8 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | Brawl Stars | `com.supercell.brawlstars` | 70.888 | Aurora Store |
 | Clash of Clans | `com.supercell.clashofclans` | 19.32.4 | Aurora Store |
 | Clash Royale | `com.supercell.clashroyale` | 160635013 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Epic Games Store | `com.epicgames.portal` | 1.7.4 | manual APK |
 | Fall Guys | `com.Mediatonic.FallGuys_client` | 21.3.1 | Epic Games Store |
 | Fortnite | `com.epicgames.fortnite` | 43.11.0-60687381-Android | Epic Games Store |
@@ -508,7 +531,8 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | BMO | `com.bmo.mobile` | 6.34.0 | Aurora Store |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | PayPal | `com.paypal.android.p2pmobile` | 10.20.1 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
@@ -519,7 +543,8 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`) |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 
 ## Apps by source
 
@@ -530,7 +555,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 - **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, mpv, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale
 - **Play Store**: Chargemap, Chrome, Gboard, Gemini, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, RedNote (Xiaohongshu), Waze, YouTube, YouTube Music
 - **manual APK**: Aurora Store, Epic Games Store, Obtainium
-- **built here** (`Clip Send/`): Clip Send
+- **built here** (`Clipboard Sync/`): Clipboard Sync
 
 ## Who updates what
 
@@ -602,13 +627,13 @@ Set up on 2026-11-26 in profile 21 (it used to live in the Dropbox profile, now 
 
 Profile 25 no longer runs in the background (since 2026-11-29; see the note at the top of this section). Its always-on VPN is Proton VPN with *Block connections without VPN*; it dials the desktop at its public address, `tcp://headscale.maximilien.leclei.net:22000`.
 
-## Clip Send in every profile (phone-<ID>)
+## Clipboard Sync in every profile (phone-<ID>)
 
-**Every profile** shares the clipboard through Clip Send: 0 Owner, 10, 13, 22, 24, 26, 28, 29 and 31 since 2026-11-26, all the others since 2026-11-29. The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every device (including the other profiles, the S9, S10, tablet and TV). They first (2026-11-26) also got the S9's setup without RetroArch (Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, KDE Connect); all of it is removed since.
+**Every profile** shares the clipboard through Clipboard Sync: 0 Owner, 10, 13, 22, 24, 26, 28, 29 and 31 since 2026-11-26, all the others since 2026-11-29. The aim is copy in one profile, paste in another: Android keeps one clipboard per profile, so the copy goes profile → desktop → every device (including the other profiles, the S9, S10, tablet and TV). They first (2026-11-26) also got the S9's setup without RetroArch (Tailscale with the desktop as exit node, Syncthing-Fork with only the `Syncthing` folder, KDE Connect); all of it is removed since.
 
-**What stays on a device:** a received clip is saved in Clip Send's private cache (images and files are pasted from there). It keeps the last 3 clips, and when the hub's clear arrives (10 minutes after a copy, 1 hour for files; x86-64_setup's `clipsend_hub.py`), every older clip is deleted: only the blank clear is left. The computers do the same. Android's clipboard itself is only in memory.
+**What stays on a device:** a received clip is saved in Clipboard Sync's private cache (images and files are pasted from there). It keeps the last 3 clips, and when the hub's clear arrives (10 minutes after a copy, 1 hour for files; x86-64_setup's `clipboard_sync_hub.py`), every older clip is deleted: only the blank clear is left. The computers do the same. Android's clipboard itself is only in memory.
 
-Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): its Clip Send device name (its certificate, and its line in the hub's devices file). Their Headscale nodes (`phone-0`, `phone-10`, `phone-13`, `phone-22`, `phone-24`, `phone-26`, `phone-28`, `phone-29`, `phone-31`) were deleted on 2026-11-28. (Profile 25 is `phone` in Syncthing.)
+Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phone-10`, …): its Clipboard Sync device name (its certificate, and its line in the hub's devices file). Their Headscale nodes (`phone-0`, `phone-10`, `phone-13`, `phone-22`, `phone-24`, `phone-26`, `phone-28`, `phone-29`, `phone-31`) were deleted on 2026-11-28. (Profile 25 is `phone` in Syncthing.)
 
 1. **VPN: Proton VPN, at home and away.** Every profile uses its own Proton VPN connection (always-on, *Block connections without VPN*), so the profiles don't share an exit. Over adb, for a stopped profile (applies when it next starts; a running one needs `am stop-user`):
    ```sh
@@ -616,42 +641,58 @@ Each profile is its own device, named **`phone-<profile ID>`** (`phone-0`, `phon
    adb shell settings put --user <ID> secure always_on_vpn_lockdown 1
    ```
    Set 2026-11-27: Proton VPN in 10, 13, 22, 23, 24, 26, 28, 29, 31; Owner too on 2026-11-28 (Proton VPN installed there with `pm install-existing --user 0 ch.protonvpn.android`, then signed in). Tailscale was uninstalled from every profile except 20 on 2026-11-28 (re-added there the same day); the desktop is no longer an exit node for these profiles.
-2. **Syncthing-Fork:** removed from these profiles on 2026-11-28 (`pm uninstall --user <ID> com.github.catfriend1.syncthingfork`): they had only the shared drop folder, which Clip Send replaced (Share → *Copy everywhere*). Syncthing stays in profile 25 (RetroArch saves and states, the ROMs).
-3. **KDE Connect:** set up here at first (clipboard only), removed on 2026-11-27 from every profile: Clip Send replaces it.
+2. **Syncthing-Fork:** removed from these profiles on 2026-11-28 (`pm uninstall --user <ID> com.github.catfriend1.syncthingfork`): they had only the shared drop folder, which Clipboard Sync replaced (Share → *Copy everywhere*). Syncthing stays in profile 25 (RetroArch saves and states, the ROMs).
+3. **KDE Connect:** set up here at first (clipboard only), removed on 2026-11-27 from every profile: Clipboard Sync replaces it.
 
-**Clipboard: Clip Send** (the app in `Clip Send/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect (removed) couldn't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped).
+**Clipboard: Clipboard Sync** (the app in `Clipboard Sync/`, built here, no store). Copy text, formatted text, an image or files in any of these profiles or on the desktop; paste in all of them. KDE Connect (removed) couldn't do it here: it sends only text, and notices a copy only if it may read the system log, whose permission prompt Android shows in Owner whatever the profile (hidden there, then dropped).
 
-How it works, the desktop being the hub (`x86-64-setup-clipsend`, x86-64_setup `config/clipsend/`):
+How it works, the desktop being the hub (`x86-64-setup-clipboard-sync`, x86-64_setup `config/clipboard_sync/`):
 
-1. Android writes a line to the system log, shared by all profiles, each time it keeps an app of profile N from a new clipboard. Clip Send registers a clipboard listener only to produce that line.
-2. Clip Send in **Owner** reads the log (it may: the prompt shows there) and tells the hub "profile N copied". It runs as a foreground service ("Sending the other profiles' copies"), because Android runs accessibility services only in the profile on screen.
-3. Clip Send in profile N waits on the hub, which answers "read": an invisible window comes to the front for a moment (the only way Android lets an app read the clipboard), and the clip goes to the hub.
-4. The hub makes it the current clip: on the desktop clipboard, and for every other profile, which downloads it and writes it to its own clipboard (allowed from the background). A profile not running gets it when opened, once Clip Send connects (a few seconds). That includes the profile the copy came from: Android empties a profile's clipboard when it stops it, so on starting, Clip Send asks the hub once for the current clip even if it sent it (`/wait?start=1`, since 2026-11-30; before, a copy was lost in its own profile after switching away and back).
+1. Android writes a line to the system log, shared by all profiles, each time it keeps an app of profile N from a new clipboard. Clipboard Sync registers a clipboard listener only to produce that line.
+2. Clipboard Sync in **Owner** reads the log (it may: the prompt shows there) and tells the hub "profile N copied". It runs as a foreground service ("Sending the other profiles' copies"), because Android runs accessibility services only in the profile on screen.
+3. Clipboard Sync in profile N waits on the hub, which answers "read": an invisible window comes to the front for a moment (the only way Android lets an app read the clipboard), and the clip goes to the hub.
+4. The hub makes it the current clip: on the desktop clipboard, and for every other profile, which downloads it and writes it to its own clipboard (allowed from the background). A profile not running gets it when opened, once Clipboard Sync connects (a few seconds). That includes the profile the copy came from: Android empties a profile's clipboard when it stops it, so on starting, Clipboard Sync asks the hub once for the current clip even if it sent it (`/wait?start=1`, since 2026-11-30; before, a copy was lost in its own profile after switching away and back).
 5. A copy on the desktop, or on another computer or device, becomes the current clip the same way.
 6. Ten minutes after a copy (files: an hour), the hub replaces it with a single space everywhere, so a copy (a password) does not linger: copy again right before pasting if more time passed.
 
-Images and files on the phone: the clipboard holds them as files of Clip Send, which pasting apps read (most messengers paste images; fewer paste other files). **Attach / Choose file → Clip Send** (the file picker's side menu) shows the last copied image or files, which works in every app. Android file managers don't put files on the clipboard: to copy a file, photo or anything else from an app, **Share → Copy everywhere**. On the desktop, files paste where Dolphin's own do (Dolphin, chat apps) and images paste as PNG, the one image type Chromium-based apps (WhatsApp, Discord) take; so a GIF arrives still, and formatted text arrives plain (wl-copy offers one type at a time). Up to 1 GB per copy.
+Images and files on the phone: the clipboard holds them as files of Clipboard Sync, which pasting apps read (most messengers paste images; fewer paste other files). **Attach / Choose file → Clipboard Sync** (the file picker's side menu) shows the last copied image or files, which works in every app. Android file managers don't put files on the clipboard: to copy a file, photo or anything else from an app, **Share → Copy everywhere**. On the desktop, files paste where Dolphin's own do (Dolphin, chat apps) and images paste as PNG, the one image type Chromium-based apps (WhatsApp, Discord) take; so a GIF arrives still, and formatted text arrives plain (wl-copy offers one type at a time). Up to 1 GB per copy.
 
-Not sent back: a profile writing a clip it received is a copy too for Android; the hub ignores that profile's notices from the moment it hands the clip over until 3 s after the profile comes back waiting (once the clip is written), and one copy logged twice is read once. Clip Send never sends a clip it wrote itself (its label is "Clip Send").
+Not sent back: a profile writing a clip it received is a copy too for Android; the hub ignores that profile's notices from the moment it hands the clip over until 3 s after the profile comes back waiting (once the clip is written), and one copy logged twice is read once. Clipboard Sync never sends a clip it wrote itself (its label is "Clipboard Sync").
 
-The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). The tailnet fallback address `100.64.0.1`, which the first profiles also listed, was removed from all of them on 2026-11-29. Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipsend_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/config/clipsend/clipsend_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipsend_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clip Send/devices` on the desktop (one name per line, `#` comments allowed; `clipsend_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
+The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). The tailnet fallback address `100.64.0.1`, which the first profiles also listed, was removed from all of them on 2026-11-29. Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipboard_sync_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/config/clipboard_sync/clipboard_sync_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipboard_sync_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clipboard Sync/devices` on the desktop (one name per line, `#` comments allowed; `clipboard_sync_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
 
-What you see: after each copy, Android's "Clip Send pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clip Send update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive).
+What you see: after each copy, Android's "Clipboard Sync pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clipboard Sync update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive).
 
 | | |
 |---|---|
-| Installed | every profile, 0 and 10–33 (accessibility service *Clip Send* on) |
-| Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash "Clip Send/build.sh"`; signing key in `Clip Send/secrets/` (git-ignored, keep it: another key can't update the app) |
-| Install | `adb install -r --user <ID> "Clip Send/clipsend.apk"` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipsend` once one profile has it |
-| Update | rebuild, then `adb install -r "Clip Send/clipsend.apk"` **without** `--user` on every device that has it: the Pixel (reaches all its profiles), S9, S10, tablet and TV (`adb connect 192.168.2.14:5555` first if it isn't listed), then the desktop hub if it changed (`sudo install -m 755 x86-64_setup/config/clipsend/clipsend_hub.py /usr/local/bin/x86-64-setup-clipsend`, `systemctl --user restart x86-64-setup-clipsend`). **Then tell Max to tap *Allow* on the log-access prompt** in the Pixel's Owner, on the S9, S10 and tablet (Android 13+ asks again whenever the app restarts; the TV, on Android 12, doesn't ask). Check with the hub's log (`journalctl --user -u x86-64-setup-clipsend`) that each device is back waiting |
-| Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipsend/.ConfigReceiver --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key <key> --es pin <SHA-256 of the certificate> --es client "$(config/clipsend/clipsend_device_cert.sh phone-<ID>)"` (`openssl x509 -in secrets/clipsend_tls.crt -outform der \| sha256sum`; `--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
-| Permissions | `pm grant --user <ID> local.clipsend android.permission.ACCESS_LOCAL_NETWORK` |
-| Turn on | `adb shell settings put --user <ID> secure enabled_accessibility_services local.clipsend/local.clipsend.ClipService` and `... secure accessibility_enabled 1`; Owner also `pm grant --user 0 local.clipsend android.permission.READ_LOGS` |
-| Debug | `--ez debug true` to the same broadcast: logs (tag `ClipSend`) what happens; Owner's watcher then logs every line it reads |
+| Installed | every profile, 0 and 10–33 (accessibility service *Clipboard Sync* on). Renamed from Clip Send (`local.clipsend`) on 2026-11-30: a new package, so it was installed next to the old one, configured, and the old one uninstalled, profile by profile. **Not yet in 23 Brave and 32 Banking** (screen lock: the configuration needs them unlocked): they still run `local.clipsend`, with `local.clipboardsync` installed but not configured; unlock each, then run the *Configure* broadcast, swap the accessibility service and `pm uninstall --user <ID> local.clipsend` |
+| Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash "Clipboard Sync/build.sh"`; signing key in `Clipboard Sync/secrets/` (git-ignored, keep it: another key can't update the app) |
+| Install | `adb install -r --user <ID> "Clipboard Sync/clipboardsync.apk"` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipboardsync` once one profile has it |
+| Update | rebuild, then `adb install -r "Clipboard Sync/clipboardsync.apk"` **without** `--user` on every device that has it: the Pixel (reaches all its profiles), S9, S10, tablet and TV (`adb connect 192.168.2.14:5555` first if it isn't listed), then the desktop hub if it changed (`sudo install -m 755 x86-64_setup/config/clipboard_sync/clipboard_sync_hub.py /usr/local/bin/x86-64-setup-clipboard-sync`, `systemctl --user restart x86-64-setup-clipboard-sync`). **Then tell Max to tap *Allow* on the log-access prompt** in the Pixel's Owner, on the S9, S10 and tablet (Android 13+ asks again whenever the app restarts; the TV, on Android 12, doesn't ask). Check with the hub's log (`journalctl --user -u x86-64-setup-clipboard-sync`) that each device is back waiting |
+| Configure | profile running (`am start-user -w <ID>`), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipboardsync/.ConfigReceiver --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key <key> --es pin <SHA-256 of the certificate> --es client "$(config/clipboard_sync/clipboard_sync_device_cert.sh phone-<ID>)"` (`openssl x509 -in secrets/clipboard_sync_tls.crt -outform der \| sha256sum`; `--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
+| Permissions | `pm grant --user <ID> local.clipboardsync android.permission.ACCESS_LOCAL_NETWORK` |
+| Turn on | `adb shell settings put --user <ID> secure enabled_accessibility_services local.clipboardsync/local.clipboardsync.ClipService` and `... secure accessibility_enabled 1`; Owner also `pm grant --user 0 local.clipboardsync android.permission.READ_LOGS` |
+| Debug | `--ez debug true` to the same broadcast: logs (tag `ClipboardSync`) what happens; Owner's watcher then logs every line it reads |
 
 Switching profiles over adb sometimes leaves an empty password-like screen: turning the screen off and on again gets past it.
 
 **Privacy:** whatever is copied anywhere (a password from Proton Pass included, images and files too) reaches the clipboard of every one of these profiles, where the foreground app can read it, and the latest image or files are in every profile's file picker: TikTok, WeChat, Meta's apps, Discord, Reddit.
+
+## Brightness Sync in every profile
+
+Android keeps a screen brightness per profile, so switching profiles used to change it. **Brightness Sync** (the app in `Brightness Sync/`, built here, Pixel only) makes it one brightness: each profile starts with the brightness last set in any profile. Installed in every profile, 0 and 10–33, on 2026-11-30.
+
+How it works: in the profile on screen (its accessibility service is the only part that runs, and Android binds it in the profile on screen only), it writes each change of the profile's brightness and auto-brightness mode to two global settings, shared by every profile (`settings get global brightness_sync_level`, `brightness_sync_mode`). When a profile comes on screen, its copy sets the profile's brightness to them; for 2 s after that, a change to another value is taken for Android loading the profile's own brightness and undone. No network, no running Owner needed. It reads nothing on screen.
+
+Not on the S9, S10, tablet or TV: one profile each, nothing to carry over; and the same level looks different on each screen.
+
+| | |
+|---|---|
+| Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash "Brightness Sync/build.sh"`; signing key in `Brightness Sync/secrets/` (git-ignored, keep it) |
+| Install | `adb install -r --user 0 "Brightness Sync/brightnesssync.apk"`, then `pm install-existing --user <ID> local.brightnesssync` (an update without `--user` reaches every profile) |
+| Permissions | per profile, works on a stopped one: `pm grant --user <ID> local.brightnesssync android.permission.WRITE_SECURE_SETTINGS` (the shared value) and `appops set --user <ID> local.brightnesssync WRITE_SETTINGS allow` (the profile's own brightness) |
+| Turn on | append `:local.brightnesssync/local.brightnesssync.SyncService` to the profile's `secure enabled_accessibility_services` (keep Clipboard Sync's entry), `secure accessibility_enabled 1` |
+| Debug | `adb logcat -s BrightnessSync` (it logs only a missing permission) |
 
 ## Removed and disabled system apps
 

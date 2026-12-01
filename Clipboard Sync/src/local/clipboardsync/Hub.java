@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.content.Context;
 import android.util.Log;
@@ -35,11 +35,11 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * The desktop's hub (x86-64_setup, config/clipsend/clipsend_hub.py), over
+ * The desktop's hub (x86-64_setup, config/clipboard_sync/clipboard_sync_hub.py), over
  * HTTPS with its own certificate, pinned, and this device's certificate,
  * named after the device (phone-<ID>, s9...) and accepted only while that name
  * is listed in the hub's devices file (deleting the line revokes it). The token
- * proves a request comes from Clip Send and not from another app of the
+ * proves a request comes from Clipboard Sync and not from another app of the
  * profile, which can reach the same port.
  */
 final class Hub {

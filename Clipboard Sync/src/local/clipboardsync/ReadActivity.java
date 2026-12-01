@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.app.Activity;
 import android.content.ClipData;
@@ -33,7 +33,7 @@ public class ReadActivity extends Activity {
                 // the next copy, not just while this is open.
                 Runnable send = Clips.fromClipboard(context.getApplicationContext(), clip);
                 if (send != null) {
-                    new Thread(send, "clipsend-send").start();
+                    new Thread(send, "clipboardsync-send").start();
                 }
             }
         } catch (RuntimeException e) {

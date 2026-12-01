@@ -37,7 +37,7 @@ Install Obtainium first (manual APK from its GitHub releases). Then import `tv-o
 | TiviMate | `ar.tvplayer.tv` | 5.3.3 | manual APK |
 | 爱壹帆 (iyf) | `tv.ifvod.classic` | 2.4.5 | manual APK |
 | ltvL launcher | `com.leanbitlab.ltvL` | 2026.08.10 | manual APK |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`), `adb install`; section 7, *Clip Send* |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`), `adb install`; section 7, *Clipboard Sync* |
 
 Obtainium refuses Android backups, so the export file is the only copy of its list: after adding or removing an Obtainium app on the TV, export again (Obtainium → Settings → Export, saved to `Download/Obtainium/`) and replace `tv-obtainium.json`.
 
@@ -46,15 +46,15 @@ Obtainium refuses Android backups, so the export file is the only copy of its li
 ### Home screen and accessibility
 
 - **Default home app:** ltvL (`com.leanbitlab.ltvL/.MainActivity`). Set it when Android asks after pressing Home, or in Settings → Apps → Default apps.
-- **Accessibility services on** (Settings → System → Accessibility): ltvL (*LauncherAccessibilityService*), Key Mapper, Clip Send. Via adb:
+- **Accessibility services on** (Settings → System → Accessibility): ltvL (*LauncherAccessibilityService*), Key Mapper, Clipboard Sync. Via adb:
   ```
-  adb shell settings put secure enabled_accessibility_services com.leanbitlab.ltvL/com.leanbitlab.ltvL.LauncherAccessibilityService:io.github.sds100.keymapper/io.github.sds100.keymapper.system.accessibility.MyAccessibilityService:local.clipsend/local.clipsend.ClipService
+  adb shell settings put secure enabled_accessibility_services com.leanbitlab.ltvL/com.leanbitlab.ltvL.LauncherAccessibilityService:io.github.sds100.keymapper/io.github.sds100.keymapper.system.accessibility.MyAccessibilityService:local.clipboardsync/local.clipboardsync.ClipService
   adb shell settings put secure accessibility_enabled 1
   ```
 - **Permissions granted over adb:**
   ```
   adb shell pm grant io.github.sds100.keymapper android.permission.WRITE_SECURE_SETTINGS
-  adb shell pm grant local.clipsend android.permission.READ_LOGS
+  adb shell pm grant local.clipboardsync android.permission.READ_LOGS
   adb shell appops set com.leanbitlab.ltvL GET_USAGE_STATS allow
   for p in com.retroarch me.zhanghai.android.files com.aurora.store com.github.catfriend1.syncthingfork; do adb shell appops set $p MANAGE_EXTERNAL_STORAGE allow; done
   ```
@@ -282,7 +282,7 @@ Pitfall: `pkill -f retroarch-game-mode` inside `adb shell '…'` kills the adb s
 
 ### Jellyfin (Android TV)
 
-- Server: `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (section 7, *Clip Send*, for how it was typed), user `max` **(Max: password)**.
+- Server: `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (section 7, *Clipboard Sync*, for how it was typed), user `max` **(Max: password)**.
 - Settings → Playback → Advanced playback preferences:
 
 | Setting | Value |
@@ -345,7 +345,7 @@ The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthin
 
 **Shared RetroArch settings** (2026-11-29): the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device.
 
-The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clip Send replaces it.
+The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clipboard Sync replaces it.
 
 `saves` and `states` each have a `.stignore` (device-local, not synced) with one rule, `(?d).nomedia`, so the `.nomedia` files never conflict between devices. Versioning keeps old copies in each folder's `.stversions`.
 
@@ -353,18 +353,18 @@ Saves and states sit in the 32-bit RetroArch's own media folder (`Android/media/
 
 Settings → Behaviour → **Autostart: on** (start at boot). It was off until 2026-11-26, so after a TV restart Syncthing stayed stopped until opened by hand. Keep Syncthing-Fork exempt from battery optimisation (section 2). If the desktop was reinstalled, its device ID is new.
 
-### Clip Send (2026-11-27)
+### Clipboard Sync (2026-11-27)
 
-The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (2026-11-28; Tailscale was uninstalled then and its Headscale node `tv` deleted), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home it connects over the LAN, 192.168.2.12, which Proton's *Allow LAN connections* permits), Clip Send at `headscale.maximilien.leclei.net:1765`.
+The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (2026-11-28; Tailscale was uninstalled then and its Headscale node `tv` deleted), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home it connects over the LAN, 192.168.2.12, which Proton's *Allow LAN connections* permits), Clipboard Sync at `headscale.maximilien.leclei.net:1765`.
 
-**Clip Send** (`Clip Send/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart. Set up as on the S9, from this folder (`X=../x86-64_setup`):
+**Clipboard Sync** (`Clipboard Sync/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart. Set up as on the S9, from this folder (`X=../x86-64_setup`):
 ```sh
-adb install -r "Clip Send/clipsend.apk"
-adb shell pm grant local.clipsend android.permission.READ_LOGS
-adb shell am broadcast -f 0x20 -n local.clipsend/.ConfigReceiver --es name tv \
+adb install -r "Clipboard Sync/clipboardsync.apk"
+adb shell pm grant local.clipboardsync android.permission.READ_LOGS
+adb shell am broadcast -f 0x20 -n local.clipboardsync/.ConfigReceiver --es name tv \
     --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key "$(cat $X/secrets/clipboard_push_key)" \
-    --es pin "$(openssl x509 -in $X/secrets/clipsend_tls.crt -outform der | sha256sum | cut -d' ' -f1)" \
-    --es client "$(cd $X && bash config/clipsend/clipsend_device_cert.sh tv)"
+    --es pin "$(openssl x509 -in $X/secrets/clipboard_sync_tls.crt -outform der | sha256sum | cut -d' ' -f1)" \
+    --es client "$(cd $X && bash config/clipboard_sync/clipboard_sync_device_cert.sh tv)"
 ```
 Its accessibility service is in the list of section 2.
 
@@ -403,7 +403,7 @@ Cores (Online Updater → Core Downloader): Azahar, Beetle PSX HW, Dolphin, Flyc
 
 ### KDE Connect (removed)
 
-KDE Connect was removed on 2026-11-27: Clip Send (above) replaces its clipboard sharing.
+KDE Connect was removed on 2026-11-27: Clipboard Sync (above) replaces its clipboard sharing.
 
 ### Not captured here
 

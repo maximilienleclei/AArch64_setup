@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.accessibilityservice.AccessibilityService;
 import android.app.KeyguardManager;
@@ -25,7 +25,7 @@ import org.json.JSONObject;
  * and tells a background app nothing when it changes. It does write one line
  * to the system log for each app it refuses, in every profile. So this service
  * registers a clipboard listener (only for that line: "Denying clipboard access
- * to local.clipsend ... for user N"), and Owner's {@link Watcher}, which may
+ * to local.clipboardsync ... for user N"), and Owner's {@link Watcher}, which may
  * read the log, tells the hub. This service waits on the hub, which answers
  * either "read" (this profile copied: a focused 1x1 overlay window reads and
  * sends it, or {@link ReadActivity} from the front when the window gets no
@@ -38,7 +38,7 @@ import org.json.JSONObject;
  * nothing on screen.
  */
 public class ClipService extends AccessibilityService {
-    static final String TAG = "ClipSend";
+    static final String TAG = "ClipboardSync";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ClipboardManager.OnPrimaryClipChangedListener listener = () -> { };
@@ -67,7 +67,7 @@ public class ClipService extends AccessibilityService {
         }
         connected = true;
         getSystemService(ClipboardManager.class).addPrimaryClipChangedListener(listener);
-        new Thread(this::waitOnHub, "clipsend-wait").start();
+        new Thread(this::waitOnHub, "clipboardsync-wait").start();
     }
 
     private void startWatcher() {

@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.content.Context;
 import android.database.Cursor;
@@ -15,12 +15,12 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 /**
- * The image or files of the latest clip, as "Clip Send" in the system file
+ * The image or files of the latest clip, as "Clipboard Sync" in the system file
  * picker (Attach, Choose file...), and as the URIs on the clipboard, which a
  * paste opens through here. Read-only.
  */
 public class ClipDocuments extends DocumentsProvider {
-    static final String AUTHORITY = "local.clipsend.documents";
+    static final String AUTHORITY = "local.clipboardsync.documents";
     private static final String ROOT = "root";
 
     static Uri uri(Context context, File file) {
@@ -60,9 +60,9 @@ public class ClipDocuments extends DocumentsProvider {
                 Root.COLUMN_ROOT_ID, Root.COLUMN_DOCUMENT_ID, Root.COLUMN_TITLE,
                 Root.COLUMN_FLAGS, Root.COLUMN_ICON});
         cursor.newRow()
-                .add(Root.COLUMN_ROOT_ID, "clipsend")
+                .add(Root.COLUMN_ROOT_ID, "clipboardsync")
                 .add(Root.COLUMN_DOCUMENT_ID, ROOT)
-                .add(Root.COLUMN_TITLE, "Clip Send")
+                .add(Root.COLUMN_TITLE, "Clipboard Sync")
                 .add(Root.COLUMN_SUMMARY, "What you copied last")
                 .add(Root.COLUMN_FLAGS, Root.FLAG_LOCAL_ONLY)
                 .add(Root.COLUMN_ICON, R.drawable.ic_clip);
@@ -75,7 +75,7 @@ public class ClipDocuments extends DocumentsProvider {
         if (ROOT.equals(documentId)) {
             cursor.newRow()
                     .add(Document.COLUMN_DOCUMENT_ID, ROOT)
-                    .add(Document.COLUMN_DISPLAY_NAME, "Clip Send")
+                    .add(Document.COLUMN_DISPLAY_NAME, "Clipboard Sync")
                     .add(Document.COLUMN_MIME_TYPE, Document.MIME_TYPE_DIR)
                     .add(Document.COLUMN_FLAGS, 0);
         } else {

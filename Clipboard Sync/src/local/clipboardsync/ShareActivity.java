@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -64,7 +64,7 @@ public class ShareActivity extends Activity {
                 close();
                 Toast.makeText(app, message, Toast.LENGTH_SHORT).show();
             });
-        }, "clipsend-share").start();
+        }, "clipboardsync-share").start();
     }
 
     private void close() {

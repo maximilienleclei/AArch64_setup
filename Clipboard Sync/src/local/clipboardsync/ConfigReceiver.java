@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -7,12 +7,12 @@ import android.content.SharedPreferences;
 import android.util.Log;
 
 /**
- * adb shell am broadcast --user N -f 0x20 -n local.clipsend/.ConfigReceiver \
+ * adb shell am broadcast --user N -f 0x20 -n local.clipboardsync/.ConfigReceiver \
  *     --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key HEX \
  *     --es pin SHA256HEX --es client KEY:CERT [--es name NAME] [--ez debug true]
  * Any extra left out keeps its value. NAME defaults to phone-<profile ID>; PIN
  * is the SHA-256 of the hub's certificate; CLIENT is this device's, from
- * x86-64_setup config/clipsend/clipsend_device_cert.sh NAME.
+ * x86-64_setup config/clipboard_sync/clipboard_sync_device_cert.sh NAME.
  */
 public class ConfigReceiver extends BroadcastReceiver {
     @Override

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Brightness Sync</string>
+    <string name="description">One screen brightness for every profile: the brightness you set here is the one the next profile you open starts with. It reads nothing on screen.</string>
+</resources>

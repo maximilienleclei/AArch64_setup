@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.content.Context;
 import android.content.SharedPreferences;

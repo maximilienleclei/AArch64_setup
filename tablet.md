@@ -24,7 +24,7 @@ Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium),
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium: https://github.com/researchxxl/syncthing-android |
 | PipePipe (YouTube without ads, SponsorBlock built in) | `InfinityLoop1309.NewPipeEnhanced` | 5.6.0 | Obtainium: https://github.com/InfinityLoop1308/PipePipe (APK filter `arm64-v8a`; betas are GitHub pre-releases, which Obtainium skips) |
 | TiviMate | `ar.tvplayer.tv` | 5.3.3 | manual APK; enabled again on 2026-11-26 (Settings → Apps → TiviMate → Enable: adb may not change Samsung's *disabled until used* state) |
-| Clip Send | `local.clipsend` | 1.0 | built here (`Clip Send/`), `adb install`; setup below (*Clip Send*) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`), `adb install`; setup below (*Clipboard Sync*) |
 
 On 2026-11-26 the tablet was aligned with the S9 and S10: Proton Mail, Calendar, Drive, Pass and Meet, Signal, Aurora Store and Rain were removed (HeliBoard was reinstalled, with default settings). Its WebView (`com.google.android.webview`) is the system copy 140.0.7339.207 with an update to **157.0.8103.52** installed by Aurora on 2026-11-26, before Aurora was removed: nothing updates it now, and a reset goes back to 140.
 
@@ -196,7 +196,7 @@ Removing Google before setup finishes can break the setup wizard: finish setup f
 | Home app | One UI Home (`com.sec.android.app.launcher`) |
 | Default browser | Brave (`adb shell cmd role add-role-holder android.app.role.BROWSER com.brave.browser`); Brave and Obtainium may install apps |
 | Keyboard | **HeliBoard** (`helium314.keyboard/.latin.LatinIME`), the only one active; the built-in Samsung Keyboard (`com.samsung.android.honeyboard`) is disabled (section 2), though `enabled_input_methods` still lists it. `adb shell ime set helium314.keyboard/.latin.LatinIME` |
-| Always-on VPN | **Proton VPN**, *Block connections without VPN* **on**, at home and away; **Tailscale uninstalled** (2026-11-28): nothing here depends on the desktop for internet. The desktop is reached through the internet like any other place: Clip Send (`headscale.maximilien.leclei.net:1765`), Syncthing (`tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses) and Jellyfin (`https://jellyfin.maximilien.leclei.net:8920/<secret path>`, x86-64_setup's `secrets/jellyfin_path`; signed in as `max` with Quick Connect, approved from the desktop). Over adb: `settings put secure always_on_vpn_app ch.protonvpn.android`, `always_on_vpn_lockdown 1`, applied at the next restart (uninstalling the VPN app that was always-on clears both: set them after) |
+| Always-on VPN | **Proton VPN**, *Block connections without VPN* **on**, at home and away; **Tailscale uninstalled** (2026-11-28): nothing here depends on the desktop for internet. The desktop is reached through the internet like any other place: Clipboard Sync (`headscale.maximilien.leclei.net:1765`), Syncthing (`tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses) and Jellyfin (`https://jellyfin.maximilien.leclei.net:8920/<secret path>`, x86-64_setup's `secrets/jellyfin_path`; signed in as `max` with Quick Connect, approved from the desktop). Over adb: `settings put secure always_on_vpn_app ch.protonvpn.android`, `always_on_vpn_lockdown 1`, applied at the next restart (uninstalling the VPN app that was always-on clears both: set them after) |
 | Screen lock | Swipe (no PIN or password, since 2026-11-26): storage unlocks at boot, so the always-on VPN is up right after a restart. Anyone holding the tablet can use it; Artemis was removed for this reason |
 | Screen timeout | 30 seconds |
 | Adaptive brightness | Off |
@@ -237,7 +237,7 @@ The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthin
 
 **Shared RetroArch settings** (2026-11-29): the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device.
 
-The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clip Send replaces it.
+The shared `Syncthing` drop folder was removed on 2026-11-28 on every device: Clipboard Sync replaces it.
 
 If the desktop was reinstalled, its device ID is new: replace it here.
 
@@ -295,20 +295,20 @@ Same settings on the S9, S10 and tablet (2026-11-26); everything else at HeliBoa
 
 To copy them to another device: restore `heliboard-settings.zip` (next to this file; made on the S9 on 2026-11-29, clipboard and learned words left out) with HeliBoard → Settings → Advanced → *Backup and restore* → Restore, then load the gesture library. Or make a fresh Backup on a configured device and Restore it on the new one. The backup also holds HeliBoard's **clipboard history**: empty its `CLIPBOARD` table (`heliboard.db` inside the zip) before restoring it elsewhere.
 
-### Clip Send (clipboard: text, images, files)
+### Clipboard Sync (clipboard: text, images, files)
 
-Clip Send (`Clip Send/`, built here) shares the clipboard with the desktop and every other device through the desktop's hub, as on the Pixel (`phone.md`, *Clipboard: Clip Send*). Device name `tablet`: the hub accepts its certificate only while `tablet` is a line of `~/app/Clip Send/devices` on the desktop (delete the line to revoke it). Set up over adb (2026-11-27; hosts reset to the public address only on 2026-11-29), from this folder, with x86-64_setup next to it:
+Clipboard Sync (`Clipboard Sync/`, built here) shares the clipboard with the desktop and every other device through the desktop's hub, as on the Pixel (`phone.md`, *Clipboard: Clipboard Sync*). Device name `tablet`: the hub accepts its certificate only while `tablet` is a line of `~/app/Clipboard Sync/devices` on the desktop (delete the line to revoke it). Set up over adb (2026-11-27; hosts reset to the public address only on 2026-11-29), from this folder, with x86-64_setup next to it:
 ```sh
 X=../x86-64_setup
-adb install -r "Clip Send/clipsend.apk"
-adb shell pm grant local.clipsend android.permission.READ_LOGS
-adb shell am broadcast -f 0x20 -n local.clipsend/.ConfigReceiver --es name tablet \
+adb install -r "Clipboard Sync/clipboardsync.apk"
+adb shell pm grant local.clipboardsync android.permission.READ_LOGS
+adb shell am broadcast -f 0x20 -n local.clipboardsync/.ConfigReceiver --es name tablet \
     --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key "$(cat $X/secrets/clipboard_push_key)" \
-    --es pin "$(openssl x509 -in $X/secrets/clipsend_tls.crt -outform der | sha256sum | cut -d' ' -f1)" \
-    --es client "$(cd $X && bash config/clipsend/clipsend_device_cert.sh tablet)"
-adb shell settings put secure enabled_accessibility_services local.clipsend/local.clipsend.ClipService
+    --es pin "$(openssl x509 -in $X/secrets/clipboard_sync_tls.crt -outform der | sha256sum | cut -d' ' -f1)" \
+    --es client "$(cd $X && bash config/clipboard_sync/clipboard_sync_device_cert.sh tablet)"
+adb shell settings put secure enabled_accessibility_services local.clipboardsync/local.clipboardsync.ClipService
 adb shell settings put secure accessibility_enabled 1
 ```
-Only adb can send the configuration (the receiver requires `DUMP`). Run the certificate script on the desktop with your own `$HOME`: it adds the name to the devices file there. **After each restart and each Clip Send update, tap *Allow one-time access*** on the log-access prompt (this device's own copies are noticed through the log). Copy a file from an app: Share → *Copy everywhere*; attach a copied one: the file picker's **Clip Send**.
+Only adb can send the configuration (the receiver requires `DUMP`). Run the certificate script on the desktop with your own `$HOME`: it adds the name to the devices file there. **After each restart and each Clipboard Sync update, tap *Allow one-time access*** on the log-access prompt (this device's own copies are noticed through the log). Copy a file from an app: Share → *Copy everywhere*; attach a copied one: the file picker's **Clipboard Sync**.
 
-KDE Connect was removed on 2026-11-27: Clip Send replaces it.
+KDE Connect was removed on 2026-11-27: Clipboard Sync replaces it.

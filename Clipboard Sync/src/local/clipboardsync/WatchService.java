@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -11,7 +11,7 @@ import android.os.IBinder;
 /**
  * Owner only. Keeps {@link Watcher} running while another profile is on screen:
  * Android runs accessibility services only in the profile on screen, and froze
- * Owner's Clip Send (and its logcat) as soon as the phone switched away.
+ * Owner's Clipboard Sync (and its logcat) as soon as the phone switched away.
  */
 public class WatchService extends Service {
     private static final String CHANNEL = "watch";

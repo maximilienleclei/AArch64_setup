@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="local.clipsend">
+    package="local.clipboardsync">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- The desktop's home address, at home (granted over adb). -->
@@ -79,11 +79,11 @@
             </intent-filter>
         </activity>
 
-        <!-- The latest copied image or files: "Clip Send" in the file picker,
+        <!-- The latest copied image or files: "Clipboard Sync" in the file picker,
              and what the clipboard's URIs open when pasted. -->
         <provider
             android:name=".ClipDocuments"
-            android:authorities="local.clipsend.documents"
+            android:authorities="local.clipboardsync.documents"
             android:exported="true"
             android:grantUriPermissions="true"
             android:permission="android.permission.MANAGE_DOCUMENTS">

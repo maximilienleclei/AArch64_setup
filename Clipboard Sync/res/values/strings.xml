@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Clip Send</string>
+    <string name="app_name">Clipboard Sync</string>
     <string name="share">Copy everywhere</string>
     <string name="description">One clipboard for your devices: what you copy here (text, images, files) can be pasted on the desktop and in your other profiles, and the other way round. It reads nothing on screen: Android\'s log tells it when you copy.</string>
 </resources>

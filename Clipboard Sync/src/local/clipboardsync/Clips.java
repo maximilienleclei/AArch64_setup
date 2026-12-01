@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.content.ClipData;
 import android.content.ClipDescription;
@@ -26,11 +26,11 @@ import org.json.JSONObject;
  * Clips between the hub and this profile's clipboard. Kinds: text, html
  * (formatted, then plain), image, files. Images and files live in
  * cache/clips/<id>/<n>/<name>, served by {@link ClipDocuments}: the clipboard
- * holds their URIs, and the file picker shows them as "Clip Send".
+ * holds their URIs, and the file picker shows them as "Clipboard Sync".
  */
 final class Clips {
-    /** The label of every clip Clip Send writes: never sent back. */
-    static final String LABEL = "Clip Send";
+    /** The label of every clip Clipboard Sync writes: never sent back. */
+    static final String LABEL = "Clipboard Sync";
     private static final int KEEP = 3;
     /** What the hub sends once a clip's time is up. */
     private static final String CLEARED = " ";
@@ -89,7 +89,7 @@ final class Clips {
 
     // --- to the hub ---------------------------------------------------------
 
-    /** What this profile copied (ReadActivity); null for Clip Send's own. */
+    /** What this profile copied (ReadActivity); null for Clipboard Sync's own. */
     static Runnable fromClipboard(Context context, ClipData clip) {
         ClipDescription description = clip.getDescription();
         if (description != null && LABEL.contentEquals(String.valueOf(description.getLabel()))) {

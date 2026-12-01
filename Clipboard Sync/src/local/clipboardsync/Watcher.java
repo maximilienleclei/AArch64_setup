@@ -1,4 +1,4 @@
-package local.clipsend;
+package local.clipboardsync;
 
 import android.content.Context;
 import android.util.Log;
@@ -13,7 +13,7 @@ import java.util.regex.Pattern;
 
 /**
  * Owner only: follows the system log for the line Android writes when it keeps
- * Clip Send of profile N from a new clipboard, and tells that profile's Clip
+ * Clipboard Sync of profile N from a new clipboard, and tells that profile's Clip
  * Send, through the desktop's hub (apps of different profiles can't reach
  * each other); Owner's own copies too. Android asks (in Owner) whether to
  * allow the log access when the logcat process starts; it then lasts as long
@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
  */
 final class Watcher {
     private static final Pattern DENIED = Pattern.compile(
-            "Denying clipboard access to local\\.clipsend\\b.* for user (\\d+)");
+            "Denying clipboard access to local\\.clipboardsync\\b.* for user (\\d+)");
 
     private static volatile Thread thread;
 
@@ -38,7 +38,7 @@ final class Watcher {
             return;
         }
         Context app = context.getApplicationContext();
-        thread = new Thread(() -> follow(app), "clipsend-watch");
+        thread = new Thread(() -> follow(app), "clipboardsync-watch");
         thread.start();
     }
 
