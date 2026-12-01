@@ -698,13 +698,13 @@ Not on the S9, S10, tablet or TV: one profile each, nothing to carry over; and t
 
 **Pi** (the app in `Pi Remote/`, package `local.piremote`, built here) starts and uses Pi sessions on the desktop, with nothing typed there: pick a folder and a local preset, then chat; answers stream in, tool calls and their output show folded (tap to open), *Stop* interrupts, the menu closes the session. The desktop side is x86-64_setup's `app/Pi/remote.py` (its `app/Pi/README.md`, "Pi Remote"): local presets only, no web tools, an unused session closes after 30 minutes.
 
-It reaches the desktop like Clipboard Sync, on port 1766, with Clipboard Sync's certificates; but a device is accepted only while its name is in the desktop's `~/app/Pi/remote-devices`, a list of its own (whoever holds that certificate can run anything on the desktop that Pi can).
+It belongs in **20 Tailscale**, the only profile on the tailnet: the hub listens on the desktop's tailnet address only (`100.64.0.1:1766`, as KRDP), so nothing is open to the internet and the other profiles (behind Proton VPN) can't reach it. On top, Clipboard Sync's certificates; and a device is accepted only while its name is in the desktop's `~/app/Pi/remote-devices`, a list of its own (whoever holds that certificate can run anything on the desktop that Pi can).
 
 | | |
 |---|---|
 | Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash "Pi Remote/build.sh"`; signing key in `Pi Remote/secrets/` (git-ignored, keep it) |
 | Install | `adb install -r --user <ID> "Pi Remote/piremote.apk"` |
-| Configure | profile running and unlocked, then `adb shell am broadcast --user <ID> -f 0x20 -n local.piremote/.ConfigReceiver --es hosts headscale.maximilien.leclei.net --ei port 1766 --es pin <SHA-256 of x86-64_setup/secrets/clipboard_sync_tls.crt> --es client "$(DEVICES=/home/max/app/Pi/remote-devices config/clipboard_sync/clipboard_sync_device_cert.sh pi-phone-<ID>)"` (run from x86-64_setup on the desktop); only adb can send it |
+| Configure | profile running and unlocked, then `adb shell am broadcast --user <ID> -f 0x20 -n local.piremote/.ConfigReceiver --es hosts 100.64.0.1 --ei port 1766 --es pin <SHA-256 of x86-64_setup/secrets/clipboard_sync_tls.crt> --es client "$(DEVICES=/home/max/app/Pi/remote-devices config/clipboard_sync/clipboard_sync_device_cert.sh pi-phone-<ID>)"` (run from x86-64_setup on the desktop); only adb can send it |
 | Permissions | `pm grant --user <ID> local.piremote android.permission.ACCESS_LOCAL_NETWORK` |
 | Revoke | delete the device's line in `~/app/Pi/remote-devices` on the desktop |
 
