@@ -216,13 +216,15 @@ The TV runs the **Proton VPN app** as its **always-on VPN**, with lockdown ("blo
 
 1. Install it from Obtainium (section 1). If GitHub rate-limits the TV (*Too many requests*, common while the TV has no VPN), download the same APK on the desktop and `adb install` it; Obtainium still tracks it.
 2. **(Max)** Open Proton VPN on the TV and sign in by scanning its QR code with a phone signed in to Proton (or *Trouble signing in?* for a code to enter on the website). The password is never typed on the TV.
-3. In the app: **LAN** → *Allow LAN connections* **on** (otherwise the TV can't reach the desktop: Jellyfin, Syncthing). Connect (a Canadian server).
+3. In the app: **LAN** → *Allow LAN connections* **on** (it leaves 192.168.2.0/24 out of the tunnel). Connect (a Canadian server).
 4. Always-on:
    ```
    adb shell settings put secure always_on_vpn_app ch.protonvpn.android
    adb shell settings put secure always_on_vpn_lockdown 1
+   adb shell settings put secure always_on_vpn_lockdown_whitelist org.jellyfin.androidtv
    ```
-5. Check from the TV: `adb shell ping -c2 <desktop IP>` and `adb shell ping -c2 github.com` both answer; Jellyfin answers: `adb shell '(printf "GET /System/Info/Public HTTP/1.0\r\n\r\n"; sleep 3) | toybox nc <desktop IP> 8096 | head -1'` shows `HTTP/1.1 200 OK`.
+   Then restart the TV (`adb reboot`, a few seconds after the last command so the setting is saved first; Android reads the list only at startup). On Android 12 the lock blocks every app's traffic outside the tunnel, the LAN included, even with *Allow LAN connections* on: apps on the TV get `Permission denied` connecting to the desktop. The list exempts Jellyfin alone, so it streams from the desktop over the home Wi-Fi rather than out through the internet upload and back through Proton, which can't keep up with 4K remuxes (about 90 Mbit/s on average, more in busy scenes). Jellyfin only talks to the desktop. Every other app stays locked.
+5. Check: `adb shell settings get secure always_on_vpn_lockdown_whitelist` still shows `org.jellyfin.androidtv` after the restart; `adb shell ping -c2 github.com` answers; while Jellyfin is open, the desktop's `ss -tn state established '( sport = :8096 )'` lists connections from the TV's address (192.168.2.14).
 
 ## 6. RetroArch switches the picture mode (Termux)
 
@@ -282,7 +284,7 @@ Pitfall: `pkill -f retroarch-game-mode` inside `adb shell '…'` kills the adb s
 
 ### Jellyfin (Android TV)
 
-- Server: `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (section 7, *Clipboard Sync*, for how it was typed), user `max` **(Max: password)**.
+- Server: `http://192.168.2.12:8096/<secret path>`, the desktop over the LAN (section 5: the lock exempts Jellyfin), typed as in section 7, *Clipboard Sync*; user `max` **(Max: password)**.
 - Settings → Playback → Advanced playback preferences:
 
 | Setting | Value |
@@ -355,7 +357,7 @@ Settings → Behaviour → **Autostart: on** (start at boot). Without it, Syncth
 
 ### Clipboard Sync
 
-The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (no Tailscale), so its internet doesn't depend on the desktop. It reaches the desktop through the internet: Jellyfin at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home it connects over the LAN, 192.168.2.12, which Proton's *Allow LAN connections* permits), Clipboard Sync at `headscale.maximilien.leclei.net:1765`.
+The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (no Tailscale), so its internet doesn't depend on the desktop. It reaches the desktop through the internet, except Jellyfin: Jellyfin at `http://192.168.2.12:8096/<secret path>` over the LAN (x86-64_setup's `secrets/jellyfin_path`; typed over adb with `input text` into the app's address field; section 5 for why), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home the desktop opens the connection to the TV over the LAN, 192.168.2.14: the lock only blocks connections the TV's apps open), Clipboard Sync at `headscale.maximilien.leclei.net:1765`.
 
 **Clipboard Sync** (`Clipboard Sync/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart. Set up as on the S9, from this folder (`X=../x86-64_setup`):
 ```sh
