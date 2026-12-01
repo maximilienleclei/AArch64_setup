@@ -64,6 +64,8 @@ Profiles without a screen lock still have their own encryption, but it unlocks w
 
 Each profile's icon (the user picker, the quick settings' user button) is a coloured circle from Android's eight default colours, read off a screenshot of the user picker; several profiles share a colour.
 
+**Order:** the user picker lists the profiles in this table's order, top to bottom. The less-used profiles are at the top on purpose: holding the phone in one hand and tapping with the thumb, the top of the list is the hardest part to reach, so the most-used profiles go at the bottom, where the thumb lands. The order comes from the order the profiles were created, so a rebuild creates them in this order.
+
 | # | Profile | Apps installed by you | Icon colour |
 |---|---|---|---|
 | 0 | Owner | 2 | red (`#E46962`) |
