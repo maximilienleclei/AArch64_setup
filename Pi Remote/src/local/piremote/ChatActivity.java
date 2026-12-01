@@ -28,6 +28,11 @@ import org.json.JSONObject;
  *
  * <p>The column holds the finished blocks first, then those of the answer
  * still streaming ("partial"), which every update replaces.
+ *
+ * <p>With "Show work" off, only the conversation shows: the messages, the
+ * answers that end a turn, errors and notes; thinking, tool calls, their
+ * output and the words between them are hidden (the status line still says
+ * what Pi is doing).
  */
 public class ChatActivity extends Activity {
     static final String EXTRA_ID = "id";
@@ -49,6 +54,8 @@ public class ChatActivity extends Activity {
     private boolean ended;
     /** What the hub says the session is doing ("loading the model…"), or null. */
     private String hubStatus;
+    /** Thinking, tool calls and their output shown (a saved choice). */
+    private boolean showWork;
     /** Bumped to stop the poller: a poller works only for its own generation. */
     private volatile int generation;
 
@@ -100,6 +107,7 @@ public class ChatActivity extends Activity {
         root.addView(bar);
 
         setContentView(root);
+        showWork = Config.prefs(this).getBoolean("showWork", true);
         showState(null);
     }
 
@@ -118,6 +126,7 @@ public class ChatActivity extends Activity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add(0, 2, 0, "Show work").setCheckable(true).setChecked(showWork);
         menu.add(0, 1, 0, "Close session");
         return true;
     }
@@ -126,6 +135,13 @@ public class ChatActivity extends Activity {
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
             finish();
+            return true;
+        }
+        if (item.getItemId() == 2) {
+            showWork = !showWork;
+            item.setChecked(showWork);
+            Config.prefs(this).edit().putBoolean("showWork", showWork).apply();
+            showOrHideWork();
             return true;
         }
         if (item.getItemId() == 1) {
@@ -236,6 +252,7 @@ public class ChatActivity extends Activity {
         while (partial.size() > count) {
             column.removeView(partial.remove(partial.size() - 1));
         }
+        showOrHideWork();
         version = update.optLong("version");
         busy = update.optBoolean("busy");
         ended = update.optBoolean("ended");
@@ -244,6 +261,34 @@ public class ChatActivity extends Activity {
         if (atBottom) {
             scroll.post(() -> scroll.scrollTo(0, column.getHeight()));
         }
+    }
+
+    /** Applies "Show work" to every block of the column. */
+    private void showOrHideWork() {
+        int count = column.getChildCount();
+        for (int i = 0; i < count; i++) {
+            BlockView view = (BlockView) column.getChildAt(i);
+            view.setVisibility(showWork || !isWork(i) ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    /** The block at INDEX is work: thinking, a tool call or its output, or
+     * words followed by a tool call (narration, not the turn's answer). */
+    private boolean isWork(int index) {
+        String kind = ((BlockView) column.getChildAt(index)).kind;
+        if (kind.equals("thinking") || kind.equals("tool_call") || kind.equals("tool_result")) {
+            return true;
+        }
+        if (!kind.equals("assistant")) {
+            return false;
+        }
+        for (int i = index + 1; i < column.getChildCount(); i++) {
+            String next = ((BlockView) column.getChildAt(i)).kind;
+            if (!next.equals("thinking")) {
+                return next.equals("tool_call");
+            }
+        }
+        return false;
     }
 
     /** The status line (PROBLEM, or what the session is doing) and the buttons. */

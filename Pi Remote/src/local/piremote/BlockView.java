@@ -152,7 +152,8 @@ final class BlockView extends TextView {
                 out.append('\n');
             }
         }
-        out.append(shown);
+        // The answers are Markdown: shown styled.
+        out.append("assistant".equals(kind) ? Markdown.render(shown) : shown);
         if (cut) {
             out.append(" …");
         }
