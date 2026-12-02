@@ -621,7 +621,7 @@ In profile 25. The desktop side is in the `x86-64_setup` repository (`config/syn
 | Folder ID | Path | Type |
 |---|---|---|
 | `consume#play#digital#content` | `/storage/emulated/25/consume#play#digital#content` (create it in the picker) | Receive Only |
-| `consume#play#digital#RetroArch` | `/storage/emulated/25/RetroArch` (RetroArch's whole folder: saves, states, config, shaders, system, cheats) | Send & Receive |
+| `consume#play#digital#app#RetroArch` | `/storage/emulated/25/RetroArch` (RetroArch's whole folder: saves, states, config, shaders, system, cheats) | Send & Receive |
 
 `/storage/emulated/25/RetroArch/.stignore` (device-local: Syncthing doesn't sync it) is x86-64_setup's `config/syncthing/RetroArch.stignore`, the same on every device: it leaves out what each device has of its own (`playlists`, which name its cores; `logs`, `temp`, `downloads`, `thumbnails`, `screenshots`), the `.nomedia` files, Proton Drive's downloads in progress on the desktop, and any `.stignore`, `.stfolder` or `.stversions` below the top. Put it there before accepting the folder, so that its first scan already leaves those out: adb can't write into profile 25's storage, so accept it with *Pause Folder* on, type the file's patterns (its lines other than the `//` comments) into Edit Folder → *Ignore Patterns*, then unpause it.
 
