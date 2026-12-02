@@ -615,17 +615,15 @@ In profile 25. The desktop side is in the `x86-64_setup` repository (`config/syn
    adb shell dumpsys deviceidle whitelist +com.github.catfriend1.syncthingfork
    ```
 2. **(Max)** Open RetroArch (AArch64) once in this profile so it creates `/storage/emulated/25/RetroArch/{saves,states,…}`.
-3. Syncthing-Fork → *Devices* → add **desktop** (its device ID: Syncthing on the desktop → *Show ID*), with **Addresses** `tcp://headscale.maximilien.leclei.net:22000, dynamic` (the desktop's public address first).
+3. Syncthing-Fork → *Devices* → add **desktop** (its device ID: Syncthing on the desktop → *Show ID*), with **Addresses** `tcp://headscale.maximilien.leclei.net:22000, dynamic` (the desktop's public address first). The desktop's device ID stays the same through a reinstall: x86-64_setup keeps its Syncthing key (`machine_state` in its `config/host/desktop.toml`).
 4. Accept each folder from its folder-share notification, choosing the path in the app's folder picker (*Advanced Directory Selection*); folder ID = label, shared with desktop:
 
 | Folder ID | Path | Type |
 |---|---|---|
 | `consume#play#digital#content` | `/storage/emulated/25/consume#play#digital#content` (create it in the picker) | Receive Only |
-| `consume#play#digital#RetroArch#saves` | `/storage/emulated/25/RetroArch/saves` | Send & Receive |
-| `consume#play#digital#RetroArch#states` | `/storage/emulated/25/RetroArch/states` | Send & Receive |
-| `consume#play#digital#RetroArch#config` | `/storage/emulated/25/RetroArch/config` | Send & Receive |
-| `consume#play#digital#RetroArch#shaders` | `/storage/emulated/25/RetroArch/shaders` | Send & Receive |
-| `consume#play#digital#RetroArch#system` | `/storage/emulated/25/RetroArch/system` | Send & Receive |
+| `consume#play#digital#RetroArch` | `/storage/emulated/25/RetroArch` (RetroArch's whole folder: saves, states, config, shaders, system, cheats) | Send & Receive |
+
+`/storage/emulated/25/RetroArch/.stignore` (device-local: Syncthing doesn't sync it) is x86-64_setup's `config/syncthing/RetroArch.stignore`, the same on every device: it leaves out what each device has of its own (`playlists`, which name its cores; `logs`, `temp`, `downloads`, `thumbnails`, `screenshots`), the `.nomedia` files, Proton Drive's downloads in progress on the desktop, and any `.stignore`, `.stfolder` or `.stversions` below the top. Put it there before accepting the folder, so that its first scan already leaves those out: adb can't write into profile 25's storage, so accept it with *Pause Folder* on, type the file's patterns (its lines other than the `//` comments) into Edit Folder → *Ignore Patterns*, then unpause it.
 
 **Changing a folder's ID** (when the desktop's path moves): over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`; the API key from `config.xml` with `adb root` where there is root, otherwise from an *Export Configuration* deleted right after reading it), re-add the folder's whole configuration (path, type, Trash Can versioning) under the new ID and label, then remove the old one; the files, `.stignore` files and `.stfolder` markers stay where they are. Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs: restart it afterwards (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those on the desktop (they hold only a `DO_NOT_DELETE` note).
 

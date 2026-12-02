@@ -331,29 +331,27 @@ mpv shows video through a CRT shader: **Philips 27PS55** by Syboxez, based on CR
    *Use gpu-next* is switched on in the same screen, but `vo=gpu` above takes precedence; the shader was made for `vo=gpu`.
 3. `input.conf`: not recorded (Advanced → Edit input.conf, not checked).
 
-### Syncthing-Fork (six folders)
+### Syncthing-Fork (two folders)
 
-The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its six folders with these local paths:
+**Pending**: the TV still has the five RetroArch folders (`consume#play#digital#RetroArch#saves`, `#states`, `#config`, `#shaders`, `#system`) and the desktop's device ID from before its reinstall, so it doesn't sync: its adb doesn't accept the desktop's adb key yet. Once it does, push the `.stignore` below, replace the desktop device (ID `AEPV3AF-KV7AK3H-FOXC4HV-MVUO6SS-TJQRHLR-XG3UGDL-N6UTZ3B-LZJHRA7`), remove the five folders and accept `consume#play#digital#RetroArch` at the path below.
+
+The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its two folders with these local paths:
 
 | Folder ID | Local path on the TV | Type here |
 |---|---|---|
 | `consume#play#digital#content` | `/storage/emulated/0/consume#play#digital#content` (~9.3 GB: games for RetroArch) | receive only |
-| `consume#play#digital#RetroArch#saves` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/saves` | send & receive |
-| `consume#play#digital#RetroArch#states` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/states` | send & receive |
-| `consume#play#digital#RetroArch#config` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/config` | send & receive |
-| `consume#play#digital#RetroArch#shaders` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/shaders` | send & receive |
-| `consume#play#digital#RetroArch#system` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch/system` | send & receive |
+| `consume#play#digital#RetroArch` | `/storage/emulated/0/Android/media/com.retroarch/RetroArch` (RetroArch's whole folder: saves, states, config, shaders, system, cheats) | send & receive |
 
 **Changing a folder's ID** (when the desktop's path moves): over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`; the API key from `config.xml` with `adb root` where there is root, otherwise from an *Export Configuration* deleted right after reading it), re-add the folder's whole configuration (path, type, Trash Can versioning) under the new ID and label, then remove the old one; the files, `.stignore` files and `.stfolder` markers stay where they are. Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs: restart it afterwards (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those on the desktop (they hold only a `DO_NOT_DELETE` note).
 
 
 **Shared RetroArch settings**: the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device.
 
-`saves` and `states` each have a `.stignore` (device-local, not synced) with one rule, `(?d).nomedia`, so the `.nomedia` files never conflict between devices. Versioning keeps old copies in each folder's `.stversions`.
+`/storage/emulated/0/Android/media/com.retroarch/RetroArch/.stignore` (device-local: Syncthing doesn't sync it) is x86-64_setup's `config/syncthing/RetroArch.stignore`, the same on every device: it leaves out what each device has of its own (`playlists`, which name its cores; `logs`, `temp`, `downloads`, `thumbnails`, `screenshots`), the `.nomedia` files, Proton Drive's downloads in progress on the desktop, and any `.stignore`, `.stfolder` or `.stversions` below the top. Put it there before accepting the folder, so that its first scan already leaves those out: `adb push <x86-64_setup>/config/syncthing/RetroArch.stignore /storage/emulated/0/Android/media/com.retroarch/RetroArch/.stignore`. Versioning keeps old copies in the folder's `.stversions`.
 
-Saves and states sit in the 32-bit RetroArch's own media folder (`Android/media/com.retroarch/…`), not in `/storage/emulated/0/RetroArch` like on the phones and the tablet.
+RetroArch's folder here is the 32-bit RetroArch's own media folder (`Android/media/com.retroarch/RetroArch`), not `/storage/emulated/0/RetroArch` like on the phones and the tablet.
 
-Settings → Behaviour → **Autostart: on** (start at boot). Without it, Syncthing stays stopped after a TV restart until opened by hand. Keep Syncthing-Fork exempt from battery optimisation (section 2). If the desktop was reinstalled, its device ID is new.
+Settings → Behaviour → **Autostart: on** (start at boot). Without it, Syncthing stays stopped after a TV restart until opened by hand. Keep Syncthing-Fork exempt from battery optimisation (section 2). The desktop's device ID stays the same through a reinstall: x86-64_setup keeps its Syncthing key (`machine_state` in its `config/host/desktop.toml`).
 
 ### Clipboard Sync
 

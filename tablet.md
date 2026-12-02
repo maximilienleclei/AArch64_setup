@@ -219,35 +219,31 @@ for p in org.jellyfin.mobile com.github.catfriend1.syncthingfork dev.imranr.obta
 
 ## 4. App setup
 
-### Syncthing-Fork (six folders)
+### Syncthing-Fork (two folders)
 
-The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`, device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept the six folders it shares, with these local paths:
+The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`, device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept the two folders it shares, with these local paths:
 
 | Folder ID | Local path | Type here |
 |---|---|---|
 | `consume#play#digital#content` | `/storage/emulated/0/consume#play#digital#content` (~9.3 GB of games) | receive only |
-| `consume#play#digital#RetroArch#saves` | `/storage/emulated/0/RetroArch/saves` | send & receive |
-| `consume#play#digital#RetroArch#states` | `/storage/emulated/0/RetroArch/states` | send & receive |
-| `consume#play#digital#RetroArch#config` | `/storage/emulated/0/RetroArch/config` | send & receive |
-| `consume#play#digital#RetroArch#shaders` | `/storage/emulated/0/RetroArch/shaders` | send & receive |
-| `consume#play#digital#RetroArch#system` | `/storage/emulated/0/RetroArch/system` | send & receive |
+| `consume#play#digital#RetroArch` | `/storage/emulated/0/RetroArch` (RetroArch's whole folder: saves, states, config, shaders, system, cheats) | send & receive |
 
 **Changing a folder's ID** (when the desktop's path moves): over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`; the API key from `config.xml` with `adb root` where there is root, otherwise from an *Export Configuration* deleted right after reading it), re-add the folder's whole configuration (path, type, Trash Can versioning) under the new ID and label, then remove the old one; the files, `.stignore` files and `.stfolder` markers stay where they are. Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs: restart it afterwards (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those on the desktop (they hold only a `DO_NOT_DELETE` note).
 
 
 **Shared RetroArch settings**: the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, the global CRT shader preset `global.slangp`), the same on every Android device; `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which `global.slangp` loads by a relative path (`../shaders/shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp`), so the one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device.
 
-If the desktop was reinstalled, its device ID is new: replace it here.
+The desktop's device ID stays the same through a reinstall: x86-64_setup keeps its Syncthing key (`machine_state` in its `config/host/desktop.toml`).
 
-The desktop device's **Addresses**: `tcp://headscale.maximilien.leclei.net:22000` (the desktop's public address) first.
+The desktop device's **Addresses**: `tcp://headscale.maximilien.leclei.net:22000` (the desktop's public address), `tcp://192.168.2.12:22000` (its LAN address, used at home: Proton VPN allows LAN connections), `dynamic`.
 
-`RetroArch/saves` and `RetroArch/states` each have a `.stignore` (device-local, not synced) with one rule, `(?d).nomedia`, so the `.nomedia` files never conflict between devices.
+Both folders use **Trash Can** file versioning (Edit Folder → File Versioning). `/storage/emulated/0/RetroArch/.stignore` (device-local: Syncthing doesn't sync it) is x86-64_setup's `config/syncthing/RetroArch.stignore`, the same on every device: it leaves out what each device has of its own (`playlists`, which name its cores; `logs`, `temp`, `downloads`, `thumbnails`, `screenshots`), the `.nomedia` files, Proton Drive's downloads in progress on the desktop, and any `.stignore`, `.stfolder` or `.stversions` below the top. Put it there before accepting the folder, so that its first scan already leaves those out: `adb push <x86-64_setup>/config/syncthing/RetroArch.stignore /sdcard/RetroArch/.stignore`.
 
 In Syncthing-Fork → Settings → Behaviour, turn **Autostart** on so it starts at boot (it was off on the TV, where Syncthing then stayed stopped after every restart).
 
 ### RetroArch
 
-Its folder is `/storage/emulated/0/RetroArch`. Saves, states, config, shaders and BIOS come back through Syncthing; playlists and cheats do not. In `/sdcard/Android/data/com.retroarch.aarch64/files/retroarch.cfg` (RetroArch stopped, `am force-stop com.retroarch.aarch64`, since it rewrites the file on exit): `video_shader_dir = "/storage/emulated/0/RetroArch/shaders"` and `video_shader_enable = "true"`, so the shared CRT preset loads for every game. Video driver **Vulkan** (`video_driver = "vulkan"`, not `gl`, which can't run slang shaders). Grant it *Files and media* access.
+Its folder is `/storage/emulated/0/RetroArch`. Saves, states, config, shaders, BIOS and cheats come back through Syncthing; playlists do not (they name this device's cores). In `/sdcard/Android/data/com.retroarch.aarch64/files/retroarch.cfg` (RetroArch stopped, `am force-stop com.retroarch.aarch64`, since it rewrites the file on exit): `video_shader_dir = "/storage/emulated/0/RetroArch/shaders"` and `video_shader_enable = "true"`, so the shared CRT preset loads for every game. Video driver **Vulkan** (`video_driver = "vulkan"`, not `gl`, which can't run slang shaders). Grant it *Files and media* access.
 
 
 ## 5. Not captured here
