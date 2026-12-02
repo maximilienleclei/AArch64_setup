@@ -333,7 +333,6 @@ mpv shows video through a CRT shader: **Philips 27PS55** by Syboxez, based on CR
 
 ### Syncthing-Fork (two folders)
 
-**Pending**: the TV still has the five RetroArch folders (`consume#play#digital#RetroArch#saves`, `#states`, `#config`, `#shaders`, `#system`) and the desktop's device ID from before its reinstall, so it doesn't sync: its adb doesn't accept the desktop's adb key yet. Once it does, push the `.stignore` below, replace the desktop device (ID `AEPV3AF-KV7AK3H-FOXC4HV-MVUO6SS-TJQRHLR-XG3UGDL-N6UTZ3B-LZJHRA7`), remove the five folders and accept `consume#play#digital#RetroArch` at the path below.
 
 The desktop side is in the `x86-64_setup` repository (`config/syncthing/syncthing_configure.py`; device IDs in its git-ignored `secrets/syncthing_devices.json`). **(Max)** In Syncthing-Fork, add the desktop as a device (or accept it), then accept its two folders with these local paths:
 
