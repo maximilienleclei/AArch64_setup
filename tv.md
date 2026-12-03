@@ -6,7 +6,8 @@ Use it to put the TV back after a factory reset. An agent with adb access to the
 
 Secrets are not in this file (this repository is public):
 - the Proton account password: Max signs in by QR code (section 5);
-- the IP control pre-shared key: Max knows it; written `<PSK>` below.
+- the IP control pre-shared key: Max knows it; written `<PSK>` below;
+- the home Wi-Fi password: in the desktop's NetworkManager connection BELL030 (`nmcli -s -g 802-11-wireless-security.psk connection show BELL030`); written `<Wi-Fi password>` below.
 
 ## 0. Get adb access
 
@@ -210,7 +211,22 @@ Other picture settings: Auto picture mode Off, HDR mode Auto. On this model, whi
 
 Max's earlier Custom settings (before the reset) are kept on the desktop in `/home/max/app/tv/tv_custom_picture_before_reset.json`: brightness 10, contrast 90, gamma 0, local dimming High, peak luminance High, sharpness 60, Reality Creation Auto, smooth gradation Off, Motionflow Off, CineMotion Off, colour temperature Expert 1.
 
-## 5. Network: Proton VPN
+## 5. Network: Wi-Fi and Proton VPN
+
+### Wi-Fi: BELL030's 5 GHz radio only
+
+The router broadcasts BELL030 on 2.4, 5 and 6 GHz under one name. The TV sees the 2.4 and 5 GHz radios only (no 6 GHz), and Android 12 neither prefers a band nor leaves a working connection for a faster one: left free, it settles on 2.4 GHz (130 Mbit/s link, short of a 4K remux's ~90 Mbit/s) and Jellyfin pauses to buffer. The saved network is therefore tied to the router's 5 GHz radio, BSSID `0e:ac:8a:7f:3c:e3` (channel 100, 5500 MHz; link about 780 Mbit/s). The TV doesn't move, so that radio is always in range.
+
+1. From the desktop, which has the password in its NetworkManager connection (`<Wi-Fi password>` below; never typed out):
+   ```
+   adb shell "cmd wifi connect-network BELL030 wpa2 '<Wi-Fi password>' -b 0e:ac:8a:7f:3c:e3 -r none"
+   ```
+   It updates the saved BELL030 entry rather than adding one. `-r none` keeps the TV's own MAC address (`28:2e:89:ef:23:ff`), so it keeps 192.168.2.14. Wi-Fi reconnects, so adb drops for a few seconds: `adb connect 192.168.2.14:5555` again.
+2. Check: `adb shell cmd wifi status` shows `BSSID: 0e:ac:8a:7f:3c:e3` and `Frequency: 5500MHz`; `adb shell dumpsys wifi | grep 'SSID: "BELL030"'` shows the saved entry with `BSSID: 0e:ac:8a:7f:3c:e3`.
+
+If the router is replaced, its radios get new BSSIDs and the TV no longer connects. **(Max)** Forget BELL030 and join it again with the remote (Settings → Network & Internet), then pick the new 5 GHz BSSID from `adb shell cmd wifi list-scan-results` and run step 1 with it.
+
+### Proton VPN
 
 The TV runs the **Proton VPN app** as its **always-on VPN**, with lockdown ("block connections without VPN") **on**. Proton has one app for phones and TVs; on a TV it shows the TV interface.
 
