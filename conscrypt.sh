@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Conscrypt for the apps that talk TLS to the desktop (Clipboard Sync, Pi
 # Remote): their own TLS library, BoringSSL with ML-KEM, instead of Android's,
 # which gets ML-KEM only through Google Play system updates (none here) or
