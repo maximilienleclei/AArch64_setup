@@ -2,8 +2,7 @@
 # Builds clipboardsync.apk without Gradle: aapt2, javac, d8, zipalign, apksigner.
 #   JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35 and
 #   build-tools;35.0.0> ./build.sh
-# The signing key is made on the first build in secrets/ (git-ignored, synced
-# by Proton Drive); keep it, or the next build can't update the installed app.
+# Signed by ../sign.sh (its keys in secrets/: keep them).
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -38,14 +37,7 @@ done
 jar --update --no-manifest --file build/unsigned.apk -C build/native lib
 "$tools/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 
-mkdir -p secrets
-if [ ! -f secrets/release.jks ]; then
-    head -c 24 /dev/urandom | base64 > secrets/password
-    keytool -genkeypair -keystore secrets/release.jks -alias clipboardsync \
-        -keyalg EC -groupname secp256r1 -validity 36500 -dname CN=clipboardsync \
-        -storepass:file secrets/password -keypass:file secrets/password
-fi
-"$tools/apksigner" sign --ks secrets/release.jks \
-    --ks-pass file:secrets/password \
-    --out clipboardsync.apk build/aligned.apk
+# shellcheck source=../sign.sh
+. ../sign.sh
+sign_apk clipboardsync build/aligned.apk clipboardsync.apk
 echo "built $(pwd)/clipboardsync.apk"
