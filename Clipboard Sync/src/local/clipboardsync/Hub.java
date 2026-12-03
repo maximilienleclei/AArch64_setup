@@ -16,6 +16,7 @@ import java.security.KeyFactory;
 import java.security.KeyStore;
 import java.security.MessageDigest;
 import java.security.PrivateKey;
+import java.security.Provider;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
@@ -29,6 +30,7 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
+import org.conscrypt.Conscrypt;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONArray;
@@ -116,6 +118,13 @@ final class Hub {
      * shows this device's certificate (Config.client), without which the hub
      * refuses the connection.
      */
+    /**
+     * The app's own Conscrypt (build.sh bundles it), not Android's: its
+     * BoringSSL has ML-KEM on every Android version, with or without Google
+     * Play system updates.
+     */
+    private static final Provider CONSCRYPT = Conscrypt.newProvider();
+
     private static SSLSocketFactory tls(Config config) throws IOException {
         String pin = config.pin;
         X509TrustManager trust = new X509TrustManager() {
@@ -143,18 +152,24 @@ final class Hub {
         };
         try {
             String[] parts = config.client.split(":");
-            PrivateKey key = KeyFactory.getInstance("EC").generatePrivate(
-                    new PKCS8EncodedKeySpec(Base64.decode(parts[0], Base64.DEFAULT)));
             Certificate certificate = CertificateFactory.getInstance("X.509").generateCertificate(
                     new java.io.ByteArrayInputStream(Base64.decode(parts[1], Base64.DEFAULT)));
+            // The key's type is the certificate's (RSA now, EC before).
+            PrivateKey key = KeyFactory.getInstance(certificate.getPublicKey().getAlgorithm())
+                    .generatePrivate(new PKCS8EncodedKeySpec(Base64.decode(parts[0], Base64.DEFAULT)));
             KeyStore store = KeyStore.getInstance(KeyStore.getDefaultType());
             store.load(null, null);
             store.setKeyEntry("device", key, new char[0], new Certificate[] {certificate});
             KeyManagerFactory keys = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
             keys.init(store, new char[0]);
-            SSLContext tls = SSLContext.getInstance("TLS");
+            SSLContext tls = SSLContext.getInstance("TLS", CONSCRYPT);
             tls.init(keys.getKeyManagers(), new TrustManager[] {trust}, null);
-            return tls.getSocketFactory();
+            SSLSocketFactory factory = tls.getSocketFactory();
+            // The post-quantum hybrid only: the hub always offers it, and
+            // X25519 alone is likely weakened (256-bit curves, the NSA's
+            // post-quantum advisory of December 2026).
+            Conscrypt.setNamedGroups(factory, new String[] {"X25519MLKEM768"});
+            return factory;
         } catch (java.security.GeneralSecurityException | RuntimeException e) {
             throw new IOException("device certificate: " + e, e);
         }
