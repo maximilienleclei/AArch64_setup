@@ -11,6 +11,9 @@ cd "$(dirname "$0")"
 tools="$ANDROID_SDK/build-tools/35.0.0"
 jar="$ANDROID_SDK/platforms/android-35/android.jar"
 export PATH="$JAVA_HOME/bin:$PATH"
+# shellcheck source=../conscrypt.sh
+. ../conscrypt.sh
+conscrypt=$(conscrypt)
 
 rm -rf build
 mkdir -p build/gen build/classes build/dex
@@ -23,10 +26,16 @@ mkdir -p build/gen build/classes build/dex
 
 find src build/gen -name '*.java' > build/sources
 javac -source 8 -target 8 -bootclasspath "$jar:$tools/core-lambda-stubs.jar" -Xlint:-options \
-    -d build/classes @build/sources
+    -classpath "$conscrypt/classes.jar" -d build/classes @build/sources
 "$tools/d8" --release --min-api 29 --lib "$jar" --output build/dex \
-    $(find build/classes -name '*.class')
+    $(find build/classes -name '*.class') "$conscrypt/classes.jar"
 jar --update --no-manifest --file build/unsigned.apk -C build/dex classes.dex
+# Conscrypt's native part, for the 64-bit phones and the 32-bit TV and Quest.
+for abi in arm64-v8a armeabi-v7a; do
+    mkdir -p "build/native/lib/$abi"
+    cp "$conscrypt/jni/$abi/libconscrypt_jni.so" "build/native/lib/$abi/"
+done
+jar --update --no-manifest --file build/unsigned.apk -C build/native lib
 "$tools/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 
 mkdir -p secrets
