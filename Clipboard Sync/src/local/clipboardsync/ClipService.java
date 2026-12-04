@@ -10,7 +10,9 @@ import android.content.IntentFilter;
 import android.graphics.PixelFormat;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
 import android.os.Process;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -43,6 +45,16 @@ public class ClipService extends AccessibilityService {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ClipboardManager.OnPrimaryClipChangedListener listener = () -> { };
     private volatile boolean connected;
+    /** When the screen last came on (elapsedRealtime), or this service started. */
+    private volatile long screenOnAt;
+    private final BroadcastReceiver screenOn = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            screenOnAt = SystemClock.elapsedRealtime();
+        }
+    };
+    /** Owner's watcher says it runs at the latest this long after the screen comes on. */
+    private static final long SCREEN_ON_GRACE_MS = 10_000;
 
     /** The device name of this phone's Owner, whose log watcher notices every profile's copies. */
     static final String OWNER = "phone-0";
@@ -69,6 +81,8 @@ public class ClipService extends AccessibilityService {
             }
         }
         connected = true;
+        screenOnAt = SystemClock.elapsedRealtime();
+        registerReceiver(screenOn, new IntentFilter(Intent.ACTION_SCREEN_ON));
         getSystemService(ClipboardManager.class).addPrimaryClipChangedListener(listener);
         new Thread(this::waitOnHub, "clipboardsync-wait").start();
     }
@@ -91,8 +105,9 @@ public class ClipService extends AccessibilityService {
         boolean start = true;
         while (connected) {
             try {
+                long asked = SystemClock.elapsedRealtime();
                 JSONObject answer = Hub.waitFor(this, Config.lastId(this), start,
-                        userId() == 0 ? null : OWNER, on -> WatcherAlert.show(this, !on));
+                        userId() == 0 ? null : OWNER, on -> watcherState(on, asked));
                 start = false;
                 if (answer == null) {
                     continue;
@@ -110,6 +125,22 @@ public class ClipService extends AccessibilityService {
                 debug("hub: " + e);
                 pause();
             }
+        }
+    }
+
+    /**
+     * Shows or clears the "copies here aren't sent" notification. Off counts
+     * only while the screen is on, and only from a wait asked well after it
+     * came on: in deep sleep Owner's watcher can't say it runs, and the hub,
+     * not hearing from it, says off (and would wake the phone with a
+     * notification at night).
+     */
+    private void watcherState(boolean on, long asked) {
+        if (on) {
+            WatcherAlert.show(this, false);
+        } else if (getSystemService(PowerManager.class).isInteractive()
+                && asked - screenOnAt >= SCREEN_ON_GRACE_MS) {
+            WatcherAlert.show(this, true);
         }
     }
 
@@ -198,6 +229,7 @@ public class ClipService extends AccessibilityService {
     @Override
     public boolean onUnbind(Intent intent) {
         connected = false;
+        unregisterReceiver(screenOn);
         getSystemService(ClipboardManager.class).removePrimaryClipChangedListener(listener);
         return super.onUnbind(intent);
     }

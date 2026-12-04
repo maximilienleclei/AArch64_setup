@@ -18,6 +18,7 @@ public class WatchService extends Service {
     /** How often the hub hears that the watcher runs (its WATCHER_EVERY_S). */
     static final long EVERY_MS = 5 * 60 * 1000;
     private static Thread heartbeat;
+    private static boolean screenReceiver;
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
@@ -35,6 +36,7 @@ public class WatchService extends Service {
         }
         Watcher.start(this);
         startHeartbeat();
+        listenForScreenOn();
         return START_STICKY;
     }
 
@@ -61,6 +63,28 @@ public class WatchService extends Service {
             }
         }, "clipboardsync-heartbeat");
         heartbeat.start();
+    }
+
+    /**
+     * Says it again as soon as the screen comes on: the heartbeat's sleep
+     * doesn't count the phone's deep sleep, so after a night it could be
+     * minutes late, and the profile on screen would show the notification
+     * for nothing. Android sends SCREEN_ON to every running profile.
+     */
+    private synchronized void listenForScreenOn() {
+        if (screenReceiver) {
+            return;
+        }
+        screenReceiver = true;
+        android.content.Context app = getApplicationContext();
+        app.registerReceiver(new android.content.BroadcastReceiver() {
+            @Override
+            public void onReceive(android.content.Context context, Intent intent) {
+                if (Watcher.running()) {
+                    new Thread(() -> Hub.watching(app), "clipboardsync-heartbeat-now").start();
+                }
+            }
+        }, new android.content.IntentFilter(Intent.ACTION_SCREEN_ON));
     }
 
     @Override
