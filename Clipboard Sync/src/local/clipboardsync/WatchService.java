@@ -15,6 +15,9 @@ import android.os.IBinder;
  */
 public class WatchService extends Service {
     private static final String CHANNEL = "watch";
+    /** How often the hub hears that the watcher runs (its WATCHER_EVERY_S). */
+    static final long EVERY_MS = 5 * 60 * 1000;
+    private static Thread heartbeat;
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
@@ -31,7 +34,33 @@ public class WatchService extends Service {
             startForeground(1, notification);
         }
         Watcher.start(this);
+        startHeartbeat();
         return START_STICKY;
+    }
+
+    /**
+     * Tells the hub, while the watcher runs, that it does: the other profiles
+     * show a notification when it stops (a restart of Android kills it, and
+     * only Owner on screen starts it again).
+     */
+    private synchronized void startHeartbeat() {
+        if (heartbeat != null && heartbeat.isAlive()) {
+            return;
+        }
+        android.content.Context app = getApplicationContext();
+        heartbeat = new Thread(() -> {
+            while (true) {
+                if (Watcher.running()) {
+                    Hub.watching(app);
+                }
+                try {
+                    Thread.sleep(EVERY_MS);
+                } catch (InterruptedException e) {
+                    return;
+                }
+            }
+        }, "clipboardsync-heartbeat");
+        heartbeat.start();
     }
 
     @Override

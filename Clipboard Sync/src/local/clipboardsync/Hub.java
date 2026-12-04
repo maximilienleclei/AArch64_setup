@@ -175,13 +175,23 @@ final class Hub {
         }
     }
 
-    /** {"read": true}, a clip's description, or null when nothing came. */
-    static JSONObject waitFor(Context context, long after, boolean start) throws Exception {
+    /**
+     * {"read": true}, a clip's description, or null when nothing came.
+     * watcher: the device whose log watcher notices this profile's copies (null:
+     * this device's own); the hub says whether it runs, to watcherOn.
+     */
+    static JSONObject waitFor(Context context, long after, boolean start, String watcher,
+            Consumer<Boolean> watcherOn) throws Exception {
         String name = Config.load(context).name;
         HttpURLConnection connection = open(context,
-                "/wait/" + name + "?after=" + after + (start ? "&start=1" : ""), 70_000);
+                "/wait/" + name + "?after=" + after + (start ? "&start=1" : "")
+                        + (watcher != null ? "&watcher=" + watcher : ""), 70_000);
         try {
             int code = connection.getResponseCode();
+            String state = connection.getHeaderField("X-Watcher");
+            if (state != null) {
+                watcherOn.accept(state.equals("on"));
+            }
             if (code == 204) {
                 return null;
             }
@@ -230,6 +240,25 @@ final class Hub {
             }
         } catch (IOException e) {
             Log.w(ClipService.TAG, "copied: " + e);
+        }
+    }
+
+    /** The log watcher: still running (every {@link WatchService#EVERY_MS}). */
+    static void watching(Context context) {
+        try {
+            String name = Config.load(context).name;
+            HttpURLConnection connection = open(context, "/watching/" + name, 5000, c -> {
+                c.setDoOutput(true);
+                c.setFixedLengthStreamingMode(0);
+            });
+            try {
+                connection.getOutputStream().close();
+                connection.getResponseCode();
+            } finally {
+                connection.disconnect();
+            }
+        } catch (IOException e) {
+            Log.w(ClipService.TAG, "watching: " + e);
         }
     }
 

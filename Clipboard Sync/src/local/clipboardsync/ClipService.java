@@ -44,6 +44,9 @@ public class ClipService extends AccessibilityService {
     private final ClipboardManager.OnPrimaryClipChangedListener listener = () -> { };
     private volatile boolean connected;
 
+    /** The device name of this phone's Owner, whose log watcher notices every profile's copies. */
+    static final String OWNER = "phone-0";
+
     static int userId() {
         return Process.myUid() / 100000;
     }
@@ -88,7 +91,8 @@ public class ClipService extends AccessibilityService {
         boolean start = true;
         while (connected) {
             try {
-                JSONObject answer = Hub.waitFor(this, Config.lastId(this), start);
+                JSONObject answer = Hub.waitFor(this, Config.lastId(this), start,
+                        userId() == 0 ? null : OWNER, on -> WatcherAlert.show(this, !on));
                 start = false;
                 if (answer == null) {
                     continue;
