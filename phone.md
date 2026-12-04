@@ -4,8 +4,6 @@ Snapshot over adb on 2026-11-23, kept up to date since. GrapheneOS build 2026111
 
 Use it to rebuild the phone after a loss: create the same profiles, then install each profile's apps from the source listed.
 
-**Pending:** install the Clipboard Sync build with the "Copies here aren't sent" notification (*Update* row of the Clipboard Sync table) and grant `POST_NOTIFICATIONS` in profiles 10–33; same update on the S9, S10, tablet and TV.
-
 ## How each profile was built
 
 Every profile is set up the same way, in this order:
