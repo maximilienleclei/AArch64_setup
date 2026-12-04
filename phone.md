@@ -4,8 +4,6 @@ Snapshot over adb on 2026-11-23, kept up to date since. GrapheneOS build 2026111
 
 Use it to rebuild the phone after a loss: create the same profiles, then install each profile's apps from the source listed.
 
-**Pending:** install Clipboard Sync `f6d6e73` (the watcher's check-in on screen-on; *Update* row of the Clipboard Sync table), then Owner + *Allow*. The S9, S10, tablet and TV have it.
-
 ## How each profile was built
 
 Every profile is set up the same way, in this order:
