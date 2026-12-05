@@ -63,20 +63,22 @@ public class ClipService extends AccessibilityService {
         return Process.myUid() / 100000;
     }
 
+    /** Owner: each unlock starts the log watcher again if the log doesn't reach it. */
+    private final BroadcastReceiver unlocked = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            startWatcher();
+        }
+    };
+
     @Override
     protected void onServiceConnected() {
         if (userId() == 0) {
             // Owner: start the log watcher from the front, where the prompt
-            // can be shown, and not over the lock screen, which closes it.
-            if (getSystemService(KeyguardManager.class).isKeyguardLocked()) {
-                registerReceiver(new BroadcastReceiver() {
-                    @Override
-                    public void onReceive(Context context, Intent intent) {
-                        unregisterReceiver(this);
-                        startWatcher();
-                    }
-                }, new IntentFilter(Intent.ACTION_USER_PRESENT));
-            } else {
+            // can be shown, and not over the lock screen, which closes it;
+            // again at each unlock while it has no log access.
+            registerReceiver(unlocked, new IntentFilter(Intent.ACTION_USER_PRESENT));
+            if (!getSystemService(KeyguardManager.class).isKeyguardLocked()) {
                 startWatcher();
             }
         }
@@ -88,7 +90,7 @@ public class ClipService extends AccessibilityService {
     }
 
     private void startWatcher() {
-        if (Watcher.running()) {
+        if (Watcher.reading() || Watcher.proving()) {
             return;
         }
         startActivity(new Intent(this, WatchActivity.class)
@@ -230,6 +232,9 @@ public class ClipService extends AccessibilityService {
     public boolean onUnbind(Intent intent) {
         connected = false;
         unregisterReceiver(screenOn);
+        if (userId() == 0) {
+            unregisterReceiver(unlocked);
+        }
         getSystemService(ClipboardManager.class).removePrimaryClipChangedListener(listener);
         return super.onUnbind(intent);
     }
