@@ -1,0 +1,15 @@
+# Notes for Claude
+
+- **After updating Clipboard Sync** (a new `Clipboard Sync/clipboardsync.apk` installed anywhere), tell Max right away to tap *Allow* on the log-access prompt in the Pixel's Owner profile and on the S9, S10 and tablet: Android 13+ asks again whenever the app restarts, and until then that device's own copies aren't sent. The TV (Android 12) doesn't ask. Update every device, the TV included; the full procedure is the *Update* row of phone.md's Clipboard Sync table.
+- **Ask before switching the Pixel's profile** (`am switch-user`): Max may be using the phone (talking to Claude from profile 19, say), and the switch takes the screen from them and drops adb. Settings, grants, installs and broadcasts to a profile started in the background (`am start-user -w`) don't need a switch.
+- **adb to the Pixel: use port 5555, and find the phone again after every profile switch.** Each profile has its own Wi-Fi MAC address, so the phone's IP changes with the profile on screen, and Wireless debugging (started only from Owner, off after every restart, a new port each time) stops answering. So:
+  1. Once per restart, with Max in Owner and Wireless debugging on: `adb mdns services` (the `_adb-tls-connect` line), `adb connect <IP>:<port>`, then `adb -s <IP>:<port> tcpip 5555`. Port 5555 then stays open in every profile until the next restart.
+  2. Whenever the connection shows `offline`, or before working after a profile switch: find the phone on port 5555 and connect. The Pixel's serial is `39191FDJH003JE`; other devices on the network also listen on 5555 (the TV, the S9, the S10, the tablet), so check it:
+     ```sh
+     for i in $(seq 2 254); do (timeout 1 bash -c "</dev/tcp/192.168.2.$i/5555" 2>/dev/null && echo 192.168.2.$i) & done | sort > /tmp/hosts; wait
+     for h in $(cat /tmp/hosts); do timeout 8 adb connect $h:5555 >/dev/null 2>&1; [ "$(timeout 5 adb -s $h:5555 shell getprop ro.serialno 2>/dev/null)" = 39191FDJH003JE ] && { echo $h:5555; break; }; done
+     ```
+     Use the address it prints with `adb -s`, and `adb disconnect` the old one (it stays listed as `offline`). `adb mdns services` keeps showing an old address for a while: don't trust it after a switch.
+  3. Put a timeout on adb commands (`timeout 20 adb ...`): `adb connect` to an address that changed hangs instead of failing.
+  4. If nothing answers on 5555, ask Max to go to Owner and turn Wireless debugging off and on, then step 1. It happens after a restart, and also without one: the phone sometimes stops listening on both 5555 and Wireless debugging's port while keeping its address (the address answers, the ports are closed), a few minutes after adb was last used.
+- **The docs describe how things are now, not how they got there**: no "removed on <date>", "since <date>", "was X" or "the old address no longer works". The history goes in commit messages. Dates worth keeping: each file's snapshot date (top), a version table's "as of" date, and the date a backup file was made. Something that couldn't be applied to a device (it was off, say) gets a **Pending** note in that device's file, removed once it's done.

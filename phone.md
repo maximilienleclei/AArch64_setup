@@ -20,7 +20,9 @@ Every profile is set up the same way, in this order:
 
 ### Known bug: profiles above ID 32
 
-Profiles with a user ID **above 32** (here: 33) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why an unused profile (33) is kept and emptied instead of deleted, and 18 was reused (as Microsoft) rather than recreated.
+Profiles with a user ID **above 32** (here: 33) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why 33 is kept instead of deleted, and 18 was reused (as Microsoft) rather than recreated.
+
+What breaks: the media database can't create files for user 33. MediaProvider logs `Xattr:user.extdbnextrowid33 not found on external storage: ... ENODATA` and every insert into `/storage/emulated/33` fails with `SQLiteException: Exception thrown by custom scalar function`. So nothing new can be saved to 33's shared storage (Download, pictures, screenshots, files an app saves there). Apps' private data works: installing an app with `pm install-existing`, signing in to Proton VPN, and ConnectLife all work. To get a file into 33, use Clipboard Sync (copy it on the desktop, then pick it in the file picker under *Clipboard Sync*), not the media-index route used elsewhere in this file.
 
 ## Profile permissions and locks
 
@@ -52,7 +54,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 30 | D-BOX | none | – | no | no |
 | 31 | Tencent | none | – | no | **yes** |
 | 32 | Banking | **yes** | 2 | no | no |
-| 33 | 33 | none | – | no | no |
+| 33 | Hisense | none | – | no | no |
 
 Profiles without a screen lock still have their own encryption, but it unlocks without any input when you switch to them. GrapheneOS also blocks the microphone for profiles running in the background (`no_record_audio`); that is automatic, not a setting.
 
@@ -92,7 +94,7 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 | 30 | D-BOX | 11 | orange (`#FA903E`) |
 | 31 | Tencent | 23 | green (`#1EA446`) |
 | 32 | Banking | 7 | yellow (`#FBBC04`) |
-| 33 | 33 | 1 | purple (`#AF5CF7`) |
+| 33 | Hisense | 4 | cyan (`#4ECDE6`) |
 
 ## Home screens
 
@@ -126,17 +128,20 @@ Read over adb: a screenshot plus `uiautomator dump` of the launcher in each prof
 | 30 | D-BOX | row 5: · Claude, Confluence, Jira; row 6: OneNote, Outlook, Teams, Trello |
 | 31 | Tencent | row 3: Boom Beach, Brawl Stars, Clash of Clans, Clash Royale; row 4: Fall Guys, Fortnite, Hay Day, Honor of Kings; row 5: LoR, PUBG MOBILE, Riot Mobile, RL Sideswipe; row 6: Squad Busters, TFT, WeChat, Wild Rift |
 | 32 | Banking | row 6: BMO, PayPal, RBC Mobile, Wise |
-| 33 | 33 | not arranged: row 6: · Gallery, · App Store; dock: Phone, Messaging, Vanadium, Camera (GrapheneOS's defaults) |
+| 33 | Hisense | row 6: · · · ConnectLife |
 
 ## Quick settings
 
-Each profile has its own tiles, read with `adb shell settings --user <N> get secure sysui_qs_tiles` (a profile that isn't running answers too). To set them: `adb shell settings --user <N> put secure sysui_qs_tiles <list>`; a profile that isn't running picks the change up when it next starts.
+Each profile has its own tiles, read with `adb shell settings --user <N> get secure sysui_qs_tiles` (a profile that isn't running answers too). A profile is set up by three things, and the list alone doesn't make it look right; check by looking at the panel (`adb shell cmd statusbar expand-settings`, then a screenshot), not only at the setting:
+
+1. **Which tiles, in order:** with the profile on screen, `adb shell cmd statusbar set-tiles <list>`. `settings put ... sysui_qs_tiles` is not enough: SystemUI puts its own list back while the profile is on screen.
+2. **Size:** all tiles small, in two rows of four. Android saves which tiles are large apart from the list, and a new profile has Internet, Bluetooth and Do Not Disturb (*Modes*) large. With the profile on screen: `adb shell cmd statusbar set-large-tiles` (no argument: none large).
+3. **State**, set per profile by tapping the tiles (read in 12 and 33): Do Not Disturb **on** (by hand, *Priority only*), Camera access and Microphone access **blocked**, Location off.
 
 | Profiles | Tiles, in order (`sysui_qs_tiles`) |
 |---|---|
 | 0 Owner | Internet, Bluetooth, Mobile data, Flashlight, Camera access, Location, Microphone access, QR code scanner (`wifi,bt,cell,flashlight,cameratoggle,location,mictoggle,qr_code_scanner`) |
-| 10 to 32 | Internet, Bluetooth, Do Not Disturb, Flashlight, Camera access, Location, Microphone access, QR code scanner (`wifi,bt,dnd,flashlight,cameratoggle,location,mictoggle,qr_code_scanner`): the Owner's tiles with Do Not Disturb in place of Mobile data |
-| 33 | not arranged: Android's defaults (`wifi,bt,airplane,dnd,flashlight,rotation,alarm,screenrecord,battery,mictoggle,cameratoggle,location,night`) |
+| 10 to 33 | Internet, Bluetooth, Do Not Disturb, Flashlight, Camera access, Location, Microphone access, QR code scanner (`wifi,bt,dnd,flashlight,cameratoggle,location,mictoggle,qr_code_scanner`): the Owner's tiles with Do Not Disturb in place of Mobile data |
 
 ## Auto-rotate
 
@@ -431,7 +436,6 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). Its Obtainium tracks 
 | Chrome | `com.android.chrome` | 156.0.8078.79 | Play Store |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
-| Gboard | `com.google.android.inputmethod.latin` | 18.6.3.1002251336-release-arm64-v8a | Play Store |
 | Gemini | `com.google.android.apps.bard` | 1.0.995038376 | Play Store |
 | Gmail | `com.google.android.gm` | 2026.10.26.1012468012.Release | Play Store |
 | Google app | `com.google.android.googlequicksearchbox` | 17.70.11.ve.arm64 | Play Store |
@@ -445,6 +449,7 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). Its Obtainium tracks 
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
 | Google Sheets | `com.google.android.apps.docs.editors.sheets` | 1.26.441.03.90 | Play Store |
 | Google Slides | `com.google.android.apps.docs.editors.slides` | 1.26.441.02.90 | Play Store |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Google Translate | `com.google.android.apps.translate` | 10.41.74.1009988391.3-release | Play Store |
 | Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 | Waze | `com.waze` | 5.26.5.0 | Play Store |
@@ -548,12 +553,18 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | RBC | `com.rbc.mobile.android` | 4.68.1 | Aurora Store |
 | Wise | `com.transferwise.android` | 9.48.2 | Aurora Store |
 
-### 33 – 33
+### 33 – Hisense
+
+A copy of 12 Hisense, to test the storage bug (*Known bug: profiles above ID 32*): same apps, settings, home screen, tiles, name and colour. Its apps were added with `pm install-existing --user 33` (nothing downloaded), and 12's differing settings were copied (`settings list --user 12 secure` and `system`, compared with 33). Always-on VPN: Proton VPN, with *Block connections without VPN*. HeliBoard's settings can't go through Download here (the bug): send both files with Clipboard Sync instead (copy them on the desktop, `wl-copy --type text/uri-list` with their `file://` URIs), then pick them under *Clipboard Sync* in the file picker.
 
 | App | Package | Version | Source |
 |---|---|---|---|
+| Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
+| ConnectLife (Hisense) | `com.hisense.juconnect.connectlife` | 2.17.1 | Aurora Store |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
 
 ## Apps by source
 
@@ -582,7 +593,7 @@ Each app has **one** updater, in every profile:
 
 ## HeliBoard (settings)
 
-In every profile that has it (all but 17 rednote, 27 Google and 33), the same as the S9, S10 and tablet; everything else at HeliBoard's defaults:
+In every profile that has it (all but 17 rednote), the same as the S9, S10 and tablet; everything else at HeliBoard's defaults:
 
 - Languages: **English (Canada)** and **French (Canada)**.
 - Emoji key on, language switch key on.
@@ -667,7 +678,7 @@ Not sent back: a profile writing a clip it received is a copy too for Android; t
 
 The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipboard_sync_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/config/clipboard_sync/clipboard_sync_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipboard_sync_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clipboard Sync/devices` on the desktop (one name per line, `#` comments allowed; `clipboard_sync_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
 
-What you see: after each copy, Android's "Clipboard Sync pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clipboard Sync update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive). Owner's watcher tells the hub every 5 minutes that it runs, and again as soon as the screen comes on (its 5-minute wait doesn't count deep sleep); once it has been silent for 12.5 minutes, the profile on screen shows the notification **"Copies here aren't sent"** until it runs again: only with the screen on and from a question asked 10 s or more after it came on, so never at night nor for a watcher that just hadn't had the chance to say so after a sleep. That covers a restart of Android itself (system_server crashing, which kills every app without rebooting the phone): the phone may come back in Owner's lock screen and let you switch straight to another profile, and Owner's watcher then starts only the next time Owner is on screen and unlocked.
+What you see: after each copy, Android's "Clipboard Sync pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clipboard Sync update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive). Owner's watcher tells the hub every 5 minutes that it runs, and again as soon as the screen comes on (its 5-minute wait doesn't count deep sleep); it says so only once the log reaches it: when the log reader starts, the watcher reads the clipboard from the background, which makes Android write the same line for Owner ("... for user 0"), and waits up to about a minute for it (that line is not sent as a copy). A reader Android refused stops instead, and the next unlock of Owner starts one again, from the front, with the prompt. That matters because Android refuses, without a prompt, a log reader started in the background, which happens whenever Android brings Clipboard Sync back on its own: low memory, an update, and, some hours after each update, once more when it has finished compiling the app in the background (`dumpsys activity exit-info local.clipboardsync` shows `bg-dexopt-completed`). Once Owner's watcher has been silent for 12.5 minutes, the profile on screen shows the notification **"Copies here aren't sent"** until it runs again: only with the screen on and from a question asked 10 s or more after it came on, so never at night nor for a watcher that just hadn't had the chance to say so after a sleep. That covers a restart of Android itself (system_server crashing, which kills every app without rebooting the phone): the phone may come back in Owner's lock screen and let you switch straight to another profile, and Owner's watcher then starts only the next time Owner is on screen and unlocked.
 
 | | |
 |---|---|
@@ -726,16 +737,18 @@ Checked over adb (system packages only, profile by profile). GrapheneOS ships al
 - Owner: `com.android.privatespace` not installed (Private Space unused).
 
 **Choices to redo:**
-- **HeliBoard in every profile except 17 rednote, 27 Google and 33**, the only keyboard enabled and the default; 17 and 27 use **Gboard**, 33 (unused, see *Known bug: profiles above ID 32*) the AOSP keyboard. For a profile:
+- **HeliBoard in every profile except 17 rednote**, the only keyboard enabled and the default; 17 uses **Gboard** (Gboard keeps a clipboard history and has network access: every copy from any profile reaches it while 17 runs). For a profile:
   ```sh
   adb shell pm install-existing --user <ID> helium314.keyboard
   adb shell settings put --user <ID> secure enabled_input_methods helium314.keyboard/.latin.LatinIME
   adb shell settings put --user <ID> secure default_input_method helium314.keyboard/.latin.LatinIME
   ```
-- AOSP keyboard (`com.android.inputmethod.latin`) **disabled** in every profile except 17 rednote, which has Gboard and keeps it (Android leaves it *disabled until used* there), and 33, where it is the keyboard. Do it after the replacement keyboard is installed and selected:
+- AOSP keyboard (`com.android.inputmethod.latin`) **disabled until used** in every profile (0 and 10–33): hidden, and kept as Android's fallback, which turns it back on by itself if no other keyboard is left (HeliBoard broken or removed). adb can't set it (`pm disable-user` and `pm disable-until-used` are refused: *Shell cannot change component state*); Android sets it each time a profile starts while another keyboard is selected. So after installing and selecting the replacement keyboard, start each profile once (no unlock needed, works on a stopped profile) and check:
   ```sh
-  for u in 0 $(seq 10 16) $(seq 18 32); do adb shell pm disable-user --user $u com.android.inputmethod.latin; done
+  for u in $(seq 10 33); do adb shell "am start-user -w $u; am stop-user -w $u"; done   # not a profile in use or one that should keep running (28, 29)
+  adb shell dumpsys package com.android.inputmethod.latin | grep -oE "User [0-9]+: .* enabled=[0-9]+" | sed -E 's/: .* enabled=/=/'   # 4 everywhere
   ```
+  Enabling it, even for a moment, counts as using it: the state goes back to enabled (0) until the profile starts again.
 - `app.grapheneos.gmscompat.config` **disabled** in 30 D-BOX:
   ```sh
   adb shell pm disable-user --user 30 app.grapheneos.gmscompat.config

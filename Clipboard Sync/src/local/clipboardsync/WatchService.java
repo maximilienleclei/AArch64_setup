@@ -12,6 +12,9 @@ import android.os.IBinder;
  * Owner only. Keeps {@link Watcher} running while another profile is on screen:
  * Android runs accessibility services only in the profile on screen, and froze
  * Owner's Clipboard Sync (and its logcat) as soon as the phone switched away.
+ * It doesn't start the watcher: brought back by Android in the background, it
+ * would get a logcat without log access (Android asks only an app on screen);
+ * WatchActivity starts it, from the front.
  */
 public class WatchService extends Service {
     private static final String CHANNEL = "watch";
@@ -34,16 +37,16 @@ public class WatchService extends Service {
         } else {
             startForeground(1, notification);
         }
-        Watcher.start(this);
         startHeartbeat();
         listenForScreenOn();
         return START_STICKY;
     }
 
     /**
-     * Tells the hub, while the watcher runs, that it does: the other profiles
-     * show a notification when it stops (a restart of Android kills it, and
-     * only Owner on screen starts it again).
+     * Tells the hub, while the watcher runs and the log reaches it, that it
+     * does: the other profiles show a notification when it stops (a restart of
+     * Android kills it, a logcat without log access stops it, and only Owner
+     * unlocked starts it again).
      */
     private synchronized void startHeartbeat() {
         if (heartbeat != null && heartbeat.isAlive()) {
@@ -52,7 +55,7 @@ public class WatchService extends Service {
         android.content.Context app = getApplicationContext();
         heartbeat = new Thread(() -> {
             while (true) {
-                if (Watcher.running()) {
+                if (Watcher.reading()) {
                     Hub.watching(app);
                 }
                 try {
@@ -80,7 +83,7 @@ public class WatchService extends Service {
         app.registerReceiver(new android.content.BroadcastReceiver() {
             @Override
             public void onReceive(android.content.Context context, Intent intent) {
-                if (Watcher.running()) {
+                if (Watcher.reading()) {
                     new Thread(() -> Hub.watching(app), "clipboardsync-heartbeat-now").start();
                 }
             }
