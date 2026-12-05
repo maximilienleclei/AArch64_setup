@@ -20,7 +20,7 @@ Every profile is set up the same way, in this order:
 
 ### Known bug: profiles above ID 32
 
-Profiles with a user ID **above 32** (here: 33) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why 33 is kept instead of deleted, and 18 was reused (as Microsoft) rather than recreated.
+Profiles with a user ID **above 32** (here: 33) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why 33 is kept instead of deleted (it is the Hisense profile: ConnectLife needs no shared storage), and 12 (as Other F2P) and 18 (as Microsoft) were reused rather than recreated.
 
 What breaks: the media database can't create files for user 33. MediaProvider logs `Xattr:user.extdbnextrowid33 not found on external storage: ... ENODATA` and every insert into `/storage/emulated/33` fails with `SQLiteException: Exception thrown by custom scalar function`. So nothing new can be saved to 33's shared storage (Download, pictures, screenshots, files an app saves there). Apps' private data works: installing an app with `pm install-existing`, signing in to Proton VPN, and ConnectLife all work. To get a file into 33, use Clipboard Sync (copy it on the desktop, then pick it in the file picker under *Clipboard Sync*), not the media-index route used elsewhere in this file.
 
@@ -33,7 +33,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 0 | Owner | yes | 2 | always | yes |
 | 10 | Academia | none | – | no | no |
 | 11 | Valve | none | – | no | no |
-| 12 | Hisense | none | – | no | no |
+| 12 | Other F2P | none | – | no | no |
 | 13 | Discord | none | – | no | no |
 | 14 | Communauto | none | – | no | no |
 | 15 | Taxi/Courrier | none | – | no | no |
@@ -73,7 +73,7 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 | 0 | Owner | 2 | red (`#E46962`) |
 | 10 | Academia | 8 | blue (`#4C8DF6`) |
 | 11 | Valve | 7 | purple (`#AF5CF7`) |
-| 12 | Hisense | 4 | cyan (`#4ECDE6`) |
+| 12 | Other F2P | 22 | yellow (`#FBBC04`) |
 | 13 | Discord | 5 | purple (`#AF5CF7`) |
 | 14 | Communauto | 6 | green (`#1EA446`) |
 | 15 | Taxi/Courrier | 12 | yellow (`#FBBC04`) |
@@ -88,7 +88,7 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 | 24 | ByteDance | 5 | cyan (`#4ECDE6`) |
 | 25 | RetroArch | 5 | blue (`#4C8DF6`) |
 | 26 | Reddit | 4 | red (`#E46962`) |
-| 27 | Google | 23 | green (`#1EA446`) |
+| 27 | Google | 29 | green (`#1EA446`) |
 | 28 | Proton | 11 | purple (`#AF5CF7`) |
 | 29 | Meta | 12 | blue (`#4C8DF6`) |
 | 30 | D-BOX | 11 | orange (`#FA903E`) |
@@ -107,7 +107,7 @@ Read over adb: a screenshot plus `uiautomator dump` of the launcher in each prof
 | 0 | Owner | **empty** |
 | 10 | Academia | row 6: Duo Mobile, Nextcloud, Outlook, Slack |
 | 11 | Valve | row 6: · · Steam, Steam Chat |
-| 12 | Hisense | row 6: · · · ConnectLife |
+| 12 | Other F2P | row 2: · 8 Ball Pool, AB Friends, Block Blast!; row 3: Candy Crush Saga, Cut the Rope, Doodle Jump, Free Fire; row 4: Free Fire MAX, Fruit Ninja, Hill Climb Racing, Ludo King; row 5: My Angela, My Tom, My Tom 2, Pou; row 6: Roblox, Subway Surf, TempleRun, TempleRun2 |
 | 13 | Discord | row 6: · · · Discord |
 | 14 | Communauto | row 6: · · · Communauto |
 | 15 | Taxi/Courrier | row 5: · Bolt, DiDi, DoorDash; row 6: Lyft, Skip, Uber, Uber Eats |
@@ -122,7 +122,7 @@ Read over adb: a screenshot plus `uiautomator dump` of the launcher in each prof
 | 24 | ByteDance | row 6: · · Mobile Legends: Bang Bang, TikTok |
 | 25 | RetroArch | row 5: · · RetroArch (AArch64), Syncthing-Fork; row 6 left empty on purpose: the 8BitDo FlipPad covers the bottom row (the one exception to the rule) |
 | 26 | Reddit | row 6: · · · Reddit |
-| 27 | Google | row 2: · · · Calendar; row 3: Chrome, Docs, Drive, Gemini; row 4: Gmail, Google, Google Earth, Maps; row 5: Meet, Play Store, Sheets, Slides; row 6: Translate, Waze, YouTube, YT Music |
+| 27 | Google | row 1: · · Bloons TD 6, Calendar; row 2: Chargemap, Chrome, Docs, Drive; row 3: Gemini, Geometry Dash, Gmail, Google Earth; row 4: Maps, Meet, Minecraft, Mini Metro; row 5: Sheets, Slides, Stardew Valley, Terraria; row 6: Translate, Waze, YouTube, YT Music (no Google app or Play Store) |
 | 28 | Proton | row 5: Lumo, Proton Calendar, Proton Drive, Proton Mail; row 6: Proton Meet, Proton Pass, Proton VPN, Proton Wallet |
 | 29 | Meta | row 5: · Facebook, Instagram, Messenger; row 6: Meta AI, Meta Horizon, Threads, WhatsApp |
 | 30 | D-BOX | row 5: · Claude, Confluence, Jira; row 6: OneNote, Outlook, Teams, Trello |
@@ -136,7 +136,7 @@ Each profile has its own tiles, read with `adb shell settings --user <N> get sec
 
 1. **Which tiles, in order:** with the profile on screen, `adb shell cmd statusbar set-tiles <list>`. `settings put ... sysui_qs_tiles` is not enough: SystemUI puts its own list back while the profile is on screen.
 2. **Size:** all tiles small, in two rows of four. Android saves which tiles are large apart from the list, and a new profile has Internet, Bluetooth and Do Not Disturb (*Modes*) large. With the profile on screen: `adb shell cmd statusbar set-large-tiles` (no argument: none large).
-3. **State**, set per profile by tapping the tiles (read in 12 and 33): Do Not Disturb **on** (by hand, *Priority only*), Camera access and Microphone access **blocked**, Location off.
+3. **State**, set per profile by tapping the tiles (read in 33): Do Not Disturb **on** (by hand, *Priority only*), Camera access and Microphone access **blocked**, Location off.
 
 | Profiles | Tiles, in order (`sysui_qs_tiles`) |
 |---|---|
@@ -158,7 +158,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 ### 10 – Academia
 
@@ -171,7 +171,7 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Nextcloud | `com.nextcloud.client` | 35.0.0 | Aurora Store |
 | Outlook | `com.microsoft.office.outlook` | 5.2638.0 | Aurora Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Slack | `com.Slack` | 26.09.41.0 | Aurora Store |
 
 ### 11 – Valve
@@ -184,20 +184,40 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Steam | `com.valvesoftware.android.steam.community` | 3.10.11 | Aurora Store |
 | Steam Chat | `com.valvesoftware.android.steam.friendsui` | 1.1 | Aurora Store |
 
-### 12 – Hisense
+### 12 – Other F2P
+
+Free-to-play games.
 
 | App | Package | Version | Source |
 |---|---|---|---|
+| 8 Ball Pool | `com.miniclip.eightballpool` | 56.36.2 | Aurora Store |
+| AB Friends (Angry Birds Friends) | `com.rovio.angrybirdsfriends` | 14.9.0 | Aurora Store |
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Block Blast! | `com.block.juggle` | 11.1.3 | Aurora Store |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Candy Crush Saga | `com.king.candycrushsaga` | 1.341.2.1 | Aurora Store |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
-| ConnectLife (Hisense) | `com.hisense.juconnect.connectlife` | 2.17.1 | Aurora Store |
+| Cut the Rope | `com.zeptolab.ctr.ads` | 4.3.0 | Aurora Store |
+| Doodle Jump | `com.lima.doodlejump` | 3.11.40 | Aurora Store |
+| Free Fire | `com.dts.freefireth` | 1.132.1 | Aurora Store |
+| Free Fire MAX | `com.dts.freefiremax` | 2.133.1 | Aurora Store |
+| Fruit Ninja | `com.halfbrick.fruitninjafree` | 3.98.4 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Hill Climb Racing | `com.fingersoft.hillclimb` | 1.74.0 | Aurora Store |
+| Ludo King | `com.ludo.king` | 10.7.0.425 | Aurora Store |
+| My Talking Angela | `com.outfit7.mytalkingangelafree` | 26.6.2.9144 | Aurora Store |
+| My Talking Tom | `com.outfit7.mytalkingtomfree` | 26.5.4.9664 | Aurora Store |
+| My Talking Tom 2 | `com.outfit7.mytalkingtom2` | 26.6.0.30070 | Aurora Store |
+| Pou | `me.pou.app` | 1.4.141 | Aurora Store |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
+| Roblox | `com.roblox.client` | 2.748.1527 | Aurora Store |
+| Subway Surfers | `com.kiloo.subwaysurf` | 3.72.10 | Aurora Store |
+| Temple Run | `com.imangi.templerun` | 1.44.0 | Aurora Store |
+| Temple Run 2 | `com.imangi.templerun2` | 1.138.0 | Aurora Store |
 
 ### 13 – Discord
 
@@ -208,7 +228,7 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 ### 14 – Communauto
 
@@ -221,7 +241,7 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 ### 15 – Taxi/Courrier
 
@@ -237,7 +257,7 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Lyft | `me.lyft.android` | 2026.37.3.1790148538 | Aurora Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | SkipTheDishes | `com.ncconsulting.skipthedishes_android` | 5.50.2 | Aurora Store |
 | Uber | `com.ubercab` | 4.650.10003 | Aurora Store |
 | Uber Eats | `com.ubercab.eats` | 6.342.10001 | Aurora Store |
@@ -252,7 +272,7 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 ### 17 – rednote
 
@@ -263,7 +283,7 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Gboard | `com.google.android.inputmethod.latin` | 18.6.3.1002251336-release-arm64-v8a | Play Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | RedNote (Xiaohongshu) | `com.xingin.xhs` | 9.55.1 | Play Store |
 
 ### 18 – Microsoft
@@ -277,7 +297,7 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Hearthstone | `com.blizzard.wtcg.hearthstone` | 37.0.255790 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | LinkedIn | `com.linkedin.android` | 4.1.1276 | Aurora Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 ### 19 – Anthropic
 
@@ -288,7 +308,7 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 ### 20 – Headscale
 
@@ -351,7 +371,7 @@ ServerAliveInterval 30
 | Jellyfin | `org.jellyfin.mobile` | 2.7.3 | Obtainium |
 | mpv | `is.xyz.mpv` | 2026-09-17 | Obtainium (reinstalled with `adb install --user 21`, `app-default-arm64-v8a-release.apk`) |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 No Tailscale, Acode (profile 20), RetroArch or Syncthing-Fork (profile 25) here. No Artemis anywhere on the phone. Its Obtainium tracks Jellyfin and mpv.
 
@@ -374,7 +394,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Molly (Signal fork) | `im.molly.app` | v8.19.2-4 | Accrescent |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 No Google Play: Molly gets its notifications over its own WebSocket instead of Google's push (FCM), so sandboxed Google Play services and the Play Store aren't installed here. GrapheneOS's GmsCompat apps (`app.grapheneos.gmscompat`, `.config`, `.lib`) stay: they are part of the system and in every profile, Play or not, and do nothing without Play. The profile can't run in the background, so Molly's messages arrive when 22 is opened.
 
@@ -388,7 +408,7 @@ No Google Play: Molly gets its notifications over its own WebSocket instead of G
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
 | Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 ### 24 – ByteDance
 
@@ -399,7 +419,7 @@ No Google Play: Molly gets its notifications over its own WebSocket instead of G
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Mobile Legends | `com.mobile.legends` | 2.2.16.12322 | Aurora Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | TikTok | `com.zhiliaoapp.musically` | 47.1.4 | Aurora Store |
 
 ### 25 – RetroArch
@@ -410,7 +430,7 @@ No Google Play: Molly gets its notifications over its own WebSocket instead of G
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
 | Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
 
@@ -424,7 +444,7 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). Its Obtainium tracks 
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Reddit | `com.reddit.frontpage` | 2026.38.0 | Aurora Store |
 
 ### 27 – Google
@@ -432,29 +452,35 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). Its Obtainium tracks 
 | App | Package | Version | Source |
 |---|---|---|---|
 | Android Auto | `com.google.android.projection.gearhead` | 17.6.663454-release | GrapheneOS App Store |
+| Bloons TD 6 | `com.ninjakiwi.bloonstd6` | 58.1 | Play Store |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Chargemap | `com.chargemap_beta.android` | 4.64.5 | Play Store |
 | Chrome | `com.android.chrome` | 156.0.8078.79 | Play Store |
-| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Gemini | `com.google.android.apps.bard` | 1.0.995038376 | Play Store |
+| Geometry Dash | `com.robtopx.geometryjump` | 2.2.145 | Play Store |
 | Gmail | `com.google.android.gm` | 2026.10.26.1012468012.Release | Play Store |
-| Google app | `com.google.android.googlequicksearchbox` | 17.70.11.ve.arm64 | Play Store |
+| Google app | `com.google.android.googlequicksearchbox` | 17.81.18.ve.arm64 | Play Store |
 | Google Calendar | `com.google.android.calendar` | 2026.42.1-1011997444-release | Play Store |
-| Google Docs | `com.google.android.apps.docs.editors.docs` | 1.26.441.05.90 | Play Store |
-| Google Drive | `com.google.android.apps.docs` | 2.26.437.0.all.alldpi | Play Store |
-| Google Earth | `com.google.earth` | 10.121.84.00 | Play Store |
+| Google Docs | `com.google.android.apps.docs.editors.docs` | 1.26.471.02.90 | Play Store |
+| Google Drive | `com.google.android.apps.docs` | 2.26.457.0.all.alldpi | Play Store |
+| Google Earth | `com.google.earth` | 10.127.83.00 | Play Store |
 | Google Maps | `com.google.android.apps.maps` | 26.45.00.1011720968 | Play Store |
 | Google Meet | `com.google.android.apps.tachyon` | 383.0.1007082291.duo.android_20261026.02_p0 | Play Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
-| Google Sheets | `com.google.android.apps.docs.editors.sheets` | 1.26.441.03.90 | Play Store |
-| Google Slides | `com.google.android.apps.docs.editors.slides` | 1.26.441.02.90 | Play Store |
+| Google Sheets | `com.google.android.apps.docs.editors.sheets` | 1.26.471.02.90 | Play Store |
+| Google Slides | `com.google.android.apps.docs.editors.slides` | 1.26.471.01.90 | Play Store |
+| Google Translate | `com.google.android.apps.translate` | 10.46.73.1030375165.4-release | Play Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Google Translate | `com.google.android.apps.translate` | 10.41.74.1009988391.3-release | Play Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Minecraft | `com.mojang.minecraftpe` | 1.26.66.1 | Play Store |
+| Mini Metro | `nz.co.codepoint.minimetro` | 2.57.2 | Play Store |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
+| Stardew Valley | `com.chucklefish.stardewvalley` | 1.6.15.3 | Play Store |
+| Terraria | `com.and.games505.TerrariaPaid` | 1.4.6.2.1 | Play Store |
 | Waze | `com.waze` | 5.26.5.0 | Play Store |
 | YouTube | `com.google.android.youtube` | 21.44.534 | Play Store |
-| YouTube Music | `com.google.android.apps.youtube.music` | 9.44.52 | Play Store |
+| YouTube Music | `com.google.android.apps.youtube.music` | 9.47.52 | Play Store |
 
 ### 28 – Proton
 
@@ -470,7 +496,7 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). Its Obtainium tracks 
 | Proton Mail | `ch.protonmail.android` | 7.12.4 | Obtainium |
 | Proton Meet | `proton.android.meet` | 1.2.2 | Obtainium |
 | Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Proton Wallet | `me.proton.wallet.android` | 1.3.5 | Obtainium |
 
 ### 29 – Meta
@@ -487,7 +513,7 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). Its Obtainium tracks 
 | Messenger | `com.facebook.orca` | 580.0.0.49.91 | Aurora Store |
 | Meta AI / Meta View | `com.facebook.stella` | 290.1.0.42.163 | Aurora Store |
 | Meta Quest (Horizon) | `com.oculus.twilight` | 391.0.0.20.229 | Aurora Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Threads | `com.instagram.barcelona` | 449.0.0.54.82 | Aurora Store |
 | WhatsApp | `com.whatsapp` | 2.26.37.73 | Aurora Store |
 
@@ -504,7 +530,7 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). Its Obtainium tracks 
 | Jira | `com.atlassian.android.jira.core` | 2026.19.7 | Aurora Store |
 | OneNote | `com.microsoft.office.onenote` | 16.0.20326.20108 | Aurora Store |
 | Outlook | `com.microsoft.office.outlook` | 5.2638.0 | Aurora Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Teams | `com.microsoft.teams` | 1416/1.0.0.2026173602 | Aurora Store |
 | Trello | `com.trello` | 2026.20.3.86722 | Aurora Store |
 
@@ -531,7 +557,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | Honor of Kings | `com.levelinfinite.sgameGlobal` | 12.1.1.9 | Aurora Store |
 | League of Legends (Riot Mobile) | `com.riotgames.mobile.leagueconnect` | 5.8.1 | Aurora Store |
 | Legends of Runeterra | `com.riotgames.legendsofruneterra` | 07.11.015 | Aurora Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | PUBG Mobile | `com.tencent.ig` | 4.7.0 | Aurora Store |
 | Rocket League Sideswipe | `com.Psyonix.RL2D` | 1.12.5 | Epic Games Store |
 | Squad Busters | `com.supercell.squad` | 140415001 | Aurora Store |
@@ -549,13 +575,13 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | PayPal | `com.paypal.android.p2pmobile` | 10.20.1 | Aurora Store |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | RBC | `com.rbc.mobile.android` | 4.68.1 | Aurora Store |
 | Wise | `com.transferwise.android` | 9.48.2 | Aurora Store |
 
 ### 33 – Hisense
 
-A copy of 12 Hisense, to test the storage bug (*Known bug: profiles above ID 32*): same apps, settings, home screen, tiles, name and colour. Its apps were added with `pm install-existing --user 33` (nothing downloaded), and 12's differing settings were copied (`settings list --user 12 secure` and `system`, compared with 33). Always-on VPN: Proton VPN, with *Block connections without VPN*. HeliBoard's settings can't go through Download here (the bug): send both files with Clipboard Sync instead (copy them on the desktop, `wl-copy --type text/uri-list` with their `file://` URIs), then pick them under *Clipboard Sync* in the file picker.
+The phone's Hisense profile (ConnectLife), above ID 32 and so with the storage bug (*Known bug: profiles above ID 32*), which ConnectLife doesn't mind. Its apps were added with `pm install-existing --user 33` (nothing downloaded). Always-on VPN: Proton VPN, with *Block connections without VPN*. HeliBoard's settings can't go through Download here (the bug): send both files with Clipboard Sync instead (copy them on the desktop, `wl-copy --type text/uri-list` with their `file://` URIs), then pick them under *Clipboard Sync* in the file picker.
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -564,16 +590,16 @@ A copy of 12 Hisense, to test the storage bug (*Known bug: profiles above ID 32*
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | ConnectLife (Hisense) | `com.hisense.juconnect.connectlife` | 2.17.1 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Proton VPN | `ch.protonvpn.android` | 5.20.98.0 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 ## Apps by source
 
 - **Accrescent**: Accrescent (app store), Molly (Signal fork)
-- **Aurora Store**: AliExpress, Alipay, BMO, Bolt, Boom Beach, Brawl Stars, Call of Duty: Mobile, Clash of Clans, Clash Royale, Claude, Communauto, Confluence, ConnectLife (Hisense), DiDi, Discord, DoorDash, Duo Mobile, Facebook, Hay Day, Hearthstone, Honor of Kings, Instagram, Jira, League of Legends (Riot Mobile), Legends of Runeterra, LinkedIn, Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, Nextcloud, OneNote, Outlook, PayPal, PUBG Mobile, RBC, Reddit, SkipTheDishes, Slack, Squad Busters, Steam, Steam Chat, Teams, Teamfight Tactics, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wild Rift, Wise
+- **Aurora Store**: 8 Ball Pool, AB Friends (Angry Birds Friends), AliExpress, Alipay, Block Blast!, BMO, Bolt, Boom Beach, Brawl Stars, Call of Duty: Mobile, Candy Crush Saga, Clash of Clans, Clash Royale, Claude, Communauto, Confluence, ConnectLife (Hisense), Cut the Rope, DiDi, Discord, Doodle Jump, DoorDash, Duo Mobile, Facebook, Free Fire, Free Fire MAX, Fruit Ninja, Hay Day, Hearthstone, Hill Climb Racing, Honor of Kings, Instagram, Jira, League of Legends (Riot Mobile), Legends of Runeterra, LinkedIn, Ludo King, Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, My Talking Angela, My Talking Tom, My Talking Tom 2, Nextcloud, OneNote, Outlook, PayPal, Pou, PUBG Mobile, RBC, Reddit, Roblox, SkipTheDishes, Slack, Squad Busters, Steam, Steam Chat, Subway Surfers, Teams, Teamfight Tactics, Temple Run, Temple Run 2, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wild Rift, Wise
 - **Epic Games Store**: Fall Guys, Fortnite, Rocket League Sideswipe
 - **GrapheneOS App Store**: Android Auto, Google Play Store, Google Play services (sandboxed)
 - **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, mpv, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale
-- **Play Store**: Chargemap, Chrome, Gboard, Gemini, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, RedNote (Xiaohongshu), Waze, YouTube, YouTube Music
+- **Play Store**: Bloons TD 6, Chargemap, Chrome, Gboard, Gemini, Geometry Dash, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, Minecraft, Mini Metro, RedNote (Xiaohongshu), Stardew Valley, Terraria, Waze, YouTube, YouTube Music
 - **manual APK**: Aurora Store, Epic Games Store, Obtainium
 - **built here** (`Clipboard Sync/`): Clipboard Sync
 
