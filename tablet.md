@@ -4,6 +4,13 @@ Snapshot over adb on 2026-11-26, kept up to date since. Samsung Galaxy Tab S9+ W
 
 Use it to put the tablet back after a factory reset. Steps that need the screen are marked **(Max)**.
 
+**Pending** (once the desktop is rebuilt with x86-64_setup's PS2 changes; until then nothing to do): PS2 in RetroArch, on the same memory card as the PCs.
+- The content folder then also brings the PlayStation 2 games installed on the desktop's Home (Digital Play Interface), into `20000304 PlayStation 2`; uninstalled there, they leave here too. Check the free space before installing many: the platform is 251 GB in all.
+- **(Max)** RetroArch → Online Updater → Core Downloader → *Sony - PlayStation 2 (ARMSX2)* (`armsx2_libretro_android.so`, the libretro buildbot's nightly).
+- The PS2 BIOS goes in `/storage/emulated/0/RetroArch/system/pcsx2/bios/` (it comes from the desktop through the RetroArch folder once it is in x86-64_setup's `~/consume/play/digital/app/RetroArch/system/pcsx2/bios/`).
+- Memory card: the core keeps every game's saves on `system/pcsx2/memcards/Mcd001.ps2`, the file the PCs' LRPS2 uses, synced both ways. Save states don't carry over between the cores (each core has its own `states/` folder). Let Syncthing finish before starting a PS2 game here: a game saved on two machines before the card synced leaves a conflict copy (`Mcd001.sync-conflict-*.ps2`).
+- Then check that a save made on a PC loads here and the reverse, and add the core to section 4's RetroArch notes.
+
 ## 0. Get adb access
 
 **(Max)** Settings → About tablet → Software information → tap *Build number* 7 times. In Developer options turn on *USB debugging*, plug into the desktop and accept *Allow USB debugging?* with *Always allow* ticked.
