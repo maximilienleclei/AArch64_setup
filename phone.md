@@ -2,6 +2,8 @@
 
 Snapshot over adb on 2026-11-23, kept up to date since. GrapheneOS build 2026111301 (Android 17), security patch 2026-11-01, bootloader re-locked.
 
+**Pending**: put x86-64_setup's `config/app/Syncthing/RetroArch.stignore` in place of this device's RetroArch `.stignore` (the Game Boy presets became each device's own): `adb push <x86-64_setup>/config/app/Syncthing/RetroArch.stignore <its RetroArch folder>/.stignore`.
+
 Use it to rebuild the phone after a loss: create the same profiles, then install each profile's apps from the source listed.
 
 ## How each profile was built
