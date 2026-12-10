@@ -428,7 +428,9 @@ Installed and set up by the steps of `retroarch.md` (Syncthing first, storage ac
 
 Done (2026-12-09): the RetroArch folder's ignore patterns (x86-64_setup's `RetroArch.stignore`, pasted), its storage access, the cores of `retroarch.md`'s table for its platforms, Vulkan, shaders on, no on-screen controls (through the 2048 core, `retroarch.md` §4), the PCs' presets written in (the media index).
 
-**Pending**: measure one game per platform with the frame counter (`retroarch.md` §5) and step down where it misses; then turn the counter off. Install Arcade (MAME/Arcade), delete *Multi (MAME/MESS)* and *2048* (Settings → Core → Manage Cores). The DS games' picture above the FlipPad, which covers the screen from about y = 1540 of 2400 (just under *Modes* in Settings): about 960×1440 to start (`retroarch.md` §6). Azahar and the 3DS: measure it here (Kid Icarus: Uprising), the 3DS plays here only if it holds 60. Profile 25's screen timeout back to 30 s: `adb shell settings put --user 25 system screen_off_timeout 30000`.
+Its presets (measured 2026-12-09 with RetroArch's frame counter, as SurfaceFlinger lists no layer of profile 25's RetroArch): the PCs', every one: the Philips 27PS55 CRT on full crt-guest-advanced (Famicom, Super Famicom, PC Engine CD, PlayStation), `crt/crt-guest-advanced-ntsc` (Mark III, Mega Drive), `handheld/gameboy`, `handheld/authentic_gbc`, x86-64_setup's Game Gear one, `handheld/ags001`: 60 fps each.
+
+**Pending**: measure the arcade (once its core is in) and the DS (melonDS's *Layout* message covered the counter), then turn the counter off. Install Arcade (MAME/Arcade), delete *Multi (MAME/MESS)* and *2048* (Settings → Core → Manage Cores). The DS games' picture above the FlipPad, which covers the screen from about y = 1540 of 2400 (just under *Modes* in Settings): about 960×1440 to start (`retroarch.md` §6). Azahar and the 3DS: measure it here (Kid Icarus: Uprising), the 3DS plays here only if it holds 60. Profile 25's screen timeout back to 30 s: `adb shell settings put --user 25 system screen_off_timeout 30000`.
 
 | App | Package | Version | Source |
 |---|---|---|---|
