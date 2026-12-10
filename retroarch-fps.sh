@@ -18,7 +18,12 @@ package=com.retroarch.aarch64
 activity=$package/com.retroarch.browser.retroactivity.RetroActivityFuture
 layer_pattern="$activity#[0-9]+"
 
-"${adb[@]}" shell "svc power stayon true; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; am force-stop $package; am start -n $activity -e ROM '/storage/emulated/0/consume#play#digital#content/$game' -e LIBRETRO /data/data/$package/cores/${core}_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/$package/files/retroarch.cfg -e QUITFOCUS '' >/dev/null 2>&1" </dev/null
+# A copy of the device's settings whose saves go to a folder of its own, deleted after: a run must
+# never write a save, which Syncthing sends to every device (a blank one would replace real progress)
+config=/storage/emulated/0/Android/data/$package/files/retroarch.cfg
+scratch=/storage/emulated/0/Download/retroarch-fps
+"${adb[@]}" shell "mkdir -p $scratch/saves; grep -v -e '^savefile_directory' -e '^savestate_directory' $config > $scratch/retroarch.cfg; printf 'savefile_directory = \"$scratch/saves\"\nsavestate_directory = \"$scratch/saves\"\n' >> $scratch/retroarch.cfg" </dev/null
+"${adb[@]}" shell "svc power stayon true; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; am force-stop $package; am start -n $activity -e ROM '/storage/emulated/0/consume#play#digital#content/$game' -e LIBRETRO /data/data/$package/cores/${core}_libretro_android.so -e CONFIGFILE $scratch/retroarch.cfg -e QUITFOCUS '' >/dev/null 2>&1" </dev/null
 sleep 30
 "${adb[@]}" shell "dumpsys SurfaceFlinger --latency-clear" >/dev/null </dev/null
 sleep 5
@@ -30,5 +35,5 @@ done | sort -n | tail -1)
 if [ -n "$shot" ]; then
   "${adb[@]}" exec-out screencap -p > "$shot" </dev/null
 fi
-"${adb[@]}" shell "am force-stop $package; svc power stayon false" </dev/null
+"${adb[@]}" shell "am force-stop $package; svc power stayon false; rm -rf $scratch" </dev/null
 echo "$core ${fps:-?} fps ($game)"
