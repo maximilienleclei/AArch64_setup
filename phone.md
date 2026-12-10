@@ -4,6 +4,8 @@ Snapshot over adb on 2026-11-23, kept up to date since. GrapheneOS build 2026111
 
 **Pending**: put x86-64_setup's `config/app/Syncthing/RetroArch.stignore` in profile 25's RetroArch folder (every shader preset became each device's own): adb can't write there, so type its patterns into Syncthing-Fork → the RetroArch folder → Edit Folder → *Ignore Patterns*. Then measure its presets, one game per platform, down the ladders in *Shared RetroArch settings*, and record them here.
 
+**Pending**: no on-screen controls in RetroArch: `input_overlay_enable = "false"` (RetroArch stopped). RetroArch in profile 25: its `retroarch.cfg` out of adb's reach, set in Settings → On-Screen Overlay → *Display Overlay* off. With the 8BitDo FlipPad on, the DS games' picture goes above it, as on the S10 (s10.md, *RetroArch*): a content folder override `config/melonDS DS/20041121 Nintendo DS.cfg` sized for this screen.
+
 Use it to rebuild the phone after a loss: create the same profiles, then install each profile's apps from the source listed.
 
 ## How each profile was built

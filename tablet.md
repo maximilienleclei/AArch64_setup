@@ -4,6 +4,8 @@ Snapshot over adb on 2026-11-26, kept up to date since. Samsung Galaxy Tab S9+ W
 
 **Pending**: put x86-64_setup's `config/app/Syncthing/RetroArch.stignore` in place of this device's RetroArch `.stignore` (every shader preset became each device's own): `adb push <x86-64_setup>/config/app/Syncthing/RetroArch.stignore <its RetroArch folder>/.stignore`. Then measure its presets, one game per platform, down the ladders in *Shared RetroArch settings*, and record them here.
 
+**Pending**: no on-screen controls in RetroArch: `input_overlay_enable = "false"` (RetroArch stopped). With the 8BitDo FlipPad on, the DS games' picture goes above it, as on the S10 (s10.md, *RetroArch*): a content folder override `config/melonDS DS/20041121 Nintendo DS.cfg` sized for this screen.
+
 Use it to put the tablet back after a factory reset. Steps that need the screen are marked **(Max)**.
 
 **Pending** (once the desktop is rebuilt with x86-64_setup's PS2 changes; until then nothing to do): PS2 in RetroArch, on the same memory card as the PCs.
