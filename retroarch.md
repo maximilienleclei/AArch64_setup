@@ -81,26 +81,60 @@ adb writes it on the S9, the S10 and the tablet, not in the Pixel's profile 25 (
 
 Each device keeps its own shader presets (`config/global.slangp`, `config/<Core>/*.slangp`): start from
 the PCs' (x86-64_setup's `config/app/RetroArch/shared/`), measure one game per platform, step down the
-ladders (*Shared RetroArch settings*) where it misses full speed (58.5 fps or more), record them in the
+ladders (*Shared RetroArch settings*) where it misses full speed (no dips, below), record them in the
 device's file, and keep a copy of its files in `retroarch/<device>/config/` (this repository; `retroarch/README.md`). Put a preset in place with `adb push <file> "<RetroArch folder>/config/<Core>/"`; in a
 profile adb can't write, through the media index: `content insert --user 25 --uri
 content://media/external/file --bind _display_name:s:<name> --bind relative_path:s:RetroArch/config/<Core>/`,
 then `adb exec-in "content write --user 25 --uri content://media/external/file/<id>" < <file>` (`<id>` from
 `content query --user 25 --uri content://media/external/file --projection _id --where "_data='<path>'"`).
 
+A game that costs more than its platform's measured one (a Super Famicom game with an extra chip, say)
+gets a game preset of its own, one rung down: `config/<Core>/<the game's file name, without its extension>.slangp` (RetroArch
+loads it for that game, over the core's and `global.slangp`), e.g. `#reference
+"../../shaders/shaders_slang/crt/zfast-crt-curvature.slangp"`. Android's Syncthing writes a `:` of a
+file name as `∶` (U+2236), so the game's file and its preset carry `∶` there
+(`Super Mario RPG∶ Legend of the Seven Stars.slangp`).
+
+Full speed means **no dips**: a game runs at least 25% above its own rate uncapped (75 fps for a 60 Hz
+game, 68 for Midway's 54.7 Hz boards, 51 for Star Wars, which MAME runs at 41.0 Hz), or holds a steady
+60 in the sustained test below. A platform or game that doesn't stays off the device (its include list).
+
 Measuring:
 
 - `./retroarch-fps.sh <adb serial> <core> "<platform folder>/<game>"`: the frame rate from SurfaceFlinger,
   the game started with a copy of the device's settings whose saves go to a folder of its own (deleted
-  after), so a run never writes a save. Works on the S9 and the S10.
-- Where SurfaceFlinger lists no RetroArch layer (the tablet, the TV, the Pixel's profile 25): RetroArch's
-  own counter, Settings → User Interface → On-Screen Notifications → Notification Visibility → *Display
-  Frame-rate* (`fps_show = "true"`), read on a screenshot (top right) 35 s into the game; off again after.
-  Start the game with `am start [--user N] -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture
-  -e ROM <game> -e LIBRETRO /data/user/<N>/com.retroarch.aarch64/cores/<core>_libretro_android.so
-  -e CONFIGFILE <its retroarch.cfg> -e QUITFOCUS ''`: without `CONFIGFILE`, RetroArch starts with its
-  defaults (no shaders, the on-screen controls). Such a run writes saves: run it only once the device's
-  saves are synced (step 1.4).
+  after), so a run never writes a save. Works on the S9 and the S10. Capped at the screen's 60: it only
+  says the game keeps up now, not how much room is left.
+- **Uncapped**, the real rate: a copy of the device's `retroarch.cfg` with `video_vsync = "false"`,
+  `audio_sync = "false"`, `fps_show = "true"` and the saves sent to a scratch folder (as
+  `retroarch-fps.sh` does), the game started with it (`CONFIGFILE`, below); RetroArch's counter
+  (top right, on a screenshot 35 s in) then shows how fast the device can go, above the screen's
+  refresh. Works on the S9, the S10, the tablet and the Pixel; not on the TV, whose Vulkan driver keeps
+  waiting for vsync (stuck at 60).
+- **The TV**: unlimited fast-forward through RetroArch's network commands: `network_cmd_enable = "true"`
+  and `fastforward_ratio = "0.0"` in the copy, then `echo -n FAST_FORWARD | nc -u -w1 127.0.0.1 55355`
+  on the TV, and read the counter. It measures the emulation's spare power, not the shader's: a shader
+  costs the same every frame, and the TV holds every look at 60.
+- **Sustained**, for games whose cost varies (extra chips, 3D, MAME's circuit-drawn machines): the normal
+  capped settings with the counter on, read every 30 s for 5–15 minutes; any reading under about 59 is a
+  dip. An uncapped reading is one moment and can catch a quiet one (Super Mario RPG read 124 on the S9
+  during a black intro screen).
+- On the Pixel, uncapped readings late in a 40-minute run fell below its capped ones (the Tensor heats
+  up and slows down): heavy games are judged there by sustained capped runs.
+- Where SurfaceFlinger lists no RetroArch layer (the tablet, the TV, the Pixel's profile 25), the
+  counter is Settings → User Interface → On-Screen Notifications → Notification Visibility → *Display
+  Frame-rate* (`fps_show = "true"`); off again after. Start the game with `am start [--user N] -n
+  com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture -e ROM <game> -e LIBRETRO
+  /data/user/<N>/com.retroarch.aarch64/cores/<core>_libretro_android.so -e CONFIGFILE <its retroarch.cfg>
+  -e QUITFOCUS ''`: without `CONFIGFILE`, RetroArch starts with its defaults (no shaders, the on-screen
+  controls). A run with the device's own `retroarch.cfg` writes saves: only once the device's saves are
+  synced (step 1.4); a copy with the saves sent to a scratch folder writes none.
+- In the Pixel's profile 25, adb can't write files, but the media index can: `content write --user 25
+  --uri content://media/external/file/<id>` (and `content read`) writes and reads the config copies,
+  the presets and the content folder's `.stignore` (the include list) alike (`<id>`: §5's `content query`).
+
+**Pending**: Killer Instinct (`kinst.zip`) starts nowhere: it needs its hard disk (a CHD), not in the
+library; every device's include list leaves it out until then.
 
 ## 6. The DS on a phone with the FlipPad
 
