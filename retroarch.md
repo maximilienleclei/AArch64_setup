@@ -82,7 +82,7 @@ adb writes it on the S9, the S10 and the tablet, not in the Pixel's profile 25 (
 Each device keeps its own shader presets (`config/global.slangp`, `config/<Core>/*.slangp`): start from
 the PCs' (x86-64_setup's `config/app/RetroArch/shared/`), measure one game per platform, step down the
 ladders (*Shared RetroArch settings*) where it misses full speed (58.5 fps or more), record them in the
-device's file. Put a preset in place with `adb push <file> "<RetroArch folder>/config/<Core>/"`; in a
+device's file, and keep a copy of its files in `retroarch/<device>/config/` (this repository; `retroarch/README.md`). Put a preset in place with `adb push <file> "<RetroArch folder>/config/<Core>/"`; in a
 profile adb can't write, through the media index: `content insert --user 25 --uri
 content://media/external/file --bind _display_name:s:<name> --bind relative_path:s:RetroArch/config/<Core>/`,
 then `adb exec-in "content write --user 25 --uri content://media/external/file/<id>" < <file>` (`<id>` from
