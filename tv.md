@@ -414,6 +414,8 @@ Mappings as of 2026-11-28, saved next to this file as `tv-keymapper.zip` (Key Ma
 
 ### RetroArch
 
+The TV's is the 32-bit `com.retroarch`; `retroarch.md` gives the steps every device's RetroArch goes through, this device's are below.
+
 Its own presets (measured 2026-12-09), the PCs' but one. SurfaceFlinger gives no frame times here, so `retroarch-fps.sh` doesn't work: with RetroArch stopped, set `fps_show = "true"` in its `retroarch.cfg` (`sed -i` over adb), start the game (the `am start` below), wait 35 s, `adb exec-out screencap -p` and read *FPS* in the top right corner (58.5 or more is full speed); set it back to `"false"` after.
 
 | Platform | Preset | fps |

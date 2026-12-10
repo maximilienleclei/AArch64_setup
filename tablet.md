@@ -2,12 +2,6 @@
 
 Snapshot over adb on 2026-11-26, kept up to date since. Samsung Galaxy Tab S9+ Wi-Fi (SM-X810, `gts9pwifi`, region EUX) on **stock One UI 8.5** (Android 16, build `X810XXS6EZI2`), security patch 2026-09-05. Bootloader locked, verified boot green, Knox intact (warranty bit 0). Single user, no root. Google is removed entirely (Play Store, Play services, Google apps; see section 2). 64-bit ARM (`arm64-v8a`).
 
-**Pending**: put x86-64_setup's `config/app/Syncthing/RetroArch.stignore` in place of this device's RetroArch `.stignore` (every shader preset became each device's own): `adb push <x86-64_setup>/config/app/Syncthing/RetroArch.stignore <its RetroArch folder>/.stignore`. Then measure its presets, one game per platform, down the ladders in *Shared RetroArch settings*, and record them here.
-
-**Pending**: no on-screen controls in RetroArch: `input_overlay_enable = "false"` (RetroArch stopped).
-
-**Pending**: no DS here (its games are played on the Steam Deck and the phones): take `!/20041121 Nintendo DS` off the content folder's include list (*Which games come here*), delete the folder's DS games and the melonDS DS core.
-
 Use it to put the tablet back after a factory reset. Steps that need the screen are marked **(Max)**.
 
 **Pending** (once the desktop is rebuilt with x86-64_setup's PS2 changes; until then nothing to do): PS2 in RetroArch, on the same memory card as the PCs.
@@ -243,7 +237,6 @@ The desktop side is in the `x86-64_setup` repository (`config/app/Syncthing/sync
 
 **Changing a folder's ID** (when the desktop's path moves): over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`; the API key from `config.xml` with `adb root` where there is root, otherwise from an *Export Configuration* deleted right after reading it), re-add the folder's whole configuration (path, type, Trash Can versioning) under the new ID and label, then remove the old one; the files, `.stignore` files and `.stfolder` markers stay where they are. Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs: restart it afterwards (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those on the desktop (they hold only a `DO_NOT_DELETE` note).
 
-
 **Which games come here**: the desktop sends every game it keeps of the library; the content folder's device-local ignore file, `/storage/emulated/0/consume#play#digital#content/.stignore` (Syncthing doesn't sync it), is an include list of the platforms this device plays at full speed, by their folder names (`!/19711101 Arcade` and so on, then `*`): Arcade, Family Computer, Sega Mark III, Mega Drive, Game Boy, Sega Game Gear, Super Famicom, PC Engine Super CD-ROM², PlayStation, Game Boy Color, Game Boy Advance, Nintendo DS, PlayStation 2 (every platform the desktop sends, PS2 included). A platform added means a line added here, before its games are kept on the desktop.
 
 **Shared RetroArch settings**: the `config` folder is RetroArch's config directory (core options `<Core>/<Core>.opt`, core and game overrides, controller remaps, each platform's shader preset), the same on every device: what was chosen for each platform (native resolution, the shader presets, the no-save-states overrides) is x86-64_setup's `config/app/RetroArch/shared/`, which the desktop writes into this folder at each login. The shader presets (`global.slangp`, the CRT one every home console and arcade uses, and each platform's `<Core>/*.slangp`) are each device's own and not synced (x86-64_setup's `RetroArch.stignore`): the GPUs differ, so each device keeps, platform by platform, the best preset it holds full speed with, measured on it (one game per platform, 58.5 fps or more), and a platform that misses full speed even without a shader doesn't come to it. The ladders, best first: CRT, the Philips 27PS55 settings (`warpX = "0.030000"`, `warpY = "0.040000"`: the curved tube, kept on every rung) on crt-guest-advanced, then its fast and fastest versions, then `crt/zfast-crt-curvature`; Mark III and Mega Drive, `crt/crt-guest-advanced-ntsc` (composite), then the device's CRT one (`#reference "../global.slangp"`); Game Boy `handheld/gameboy` then `handheld/zfast-lcd`; Game Boy Color `handheld/authentic_gbc` then `authentic_gbc_fast`; Game Gear x86-64_setup's (its LCD's slow response and grid) then `handheld/zfast-lcd`. The PCs' are x86-64_setup's `config/app/RetroArch/shared/`; a new device starts from them and steps down where it misses. To measure: `./retroarch-fps.sh <adb serial> <core> "<platform folder>/<game>"` (this repository) starts the game with the presets in place and prints its frame rate from SurfaceFlinger; change a preset over adb (`adb push` into `config/`), measure again. On the TV, RetroArch's own counter instead (tv.md, *RetroArch*). `shaders` holds libretro's slang shaders (from `https://buildbot.libretro.com/assets/frontend/shaders_slang.zip`, unzipped into `shaders/shaders_slang`), which the presets load by a relative path (`../shaders/shaders_slang/...`), so one file works on every device; `system` is the BIOS directory. The main settings file (`retroarch.cfg`: drivers, menu, paths) stays per device. **No save states**: every game is played with its own saves (save points, battery saves, passwords, memory cards). Every core's override, `config/<Core>/<Core>.cfg`, is x86-64_setup's `config/app/RetroArch/no-save-states.cfg`: none is made or loaded, by hand or on its own, rewind is off, and their buttons and menu entries are gone. A core used for the first time gets its copy too (the folder is the core's name, as in `saves/`). This device's `retroarch.cfg` has the same settings (written over adb), so a core without its override has none either.
@@ -258,8 +251,22 @@ In Syncthing-Fork → Settings → Behaviour, turn **Autostart** on so it starts
 
 ### RetroArch
 
+Installed and set up by the steps of `retroarch.md` (Syncthing first, storage access, cores, settings, presets); what this device chose is below.
+
 Its folder is `/storage/emulated/0/RetroArch`. Saves, config, shaders and BIOS come back through Syncthing; playlists do not (they name this device's cores). In `/sdcard/Android/data/com.retroarch.aarch64/files/retroarch.cfg` (RetroArch stopped, `am force-stop com.retroarch.aarch64`, since it rewrites the file on exit): `video_shader_dir = "/storage/emulated/0/RetroArch/shaders"` and `video_shader_enable = "true"`, so the shared CRT preset loads for every game. Video driver **Vulkan** (`video_driver = "vulkan"`, not `gl`, which can't run slang shaders). Grant it *Files and media* access.
 
+Its own presets (measured 2026-12-09 with RetroArch's frame counter: SurfaceFlinger lists no RetroArch layer here): the PCs', every one; the screen runs at 120 Hz in the menu, the games at their own rate.
+
+| Platform | Preset | fps |
+|---|---|---|
+| Arcade, Famicom, Super Famicom, PC Engine CD, PlayStation | `global.slangp`: the Philips 27PS55 CRT, full crt-guest-advanced | 60 |
+| Mark III, Mega Drive | `crt/crt-guest-advanced-ntsc` | 60 |
+| Game Boy, Game Boy Color, Game Gear, Game Boy Advance | `handheld/gameboy`, `handheld/authentic_gbc`, x86-64_setup's Game Gear one, `handheld/ags001` | 60 |
+| 3DS | `handheld/3ds-lcd-grid-v2` (Azahar, Kid Icarus: Uprising) | 60 |
+
+Cores: those of `retroarch.md`'s table for its platforms, Azahar included (the 3DS plays here), and no other. `retroarch.cfg` (adb writes it, RetroArch stopped): `video_driver = "vulkan"`, `video_shader_enable = "true"`, `input_overlay_enable = "false"`.
+
+**Pending**: the DS games come back (the include list names the DS again: Syncthing-Fork → Rescan All, then the folder downloads them); measure one, as above. Delete the *Multi (MAME/MESS)* core (Settings → Core → Manage Cores): installed by mistake, the arcade's core is Arcade (MAME/Arcade).
 
 ## 5. Not captured here
 
