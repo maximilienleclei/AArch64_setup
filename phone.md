@@ -2,10 +2,6 @@
 
 Snapshot over adb on 2026-11-23, kept up to date since. GrapheneOS build 2026111301 (Android 17), security patch 2026-11-01, bootloader re-locked.
 
-**Pending**: put x86-64_setup's `config/app/Syncthing/RetroArch.stignore` in profile 25's RetroArch folder (every shader preset became each device's own): adb can't write there, so type its patterns into Syncthing-Fork → the RetroArch folder → Edit Folder → *Ignore Patterns*. Then measure its presets, one game per platform, down the ladders in *Shared RetroArch settings*, and record them here.
-
-**Pending**: no on-screen controls in RetroArch: `input_overlay_enable = "false"` (RetroArch stopped). RetroArch in profile 25: its `retroarch.cfg` out of adb's reach, set in Settings → On-Screen Overlay → *Display Overlay* off. With the 8BitDo FlipPad on, the DS games' picture goes above it, as on the S10 (s10.md, *RetroArch*): a content folder override `config/melonDS DS/20041121 Nintendo DS.cfg` sized for this screen.
-
 Use it to rebuild the phone after a loss: create the same profiles, then install each profile's apps from the source listed.
 
 ## How each profile was built
@@ -428,6 +424,12 @@ No Google Play: Molly gets its notifications over its own WebSocket instead of G
 
 ### 25 – RetroArch
 
+Installed and set up by the steps of `retroarch.md` (Syncthing first, storage access, cores, settings, presets); what this device chose is below.
+
+Done (2026-12-09): the RetroArch folder's ignore patterns (x86-64_setup's `RetroArch.stignore`, pasted), its storage access, the cores of `retroarch.md`'s table for its platforms, Vulkan, shaders on, no on-screen controls (through the 2048 core, `retroarch.md` §4), the PCs' presets written in (the media index).
+
+**Pending**: measure one game per platform with the frame counter (`retroarch.md` §5) and step down where it misses; then turn the counter off. Install Arcade (MAME/Arcade), delete *Multi (MAME/MESS)* and *2048* (Settings → Core → Manage Cores). The DS games' picture above the FlipPad, which covers the screen from about y = 1540 of 2400 (just under *Modes* in Settings): about 960×1440 to start (`retroarch.md` §6). Azahar and the 3DS: measure it here (Kid Icarus: Uprising), the 3DS plays here only if it holds 60. Profile 25's screen timeout back to 30 s: `adb shell settings put --user 25 system screen_off_timeout 30000`.
+
 | App | Package | Version | Source |
 |---|---|---|---|
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
@@ -667,7 +669,6 @@ In profile 25. The desktop side is in the `x86-64_setup` repository (`config/app
 `/storage/emulated/25/RetroArch/.stignore` (device-local: Syncthing doesn't sync it) is x86-64_setup's `config/app/Syncthing/RetroArch.stignore`, the same on every device: it leaves out what each device has of its own (`playlists`, which name its cores; `logs`, `temp`, `downloads`, `thumbnails`, `screenshots`), the `.nomedia` files, Proton Drive's downloads in progress on the desktop, and any `.stignore`, `.stfolder` or `.stversions` below the top. Put it there before accepting the folder, so that its first scan already leaves those out: adb can't write into profile 25's storage, so accept it with *Pause Folder* on, type the file's patterns (its lines other than the `//` comments) into Edit Folder → *Ignore Patterns*, then unpause it.
 
 **Changing a folder's ID** (when the desktop's path moves): over Syncthing-Fork's REST API (adb forward to its `127.0.0.1:8384`; the API key from `config.xml` with `adb root` where there is root, otherwise from an *Export Configuration* deleted right after reading it), re-add the folder's whole configuration (path, type, Trash Can versioning) under the new ID and label, then remove the old one; the files, `.stignore` files and `.stfolder` markers stay where they are. Syncthing-Fork keeps its own copy of the configuration and can write it back over changes made through the API while it runs: restart it afterwards (`am force-stop com.github.catfriend1.syncthingfork`, then open it), or stop it first and edit `config.xml` (root). Removing a folder renames its `.stfolder` marker to `.stfolder.removed-<date>`, which then syncs to every device as an ordinary folder: delete those on the desktop (they hold only a `DO_NOT_DELETE` note).
-
 
 **Which games come here**: the desktop sends every game it keeps of the library; the content folder's device-local ignore file, `/storage/emulated/25/consume#play#digital#content/.stignore` (Syncthing doesn't sync it), is an include list of the platforms this device plays at full speed, by their folder names (`!/19711101 Arcade` and so on, then `*`): Arcade, Family Computer, Sega Mark III, Mega Drive, Game Boy, Sega Game Gear, Super Famicom, PC Engine Super CD-ROM², PlayStation, Game Boy Color, Game Boy Advance, Nintendo DS (not PS2 (the Pixel's Mali GPU does badly with it)). A platform added means a line added here, before its games are kept on the desktop. Set in Syncthing-Fork (the folder → Ignore Patterns, pasted through Clipboard Sync): adb can't reach profile 25's storage.
 
