@@ -336,3 +336,7 @@ Include list: `!/19960623 Nintendo 64`.
 **PlayStation 2 (2026-12-10)**: ARMSX2 with the full Philips CRT. Shadow of the Colossus (its opening ride, the PAL
 version at 50 Hz) and Burnout 3 (attract video and title) play at normal speed, the music clean. The counter isn't the
 game's rate with this core: it reads 95–114 throughout, so the sound and the game's own speed judge it.
+
+**GameCube (2026-12-11)**: Dolphin with the fastest Philips CRT (`config/dolphin-emu/dolphin-emu.slangp` →
+`config/global-fastest.slangp`). F-Zero GX's title fly-through holds 60.0–60.3 with it; with the full Philips CRT it read
+39.4–55.5. Include list: `!/20010914 Nintendo GameCube`; not the Wii (left out by choice).
