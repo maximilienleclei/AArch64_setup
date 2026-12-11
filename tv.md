@@ -462,3 +462,9 @@ No KDE Connect: Clipboard Sync (above) replaces its clipboard sharing.
 **PC Engine CD (2026-12-10)**: Dracula X runs at 60.3–60.5 with the full Philips CRT (Beetle PCE Fast). A CD game starts on the System Card's screen: Start when it shows *PUSH RUN BUTTON*, about a minute in. Its track names are mapped in its `.cue` by the desktop's Syncthing view (x86-64_setup's `colon_view.py`): before that, the System Card found no game on the disc and opened its CD player.
 
 **PlayStation (2026-12-10)**: SwanStation, with `crt/zfast-crt-curvature` (`config/SwanStation/SwanStation.slangp`): R4's intro movie 60.3 for 2 min; with the full Philips CRT it halved to 29. Beetle PSX, the core once tried, was too heavy for its four 1.8 GHz cores.
+
+**Nintendo 64 (2026-12-10)**: Mupen64Plus-Next (GLES3 build) in RetroArch's OpenGL driver, with the lightest CRT
+look's GLSL version (`zfast_crt_geo`, `retroarch/shaders_glsl/`; this device's `config/Mupen64Plus-Next/19960623
+Nintendo 64.cfg` and `.glslp`). Donkey Kong 64 holds its own 30, the sound right; with the Philips look's GLSL
+version, 15. Super Smash Bros., the library's one 60 fps N64 game, is choppy (58.7–60.0): the include list leaves it
+out (`/19960623 Nintendo 64/Super Smash Bros.*`, above `!/19960623 Nintendo 64`).

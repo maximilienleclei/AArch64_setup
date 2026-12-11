@@ -2,7 +2,7 @@
 
 The files each device keeps of its own in RetroArch's `config` folder (Syncthing leaves them out:
 x86-64_setup's `RetroArch.stignore`), laid out as that folder: the shader presets (`global.slangp`,
-`<Core>/*.slangp`, and a game's own preset where one game needs a lighter look than its platform: the S9's and the S10's `Snes9x/Super Mario RPG∶ Legend of the Seven Stars.slangp` and `Snes9x/Super Mario World 2∶ Yoshi's Island.slangp`, `crt/zfast-crt-curvature`) and the DS games' picture (`melonDS DS/20041121 Nintendo DS.cfg`). Why each preset
+`<Core>/*.slangp`, and a game's own preset where one game needs a lighter look than its platform: the S9's and the S10's `Snes9x/Super Mario RPG∶ Legend of the Seven Stars.slangp` and `Snes9x/Super Mario World 2∶ Yoshi's Island.slangp`, `crt/zfast-crt-curvature`) and the DS games' picture (`melonDS DS/20041121 Nintendo DS.cfg`). The tablet and the TV also keep the N64's OpenGL files (`Mupen64Plus-Next/19960623 Nintendo 64.cfg` and `.glslp`; `shaders_glsl/README.md`). Why each preset
 was chosen, with its measurements, is in the device's file (*RetroArch*); how presets are chosen, in
 `../retroarch.md` §5.
 
