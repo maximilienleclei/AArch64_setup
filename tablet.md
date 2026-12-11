@@ -264,11 +264,11 @@ Its own presets (measured 2026-12-09 with RetroArch's frame counter: SurfaceFlin
 | Game Boy, Game Boy Color, Game Gear, Game Boy Advance | `handheld/gameboy`, `handheld/authentic_gbc`, x86-64_setup's Game Gear one, `handheld/ags001` | 60 |
 | 3DS | `handheld/3ds-lcd-grid-v2` (Azahar, Kid Icarus: Uprising) | 60 |
 
-Measured 2026-12-10 (`retroarch.md` §5), every platform passes. Uncapped, the real rate (full speed with no dips: 25% above the game's own rate, 75 fps for a 60 Hz game): the arcade 115–207 (Soul Calibur 94.9, Ninja Gaiden 96.2), Game Boy Color 88.8, the 3DS's 2D games 386–455. Sustained (capped, read every 30 s): Pokémon Sun and Monster Hunter 4 Ultimate 60.0–60.2 for 15 min each; the heavy arcade boards, 5 min each: Virtua Fighter, Daytona USA and Ridge Racer a steady 60 (they come here, not to the phones), Pong dips to 51 and Breakout to 51–62 (left out, *Which games come here*). The frame counter is off again (`fps_show = "false"`).
+Measured 2026-12-10 (`retroarch.md` §5), every platform passes. Uncapped, the real rate (full speed with no dips: 25% above the game's own rate, 75 fps for a 60 Hz game): the arcade 115–207 (Soul Calibur 94.9, Ninja Gaiden 96.2), Game Boy Color 88.8, the 3DS's 2D games 386–455. Sustained (capped, read every 30 s): Pokémon Sun and Monster Hunter 4 Ultimate 60.0–60.2 for 15 min each; the heavy arcade boards, 5 min each: Virtua Fighter, Daytona USA and Ridge Racer a steady 60 (they come here, not to the phones), Pong dips to 51 and Breakout to 51–62 (left out, *Which games come here*). The DS isn't measured: it holds the heavier 3DS at 60, and the S10's much weaker Exynos holds Mario Kart DS with the DS colours (59.5–59.9). The frame counter is off again (`fps_show = "false"`).
 
 Cores: those of `retroarch.md`'s table for its platforms, Azahar included (the 3DS plays here), and no other. `retroarch.cfg` (adb writes it, RetroArch stopped): `video_driver = "vulkan"`, `video_shader_enable = "true"`, `input_overlay_enable = "false"`.
 
-**Pending**: the DS games come back (the include list names the DS again: Syncthing-Fork → Rescan All, then the folder downloads them); measure one, as above. Delete the *Multi (MAME/MESS)* core (Settings → Core → Manage Cores): installed by mistake, the arcade's core is Arcade (MAME/Arcade).
+**Pending**: the DS games come back (the include list names the DS again: Syncthing-Fork → Rescan All, then the folder downloads them). Delete the *Multi (MAME/MESS)* core (Settings → Core → Manage Cores): installed by mistake, the arcade's core is Arcade (MAME/Arcade).
 
 ## 5. Not captured here
 
