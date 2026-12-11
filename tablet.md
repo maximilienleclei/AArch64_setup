@@ -333,6 +333,8 @@ hangs on the splash screen (RetroArch's switch to OpenGL), and its Vulkan render
 12–25 fps. The counter shows the game's own rate (30 for Donkey Kong 64, 20 for Zelda): a 60 fps game measures.
 Include list: `!/19960623 Nintendo 64`.
 
+**Dreamcast (2026-12-11)**: Flycast with the full Philips CRT (the shared preset). Skies of Arcadia holds its own 30. Include list: `!/19981127 Sega Dreamcast`.
+
 **PlayStation 2 (2026-12-10)**: ARMSX2 with the full Philips CRT. Shadow of the Colossus (its opening ride, the PAL
 version at 50 Hz) and Burnout 3 (attract video and title) play at normal speed, the music clean. The counter isn't the
 game's rate with this core: it reads 95–114 throughout, so the sound and the game's own speed judge it.
