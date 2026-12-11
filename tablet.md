@@ -325,3 +325,10 @@ adb shell settings put secure enabled_accessibility_services local.clipboardsync
 adb shell settings put secure accessibility_enabled 1
 ```
 Only adb can send the configuration (the receiver requires `DUMP`). Run the certificate script on the desktop with your own `$HOME`: it adds the name to the devices file there. **After each restart and each Clipboard Sync update, tap *Allow one-time access*** on the log-access prompt (this device's own copies are noticed through the log). Copy a file from an app: Share → *Copy everywhere*; attach a copied one: the file picker's **Clipboard Sync**.
+
+**Nintendo 64 (2026-12-10)**: Mupen64Plus-Next (GLES3 build) in RetroArch's OpenGL driver, with the Philips look's
+GLSL version (`retroarch/shaders_glsl/`; this device's `config/Mupen64Plus-Next/19960623 Nintendo 64.cfg` and
+`.glslp`). Donkey Kong 64 holds its own 30; Super Smash Bros., a 60 fps game, 60.2–60.3. Started in Vulkan the core
+hangs on the splash screen (RetroArch's switch to OpenGL), and its Vulkan renderer (ParaLLEl-RDP) reaches only
+12–25 fps. The counter shows the game's own rate (30 for Donkey Kong 64, 20 for Zelda): a 60 fps game measures.
+Include list: `!/19960623 Nintendo 64`.
