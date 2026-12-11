@@ -1,2 +1,3 @@
-# The DS colours; its screens were sharp
-#reference "../../shaders/shaders_slang/handheld/color-mod/nds-color.slangp"
+# The S9's own (not synced): the plain picture. With the DS colours (handheld/color-mod/nds-color)
+# Mario Kart DS dips to 56.7 in a 5-minute test here; without them it holds 59.2-59.9
+#reference "../../shaders/shaders_slang/stock.slangp"
