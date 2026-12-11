@@ -98,6 +98,8 @@ file name as `∶` (U+2236), so the game's file and its preset carry `∶` there
 Full speed means **no dips**: a game runs at least 25% above its own rate uncapped (75 fps for a 60 Hz
 game, 68 for Midway's 54.7 Hz boards, 51 for Star Wars, which MAME runs at 41.0 Hz), or holds a steady
 60 in the sustained test below. A platform or game that doesn't stays off the device (its include list).
+`crt/zfast-crt-curvature`, the last rung of the CRT ladder, only on the phones' small screens (the S9, the S10):
+on the TV a platform whose better CRT looks don't hold stays off it rather than taking zfast (2026-12-10).
 On the S9 and the S10 the uncapped rate doesn't vouch for a **look**: capped, their GPU stays at a low
 clock (the S9's Mali, s9.md), so a shader that runs far above 75 uncapped can miss 60 at the game's own
 speed (Sonic with the fastest Philips CRT: 103–121 uncapped, 48 capped, 2026-12-10). There a platform's
