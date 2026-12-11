@@ -269,7 +269,7 @@ Measured 2026-12-10 (`retroarch.md` §5), every platform passes. Uncapped, the r
 
 Cores: those of `retroarch.md`'s table for its platforms, Azahar included (the 3DS plays here), and no other. `retroarch.cfg` (adb writes it, RetroArch stopped): `video_driver = "vulkan"`, `video_shader_enable = "true"`, `input_overlay_enable = "false"`.
 
-**Pending**: delete the *Multi (MAME/MESS)* core (Settings → Core → Manage Cores): installed by mistake, the arcade's core is Arcade (MAME/Arcade).
+The *Multi (MAME/MESS)* core, installed by mistake, is gone (checked 2026-12-11): the arcade's core is Arcade (MAME/Arcade).
 
 ### Eden (Switch)
 
