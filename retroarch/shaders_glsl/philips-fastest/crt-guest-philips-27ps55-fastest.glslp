@@ -1,0 +1,102 @@
+# Philips 27PS55 settings on crt-guest-advanced-fastest, GLSL port for
+# RetroArch's "gl" video driver (OpenGL / OpenGL ES 3): the lighter
+# alternative to ../philips/crt-guest-philips-27ps55.glslp (crt-guest-advanced-hd).
+# Source: shaders_slang/crt/crt-guest-advanced-fastest.slangp with the
+# parameter values of the S9's global.slangp (Philips 27PS55 by Syboxez,
+# warpX 0.03, warpY 0.04, csize 0.03).
+# Converted by text with tools/convert_fastest.py (from the hd port's convert.py).
+# Android: 8-bit framebuffers (float_framebuffer = "false"): RetroArch's GL
+# driver on the tablet (Adreno 740) failed to create its float ones.
+# Differences from the slang preset:
+# - Feedback: the GL driver has one feedback pass. The last pass's own
+#   (slang Pass2Feedback) is it: feedback_pass = 4, read as FeedbackTexture.
+#   The first pass's (PerfPassFeedback, whose rgb is the previous core frame)
+#   is read as PrevTexture, the previous core frame.
+# - The last pass has no alias (slang: Pass2, a name RetroArch's GLSL backend
+#   already gives the second pass's output; only its feedback used it).
+#   Its scale_type makes the GL driver draw it into a framebuffer (needed for
+#   its feedback), then copy that to the screen.
+# - pre-shaders: fix_lut's inputs are kept >= 0.0001 (from the mpv GLES port:
+#   no zero vector into normalize()).
+# - Texture coordinates: the GL driver's textures are larger than the image
+#   they hold; each pass works in 0..1 image coordinates as in slang and
+#   scales them by InputSize/TextureSize when sampling.
+# - AS, CP, iscans, m_glow, glow, tds and mclip (Philips values, kept below) are
+#   no parameters of the fastest shader: they change nothing, as in slang.
+
+shaders = 5
+feedback_pass = 4
+
+textures = "SamplerLUT1;SamplerLUT2;SamplerLUT3;SamplerLUT4"
+SamplerLUT1 = lut/trinitron-lut.png
+SamplerLUT1_linear = true
+SamplerLUT2 = lut/inv-trinitron-lut.png
+SamplerLUT2_linear = true
+SamplerLUT3 = lut/nec-lut.png
+SamplerLUT3_linear = true
+SamplerLUT4 = lut/ntsc-lut.png
+SamplerLUT4_linear = true
+
+shader0 = shaders/perf-pass.glsl
+filter_linear0 = true
+scale_type0 = source
+scale0 = 1.0
+alias0 = PerfPass
+
+shader1 = shaders/pre-shadersf.glsl
+filter_linear1 = true
+scale_type1 = source
+scale1 = 1.0
+alias1 = PrePassDontChange
+
+shader2 = shaders/linearizef.glsl
+filter_linear2 = true
+scale_type2 = source
+scale2 = 1.0
+float_framebuffer2 = "false"
+alias2 = LinearizePass
+
+shader3 = shaders/crt-guest-advanced-pass1f.glsl
+filter_linear3 = true
+scale_type_x3 = viewport
+scale_x3 = 1.0
+scale_type_y3 = source
+scale_y3 = 1.0
+float_framebuffer3 = "false"
+
+shader4 = shaders/crt-guest-advanced-pass2f.glsl
+filter_linear4 = true
+scale_type4 = viewport
+scale_x4 = 1.0
+scale_y4 = 1.0
+
+parameters = "AS;CP;WP;TNTC;wp_saturation;pre_bb;GAMMA_INPUT;gamma_out;interm;iscan;iscans;m_glow;glow;mask_bloom;halation;hmask1;brightboost;tds;bogus_masks;shadowMask;maskstr;maskboost;mask_zoom;mask_layout;slotmask;mclip;warpX;warpY;csize"
+AS = "0.000000"
+CP = "-1.000000"
+WP = "-70.000000"
+TNTC = "4.000000"
+wp_saturation = "1.000001"
+pre_bb = "1.000000"
+GAMMA_INPUT = "2.399999"
+gamma_out = "2.349999"
+interm = "1.000000"
+iscan = "1.000000"
+iscans = "1.000000"
+m_glow = "2.000000"
+glow = "0.200000"
+mask_bloom = "0.000001"
+halation = "0.300000"
+hmask1 = "1.000000"
+brightboost = "1.200000"
+tds = "1.000000"
+bogus_masks = "1.000000"
+shadowMask = "6.000000"
+maskstr = "1.000000"
+maskboost = "1.000002"
+mask_zoom = "2.000000"
+mask_layout = "0.000000"
+slotmask = "0.800000"
+mclip = "1.000000"
+warpX = "0.030000"
+warpY = "0.040000"
+csize = "0.030000"

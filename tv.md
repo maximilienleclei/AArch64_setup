@@ -463,8 +463,8 @@ No KDE Connect: Clipboard Sync (above) replaces its clipboard sharing.
 
 **PlayStation (2026-12-10)**: not played here. SwanStation runs it, but no CRT look a TV-sized screen deserves holds: the full Philips CRT halves R4's intro movie to 29, the fastest one crackles, and zfast (which holds, 60.3) is a small-screen look only. Beetle PSX, the core once tried, was too heavy for its four 1.8 GHz cores.
 
-**Nintendo 64 (2026-12-10)**: Mupen64Plus-Next (GLES3 build) in RetroArch's OpenGL driver, with the lightest CRT
-look's GLSL version (`zfast_crt_geo`, `retroarch/shaders_glsl/`; this device's `config/Mupen64Plus-Next/19960623
-Nintendo 64.cfg` and `.glslp`). Donkey Kong 64 holds its own 30, the sound right; with the Philips look's GLSL
-version, 15. Super Smash Bros., the library's one 60 fps N64 game, is choppy (58.7–60.0): the include list leaves it
-out (`/19960623 Nintendo 64/Super Smash Bros.*`, above `!/19960623 Nintendo 64`).
+**Nintendo 64 (2026-12-10)**: not played here. Mupen64Plus-Next (GLES3 build) runs it in RetroArch's OpenGL driver
+(the core needs OpenGL; RetroArch for Android has no glcore, so the look must be a GLSL one, `retroarch/shaders_glsl/`):
+Donkey Kong 64 crackles with the Philips look's GLSL versions (the full one 15 fps, the fastest one 28.7, below the
+game's own 30), and holds only with zfast, a small-screen look. The Dreamcast, heavier, stays off too (Flycast holds
+Skies of Arcadia's 30 only with zfast, and in Vulkan the TV shows its picture black).
