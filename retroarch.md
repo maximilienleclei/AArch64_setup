@@ -148,6 +148,8 @@ Measuring:
   --uri content://media/external/file/<id>` (and `content read`) writes and reads the config copies,
   the presets and the content folder's `.stignore` (the include list) alike (`<id>`: §5's `content query`).
 
+No Xbox 360 on these devices: RetroArch for Android has no core for it, and the separate Xenia-based app, Xendroid+, names the tablet's Snapdragon 8 Gen 2 its bare minimum (on it, reports have Call of Duty 4 dipping to about 25 fps and Fable II at about 15, 2026-12-11). The desktop and the legion play it.
+
 **Pending**: Killer Instinct (`kinst.zip`) starts nowhere: it needs its hard disk (a CHD), not in the
 library; every device's include list leaves it out until then.
 
