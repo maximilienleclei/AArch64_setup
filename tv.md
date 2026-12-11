@@ -471,3 +471,5 @@ Skies of Arcadia's 30 only with zfast, and in Vulkan the TV shows its picture bl
 **Only faithful looks (2026-12-10)**: a platform is played here only with its real look or that look's fast version
 (the Philips CRT's fastest, `authentic_gbc_fast`), never with a generic stand-in (the zfast family). The Game Gear
 held only with `handheld/zfast-lcd` here (its own LCD look shows a black game): it left this device, its games deleted.
+
+**Game Boy Advance (2026-12-11)**: `handheld/ags001` shows the game on the screen (Mario Kart: Super Circuit, checked by eye), at full speed.
