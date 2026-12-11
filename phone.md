@@ -833,3 +833,5 @@ Limits:
 - **Manual APKs:** note where each one came from; prefer switching them to Obtainium or Aurora so they can be rebuilt automatically.
 - **App data and logins:** not stored here. Seedvault (Settings → System → Backup) can back up each profile.
 - **Profile settings:** permissions per app (network, sensors, storage scopes), sandboxed Google Play toggles, notifications forwarding between profiles.
+
+**PlayStation at normal speed (2026-12-10)**: R4's intro movie with the full Philips CRT read 60.2–60.4 (three readings over 1.5 min).
