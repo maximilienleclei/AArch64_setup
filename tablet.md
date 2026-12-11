@@ -284,7 +284,9 @@ Installed from Obtainium (§1); its files are in `/sdcard/Android/data/dev.eden.
 
 Everything else at Eden's defaults: handheld mode, resolution 1× (`resolution_setup=3` in `config/config.ini`: the list starts at ¼×), the frame-rate overlay on (top left).
 
-**Pending**: the saves. Eden keeps them in `nand/user/save/0000000000000000/<profile>/<title ID>`; the computers play the Switch in Ryujinx, whose saves are laid out differently. To share them, the computers move to Eden too (it has a Linux build) and the save folder syncs like RetroArch's. Until then the tablet's Switch saves are its own.
+**Shared saves** (the computers play the Switch in Eden too, x86-64_setup commit 6b0d7a6): Eden's `nand` (saves, the users they belong to, the firmware) and `keys` are the computers' Proton Drive folder `consume/play/digital/app/Eden`, which the desktop's Syncthing shares as `consume#play#digital#app#Eden`. Here: accept it in Syncthing-Fork at `/storage/emulated/0/Eden` (send & receive, Trash Can versioning; its `.stignore` first: `adb push <x86-64_setup>/config/app/Syncthing/Eden.stignore /sdcard/Eden/.stignore`), then Eden → Settings → *Advanced settings* → *Custom Paths* → *NAND Directory* `/storage/emulated/0/Eden/nand` (it asks for *All files access*; *Skip* the migration: the shared NAND holds the firmware already, and its user is the one every machine's saves belong to).
+
+**Pending**: that step, once the desktop has rebuilt (until then its Syncthing doesn't share the folder).
 
 ## 5. Not captured here
 
