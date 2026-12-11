@@ -423,7 +423,7 @@ Its own presets (measured 2026-12-09), the PCs' but one. SurfaceFlinger gives no
 | Home consoles, arcade (`global.slangp`) | the Philips 27PS55 CRT, full crt-guest-advanced | 60 |
 | Mark III, Mega Drive | `crt/crt-guest-advanced-ntsc` | 60 |
 | Game Boy, Game Boy Color, Game Boy Advance | `handheld/gameboy`, `handheld/authentic_gbc`, `handheld/ags001` | 60 |
-| Game Gear | x86-64_setup's (its LCD's slow response and grid): 60.3 at normal speed (2026-12-10), the game drawn throughout (it once went black after the first second) | 60 |
+| Game Gear | `handheld/zfast-lcd`: x86-64_setup's and its `lcd-grid` (and `console-border/gg`) show a black game here after the first second (again on 2026-12-10, running at 60) | 60 |
 
 The Famicom Disk System game (Akumajō Dracula) holds 57 fps whatever the shader (58.75 with none): Mesen's disk emulation, not the GPU; cartridge games hold 60. So the Disk System's games don't come here (*Which games come here*).
 
