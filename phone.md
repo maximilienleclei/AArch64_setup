@@ -430,11 +430,13 @@ Done (2026-12-09): the RetroArch folder's ignore patterns (x86-64_setup's `Retro
 
 Its presets (measured 2026-12-09 with RetroArch's frame counter, as SurfaceFlinger lists no layer of profile 25's RetroArch): the PCs', every one: the Philips 27PS55 CRT on full crt-guest-advanced (Famicom, Super Famicom, PC Engine CD, PlayStation), `crt/crt-guest-advanced-ntsc` (Mark III, Mega Drive), `handheld/gameboy`, `handheld/authentic_gbc`, x86-64_setup's Game Gear one, `handheld/ags001`: 60 fps each.
 
+The DS games' picture sits above the 8BitDo FlipPad, which covers the screen from about y = 1540 of 2400 (just under *Modes* in Settings): `config/melonDS DS/20041121 Nintendo DS.cfg`, a content folder override (this device's own, x86-64_setup's `RetroArch.stignore`; `retroarch.md` §6): `aspect_ratio_index = "23"` (custom), `custom_viewport_width = "920"`, `custom_viewport_height = "1380"`, `custom_viewport_x = "0"`, `custom_viewport_y = "0"`: both screens stacked, centred, from the top of the screen (checked by eye with Kirby Super Star Ultra).
+
 Measured 2026-12-10 (`retroarch.md` §5). Uncapped, the light games far above full speed (25% above the game's own rate, 75 fps for a 60 Hz game): Chrono Trigger 264, the arcade 100–223, Game Boy 132. Capped: the DS (Mario Kart DS, Kingdom Hearts 358/2 Days) 60, Tekken and Soul Calibur 60. Late in a 40-minute run the uncapped readings fell below the capped ones (the Tensor heats up and slows down): heavy games are judged here by sustained capped runs (`retroarch.md` §5). The frame counter is off again (`fps_show = "false"`).
 
 No 3DS here (capped, 5 min each): Rhythm Paradise Megamix 40–45, Phoenix Wright: Ace Attorney – Dual Destinies 46–48 the first minute then 60, Spirit of Justice never came on screen; Kid Icarus: Uprising 41.9. Azahar is deleted; the 3DS is played on the tablet and the Steam Deck.
 
-**Pending**: Virtua Fighter, Daytona USA and Ridge Racer, not measured here (the sustained test, `retroarch.md` §5): the include list leaves them out until then (*Syncthing-Fork*, *Which games come here*). Delete *Multi (MAME/MESS)* and *2048* (Settings → Core → Manage Cores). The DS games' picture above the FlipPad, which covers the screen from about y = 1540 of 2400 (just under *Modes* in Settings): about 960×1440 to start (`retroarch.md` §6). Profile 25's screen timeout back to 30 s: `adb shell settings put --user 25 system screen_off_timeout 30000`.
+**Pending**: Virtua Fighter, Daytona USA and Ridge Racer, not measured here (the sustained test, `retroarch.md` §5): the include list leaves them out until then (*Syncthing-Fork*, *Which games come here*). Delete *Multi (MAME/MESS)* and *2048* (Settings → Core → Manage Cores). Profile 25's screen timeout back to 30 s: `adb shell settings put --user 25 system screen_off_timeout 30000`.
 
 | App | Package | Version | Source |
 |---|---|---|---|
