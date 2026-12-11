@@ -105,7 +105,13 @@ On the S9 and the S10 the uncapped rate doesn't vouch for a **look**: capped, th
 clock (the S9's Mali, s9.md), so a shader that runs far above 75 uncapped can miss 60 at the game's own
 speed (Sonic with the fastest Philips CRT: 103–121 uncapped, 48 capped, 2026-12-10). There a platform's
 look is judged capped, the counter read for a minute (two readings), and the SurfaceFlinger figures
-(`retroarch-fps.sh`) don't count either: they had read 59–60 for that Sonic. The other devices' uncapped
+(`retroarch-fps.sh`) don't count either: they had read 59–60 for that Sonic. A higher GPU clock would hold the fastest Philips CRT (Sonic
+59.4–59.8 on both with the clock at its maximum, 2026-12-11), but only root sets it: the power service
+(`android.hardware.power-service.pixel-libperfmgr`, `/vendor/etc/powerhint.json`) rewrites
+`/sys/kernel/gpu/gpu_min_clock` as apps start; the governors (Booster, Static) and the Mali driver's
+`highspeed_clock`/`highspeed_load` don't raise it; its *expensive rendering* mode (`service call
+android.hardware.power.IPower/default 1 i32 6 i32 1`, adb root) reaches the maximum on the S10 only (338 MHz
+on the S9: a dip to 55.5), until a restart. Left as it is (no PC re-applying it, no Magisk module). The other devices' uncapped
 figures agreed with their capped runs (the Pixel, the TV and the MacBook checked on 2026-12-10).
 
 Measuring:
