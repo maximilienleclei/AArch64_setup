@@ -1,0 +1,31 @@
+// The game library's platforms this device downloads (an include list; device-local,
+// Syncthing doesn't sync it). The desktop sends every game it keeps: only these come here.
+// The first line a path matches decides: the games left out come before their platform.
+// The arcade folder's computers (MAME's PDP-1, Apple IIe): this device's MAME is the arcade one
+/19711101 Arcade/spacewar
+/19711101 Arcade/icss
+/19711101 Arcade/oregon
+// Arcade games below full speed here, or dipping (measured: AArch64_setup, this device's guide),
+// and Killer Instinct, whose hard disk image (CHD) isn't in the library
+/19711101 Arcade/pong.zip
+/19711101 Arcade/breakout.zip
+/19711101 Arcade/kinst.zip
+/19711101 Arcade/vf.zip
+/19711101 Arcade/daytona.zip
+/19711101 Arcade/ridgerac.zip
+// The DS games drawn in 3D: with the DS colours (nds-color) they dip here (Mario Kart DS to 56.7); the 2D ones hold
+/20041121 Nintendo DS/Mario Kart DS*
+/20041121 Nintendo DS/Nintendogs*
+/20041121 Nintendo DS/Animal Crossing*
+/20041121 Nintendo DS/The Legend of Zelda*
+/20041121 Nintendo DS/Kingdom Hearts*
+/20041121 Nintendo DS/Dragon Quest IX*
+/20041121 Nintendo DS/Mario Party DS*
+/20041121 Nintendo DS/Pok*mon*
+/20041121 Nintendo DS/New Super Mario Bros*
+/20041121 Nintendo DS/Sonic Rush*
+!/19830715 Family Computer
+!/19981021 Game Boy Color
+!/20010321 Game Boy Advance
+!/20041121 Nintendo DS
+*
