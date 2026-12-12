@@ -74,6 +74,7 @@ Start Core, the Quick Menu (the on-screen controls' RetroArch button), then Quit
 | The menu's OK on the bottom button, Back on the right (every controller by the position of its buttons, as on the PCs) | Settings → Input → Menu Controls → Menu Swap OK and Cancel Buttons | `menu_swap_ok_cancel_buttons = "true"` (RetroArch's own default here) |
 | Start + Select closes the game, at once (the combo that closes every game, on the PCs too) | Settings → Input → Hotkeys → Quit (Controller Combo), and *Confirm Quit* off in the same menu | `input_quit_gamepad_combo = "4"`, `quit_press_twice = "false"` |
 | Down + Select opens the menu (as on the PCs) | Settings → Input → Hotkeys → Menu Toggle (Controller Combo) | `input_menu_toggle_gamepad_combo = "9"` |
+| The controller profiles from the shared folder: RetroArch's own Android ones (copied from its APK, `assets/autoconfig/android/`) and the 8BitDo FlipPad's, which RetroArch lacks (its buttons come by their labels, Nintendo's; x86-64_setup's `config/app/RetroArch/shared/autoconfig/android/`) | Settings → Directory → Controller Profiles | `joypad_autoconfig_dir = "/storage/emulated/0/RetroArch/config/autoconfig"` (RetroArch reads only its `android/` folder; set on the S9 and the S10) |
 | No on-screen controls (the 8BitDo FlipPad's buttons play) | Settings → User Interface → On-Screen Overlay → Display Overlay | `input_overlay_enable = "false"` |
 | No save states | the shared overrides; the device's own config too | x86-64_setup's `config/app/RetroArch/no-save-states.cfg`'s lines |
 
