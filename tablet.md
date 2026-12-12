@@ -33,8 +33,8 @@ Install Obtainium first (manual APK from https://github.com/ImranR98/Obtainium),
 | Jellyfin (mobile) | `org.jellyfin.mobile` | 2.7.3 | Obtainium: https://github.com/jellyfin/jellyfin-android |
 | mpv | `is.xyz.mpv` | 2026-09-17-release | Obtainium: https://github.com/mpv-android/mpv-android |
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium: https://buildbot.libretro.com/stable/ |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium: https://github.com/researchxxl/syncthing-android |
-| PipePipe (YouTube without ads, SponsorBlock built in) | `InfinityLoop1309.NewPipeEnhanced` | 5.6.0 | Obtainium: https://github.com/InfinityLoop1308/PipePipe (APK filter `arm64-v8a`; betas are GitHub pre-releases, which Obtainium skips) |
+| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.2.0.0 | Obtainium: https://github.com/researchxxl/syncthing-android |
+| PipePipe (YouTube without ads, SponsorBlock built in) | `InfinityLoop1309.NewPipeEnhanced` | 5.6.2 | Obtainium: https://github.com/InfinityLoop1308/PipePipe (APK filter `arm64-v8a`; betas are GitHub pre-releases, which Obtainium skips) |
 | TiviMate | `ar.tvplayer.tv` | 5.3.3 | manual APK; if Samsung disables it, re-enable it in Settings → Apps → TiviMate → Enable (adb may not change Samsung's *disabled until used* state) |
 | Eden (Switch; the tablet only) | `dev.eden.eden_emulator` | v0.2.1 (2026-12-11) | Obtainium, added on this device alone (not in the shared list): https://git.eden-emu.dev/eden-emu/eden, source *Forgejo (Codeberg)*, *Filter links by regex* `standard\.apk$`; setup below (*Eden*) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`), `adb install`; setup below (*Clipboard Sync*) |

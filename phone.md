@@ -20,7 +20,7 @@ Every profile is set up the same way, in this order:
 
 ### Known bug: profiles above ID 32
 
-Profiles with a user ID **above 32** (here: 33) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why 33 is kept instead of deleted (it is the Hisense profile: ConnectLife needs no shared storage), and 12 (as Other F2P) and 18 (as Microsoft) were reused rather than recreated.
+Profiles with a user ID **above 32** (here: 33 to 37) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why the profiles above 32 hold only apps that need no shared storage (33 Hisense, 34 Epic, 35 Radio Garden, 36 Valve, 37 Alibaba), and why a profile that needs storage takes over the ID of one that doesn't, which is recreated above 32: 12 (as Indie F2P) and 18 (as Microsoft) were reused that way, and 11 and 16 are being turned into X and Bluesky (*11 – Valve*). For HeliBoard's settings in these profiles: *33 – Hisense*.
 
 What breaks: the media database can't create files for user 33. MediaProvider logs `Xattr:user.extdbnextrowid33 not found on external storage: ... ENODATA` and every insert into `/storage/emulated/33` fails with `SQLiteException: Exception thrown by custom scalar function`. So nothing new can be saved to 33's shared storage (Download, pictures, screenshots, files an app saves there). Apps' private data works: installing an app with `pm install-existing`, signing in to Proton VPN, and ConnectLife all work. To get a file into 33, use Clipboard Sync (copy it on the desktop, then pick it in the file picker under *Clipboard Sync*), not the media-index route used elsewhere in this file.
 
@@ -33,7 +33,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 0 | Owner | yes | 2 | always | yes |
 | 10 | Academia | none | – | no | no |
 | 11 | Valve | none | – | no | no |
-| 12 | Other F2P | none | – | no | no |
+| 12 | Indie F2P | none | – | no | no |
 | 13 | Discord | none | – | no | no |
 | 14 | Communauto | none | – | no | no |
 | 15 | Taxi/Courrier | none | – | no | no |
@@ -55,6 +55,10 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 31 | Tencent | none | – | no | **yes** |
 | 32 | Banking | **yes** | 2 | no | no |
 | 33 | Hisense | none | – | no | no |
+| 34 | Epic | none | – | yes (**Pending**: no) | no |
+| 35 | Radio Garden | none | – | yes | no |
+| 36 | Valve | none | – | yes (**Pending**: no) | no |
+| 37 | Alibaba | none | – | yes (**Pending**: no) | no |
 
 Profiles without a screen lock still have their own encryption, but it unlocks without any input when you switch to them. GrapheneOS also blocks the microphone for profiles running in the background (`no_record_audio`); that is automatic, not a setting.
 
@@ -72,14 +76,14 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 |---|---|---|---|
 | 0 | Owner | 2 | red (`#E46962`) |
 | 10 | Academia | 8 | blue (`#4C8DF6`) |
-| 11 | Valve | 7 | purple (`#AF5CF7`) |
-| 12 | Other F2P | 22 | yellow (`#FBBC04`) |
+| 11 | Valve | 8 | purple (`#AF5CF7`) |
+| 12 | Indie F2P | 19 | yellow (`#FBBC04`) |
 | 13 | Discord | 5 | purple (`#AF5CF7`) |
 | 14 | Communauto | 6 | green (`#1EA446`) |
 | 15 | Taxi/Courrier | 12 | yellow (`#FBBC04`) |
-| 16 | Alibaba | 5 | red (`#E46962`) |
+| 16 | Alibaba | 6 | red (`#E46962`) |
 | 17 | rednote | 6 | pink (`#F439A0`) |
-| 18 | Microsoft | 6 | blue (`#4C8DF6`) |
+| 18 | Microsoft | 7 | blue (`#4C8DF6`) |
 | 19 | Anthropic | 5 | orange (`#FA903E`) |
 | 20 | Headscale | 5 | pink (`#F439A0`) |
 | 21 | Jellyfin | 5 | purple (`#AF5CF7`) |
@@ -88,13 +92,17 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 | 24 | ByteDance | 5 | cyan (`#4ECDE6`) |
 | 25 | RetroArch | 5 | blue (`#4C8DF6`) |
 | 26 | Reddit | 4 | red (`#E46962`) |
-| 27 | Google | 29 | green (`#1EA446`) |
+| 27 | Google | 30 | green (`#1EA446`) |
 | 28 | Proton | 11 | purple (`#AF5CF7`) |
 | 29 | Meta | 12 | blue (`#4C8DF6`) |
 | 30 | D-BOX | 11 | orange (`#FA903E`) |
-| 31 | Tencent | 23 | green (`#1EA446`) |
+| 31 | Tencent | 25 | green (`#1EA446`) |
 | 32 | Banking | 7 | yellow (`#FBBC04`) |
 | 33 | Hisense | 4 | cyan (`#4ECDE6`) |
+| 34 | Epic | 6 | **Pending** (read off the user picker) |
+| 35 | Radio Garden | 4 | **Pending** |
+| 36 | Valve | 5 | **Pending** |
+| 37 | Alibaba | 5 | **Pending** |
 
 ## Home screens
 
@@ -106,14 +114,14 @@ Read over adb: a screenshot plus `uiautomator dump` of the launcher in each prof
 |---|---|---|
 | 0 | Owner | **empty** |
 | 10 | Academia | row 6: Duo Mobile, Nextcloud, Outlook, Slack |
-| 11 | Valve | row 6: · · Steam, Steam Chat |
-| 12 | Other F2P | row 2: · 8 Ball Pool, AB Friends, Block Blast!; row 3: Candy Crush Saga, Cut the Rope, Doodle Jump, Free Fire; row 4: Free Fire MAX, Fruit Ninja, Hill Climb Racing, Ludo King; row 5: My Angela, My Tom, My Tom 2, Pou; row 6: Roblox, Subway Surf, TempleRun, TempleRun2 |
+| 11 | Valve | **Pending** (X added; Steam leaving): row 6: · · · X |
+| 12 | Indie F2P | **Pending** (three games moved out): row 3: AB Friends, Block Blast!, Cut the Rope, Doodle Jump; row 4: Free Fire, Free Fire MAX, Fruit Ninja, Hill Climb Racing; row 5: Ludo King, My Angela, My Tom, My Tom 2; row 6: Pou, Roblox, TempleRun, TempleRun2 |
 | 13 | Discord | row 6: · · · Discord |
 | 14 | Communauto | row 6: · · · Communauto |
 | 15 | Taxi/Courrier | row 5: · Bolt, DiDi, DoorDash; row 6: Lyft, Skip, Uber, Uber Eats |
-| 16 | Alibaba | row 6: · · AliExpress, Alipay |
+| 16 | Alibaba | **Pending** (Bluesky added; AliExpress and Alipay leaving): row 6: · · · Bluesky |
 | 17 | rednote | row 6: · · · rednote |
-| 18 | Microsoft | row 6: · Call of Duty, Hearthstone, LinkedIn |
+| 18 | Microsoft | **Pending** (Candy Crush added): row 6: Call of Duty, Candy Crush Saga, Hearthstone, LinkedIn |
 | 19 | Anthropic | row 6: · · · Claude |
 | 20 | Headscale | row 6: · Acode, aFreeRDP, Pi |
 | 21 | Jellyfin | row 6: · · · Jellyfin |
@@ -126,9 +134,13 @@ Read over adb: a screenshot plus `uiautomator dump` of the launcher in each prof
 | 28 | Proton | row 5: Lumo, Proton Calendar, Proton Drive, Proton Mail; row 6: Proton Meet, Proton Pass, Proton VPN, Proton Wallet |
 | 29 | Meta | row 5: · Facebook, Instagram, Messenger; row 6: Meta AI, Meta Horizon, Threads, WhatsApp |
 | 30 | D-BOX | row 5: · Claude, Confluence, Jira; row 6: OneNote, Outlook, Teams, Trello |
-| 31 | Tencent | row 3: Boom Beach, Brawl Stars, Clash of Clans, Clash Royale; row 4: Fall Guys, Fortnite, Hay Day, Honor of Kings; row 5: LoR, PUBG MOBILE, Riot Mobile, RL Sideswipe; row 6: Squad Busters, TFT, WeChat, Wild Rift |
+| 31 | Tencent | **Pending** (8 Ball Pool and Subway Surf added, Epic's games leaving): row 3: · 8 Ball Pool, Boom Beach, Brawl Stars; row 4: Clash of Clans, Clash Royale, Hay Day, Honor of Kings; row 5: LoR, PUBG MOBILE, Riot Mobile, Squad Busters; row 6: Subway Surf, TFT, WeChat, Wild Rift |
 | 32 | Banking | row 6: BMO, PayPal, RBC Mobile, Wise |
 | 33 | Hisense | row 6: · · · ConnectLife |
+| 34 | Epic | **Pending** (Max places the icons; page and dock cleared): row 6: · Fall Guys, Fortnite, RL Sideswipe |
+| 35 | Radio Garden | **Pending** (Max places the icon; page and dock cleared): row 6: · · · Radio Garden |
+| 36 | Valve | **Pending** (Max places the icons; page and dock cleared): row 6: · · Steam, Steam Chat |
+| 37 | Alibaba | **Pending** (Max places the icons; page and dock cleared): row 6: · · AliExpress, Alipay |
 
 ## Quick settings
 
@@ -141,11 +153,28 @@ Each profile has its own tiles, read with `adb shell settings --user <N> get sec
 | Profiles | Tiles, in order (`sysui_qs_tiles`) |
 |---|---|
 | 0 Owner | Internet, Bluetooth, Mobile data, Flashlight, Camera access, Location, Microphone access, QR code scanner (`wifi,bt,cell,flashlight,cameratoggle,location,mictoggle,qr_code_scanner`) |
-| 10 to 33 | Internet, Bluetooth, Do Not Disturb, Flashlight, Camera access, Location, Microphone access, QR code scanner (`wifi,bt,dnd,flashlight,cameratoggle,location,mictoggle,qr_code_scanner`): the Owner's tiles with Do Not Disturb in place of Mobile data |
+| 10 to 37 | Internet, Bluetooth, Do Not Disturb, Flashlight, Camera access, Location, Microphone access, QR code scanner (`wifi,bt,dnd,flashlight,cameratoggle,location,mictoggle,qr_code_scanner`): the Owner's tiles with Do Not Disturb in place of Mobile data |
 
 ## Auto-rotate
 
 **Off** in every profile (`accelerometer_rotation` 0): each profile has its own, `adb shell settings --user <N> put system accelerometer_rotation 0` (works for a profile that isn't running).
+
+## Other settings in every profile
+
+The same in every secondary profile, each profile having its own (`settings put --user <ID> ...` works on a stopped one; compare a new profile with an old one with `settings list --user <ID> secure` and `system`):
+
+| Setting | Value |
+|---|---|
+| Dark theme | `secure ui_night_mode 2`, `ui_night_mode_custom_type -1` |
+| Night Light colour temperature | `secure night_display_color_temperature 686` (its schedule: *Profile permissions and locks*) |
+| Notification dots off | `secure notification_badging 0` |
+| Assistant can't read the screen | `secure assist_structure_enabled 0`, `assist_screenshot_enabled 0` |
+| Bluetooth doesn't turn itself back on | `secure bluetooth_automatic_turn_on 0` |
+| Battery percentage shown | `system status_bar_show_battery_percent 1` |
+| Screen timeout 30 s | `system screen_off_timeout 30000` |
+| Camera and microphone blocked, Location off | `cmd sensor_privacy enable <ID> camera` (and `microphone`), `secure location_mode 0` |
+| Do Not Disturb on | `cmd notification set_dnd priority`, with the profile on screen |
+| Disabled system apps | *Removed and disabled system apps* |
 
 ## Apps per profile
 
@@ -178,6 +207,8 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 
 No GameNative or Steam Link (uninstalled with their data, in every profile).
 
+**Pending:** becomes the **X** profile (X needs shared storage, and Valve doesn't: Valve moves to 36). X is already installed here. Once Max has signed in to Steam in 36 and moved the Steam Guard authenticator there: `pm uninstall --user 11` Steam and Steam Chat, rename the profile *X* (Owner → Settings → System → Multiple users; adb can't rename), and this section loses its Steam rows.
+
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
@@ -187,19 +218,18 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Steam | `com.valvesoftware.android.steam.community` | 3.10.11 | Aurora Store |
 | Steam Chat | `com.valvesoftware.android.steam.friendsui` | 1.1 | Aurora Store |
+| X | `com.twitter.android` | 12.51.0-prod.01 | Aurora Store |
 
-### 12 – Other F2P
+### 12 – Indie F2P
 
 Free-to-play games.
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| 8 Ball Pool | `com.miniclip.eightballpool` | 56.36.2 | Aurora Store |
 | AB Friends (Angry Birds Friends) | `com.rovio.angrybirdsfriends` | 14.9.0 | Aurora Store |
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Block Blast! | `com.block.juggle` | 11.1.3 | Aurora Store |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
-| Candy Crush Saga | `com.king.candycrushsaga` | 1.341.2.1 | Aurora Store |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Cut the Rope | `com.zeptolab.ctr.ads` | 4.3.0 | Aurora Store |
 | Doodle Jump | `com.lima.doodlejump` | 3.11.40 | Aurora Store |
@@ -215,7 +245,6 @@ Free-to-play games.
 | Pou | `me.pou.app` | 1.4.141 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Roblox | `com.roblox.client` | 2.748.1527 | Aurora Store |
-| Subway Surfers | `com.kiloo.subwaysurf` | 3.72.10 | Aurora Store |
 | Temple Run | `com.imangi.templerun` | 1.44.0 | Aurora Store |
 | Temple Run 2 | `com.imangi.templerun2` | 1.138.0 | Aurora Store |
 
@@ -245,6 +274,8 @@ Free-to-play games.
 
 ### 15 – Taxi/Courrier
 
+Competitors together on purpose, an exception to keeping each company in its own profile (32 Banking is the other): each app sees the others installed (a user who compares prices), which should get better prices and promos. Don't split it.
+
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
@@ -264,6 +295,8 @@ Free-to-play games.
 
 ### 16 – Alibaba
 
+**Pending:** becomes the **Bluesky** profile (Bluesky needs shared storage, and AliExpress and Alipay don't: they move to 37). Bluesky is already installed here. Once Max has signed in to both in 37: `pm uninstall --user 16` AliExpress and Alipay, rename the profile *Bluesky*.
+
 | App | Package | Version | Source |
 |---|---|---|---|
 | AliExpress | `com.alibaba.aliexpresshd` | 8.180.1 | Aurora Store |
@@ -271,6 +304,7 @@ Free-to-play games.
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
+| Bluesky | `xyz.blueskyweb.app` | 1.139.1 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
@@ -292,6 +326,7 @@ Free-to-play games.
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Call of Duty: Mobile | `com.activision.callofduty.shooter` | 1.0.60 | Aurora Store |
+| Candy Crush Saga | `com.king.candycrushsaga` | 1.341.2.1 | Aurora Store |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | Hearthstone | `com.blizzard.wtcg.hearthstone` | 37.0.255790 | Aurora Store |
@@ -315,13 +350,13 @@ Free-to-play games.
 | App | Package | Version | Source |
 |---|---|---|---|
 | Acode | `com.foxdebug.acode` | 1.13.5 | Obtainium |
-| aFreeRDP | `com.freerdp.afreerdp` | 3.33.0 | Obtainium: https://f-droid.org/packages/com.freerdp.afreerdp (first installed with adb from F-Droid's APK) |
+| aFreeRDP | `com.freerdp.afreerdp` | 3.34.1 | Obtainium: https://f-droid.org/packages/com.freerdp.afreerdp (first installed with adb from F-Droid's APK) |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.5 | manual APK |
 | Pi | `local.piremote` | 1.0 | built here (`Pi Remote/`) |
-| Tailscale | `com.tailscale.ipn` | 1.104.7 | Obtainium (first installed from pkgs.tailscale.com) |
+| Tailscale | `com.tailscale.ipn` | 1.106.4 | Obtainium (first installed from pkgs.tailscale.com) |
 
 The phone's only profile on the tailnet (its name is set inside the profile, Settings → System → Multiple users → *You* → name). No Proton VPN; Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode with `pm install-existing --user 20 com.foxdebug.acode`, Obtainium (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `s9-s10-tablet-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
 
@@ -370,7 +405,7 @@ ServerAliveInterval 30
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Jellyfin | `org.jellyfin.mobile` | 2.7.3 | Obtainium |
 | mpv | `is.xyz.mpv` | 2026-09-17 | Obtainium (reinstalled with `adb install --user 21`, `app-default-arm64-v8a-release.apk`) |
-| Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
+| Obtainium | `dev.imranr.obtainium` | 1.7.5 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 No Tailscale, Acode (profile 20), RetroArch or Syncthing-Fork (profile 25) here. No Artemis anywhere on the phone. Its Obtainium tracks Jellyfin and mpv.
@@ -393,7 +428,7 @@ Jellyfin points at `https://jellyfin.maximilien.leclei.net:8920/<secret path>` (
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
-| Molly (Signal fork) | `im.molly.app` | v8.19.2-4 | Accrescent |
+| Molly (Signal fork) | `im.molly.app` | 8.37.3-2 | Accrescent |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 No Google Play: Molly gets its notifications over its own WebSocket instead of Google's push (FCM), so sandboxed Google Play services and the Play Store aren't installed here. GrapheneOS's GmsCompat apps (`app.grapheneos.gmscompat`, `.config`, `.lib`) stay: they are part of the system and in every profile, Play or not, and do nothing without Play. The profile can't run in the background, so Molly's messages arrive when 22 is opened.
@@ -406,8 +441,8 @@ No Google Play: Molly gets its notifications over its own WebSocket instead of G
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
-| Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
+| Obtainium | `dev.imranr.obtainium` | 1.7.5 | manual APK |
+| Proton Pass | `proton.android.pass` | 1.43.0 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
 ### 24 – ByteDance
@@ -445,10 +480,10 @@ No 3DS here (capped, 5 min each): Rhythm Paradise Megamix 40–45, Phoenix Wrigh
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
+| Obtainium | `dev.imranr.obtainium` | 1.7.5 | manual APK |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | RetroArch (AArch64) | `com.retroarch.aarch64` | 1.22.2_GIT | Obtainium |
-| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.1.7.1 | Obtainium |
+| Syncthing-Fork | `com.github.catfriend1.syncthingfork` | 2.2.0.0 | Obtainium |
 
 RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). RetroArch needs its storage access allowed in this profile: without it, it has no cores and Online Updater → Core Downloader shows *No Entries*, VPN and network notwithstanding. Its Obtainium tracks RetroArch and Syncthing-Fork (added with `obtainium://app/` links, as in 20; Proton VPN only in 28, rule 2 above). Always-on VPN: Proton VPN, with *Block connections without VPN*.
 
@@ -494,6 +529,7 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). RetroArch needs its s
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Stardew Valley | `com.chucklefish.stardewvalley` | 1.6.15.3 | Play Store |
 | Terraria | `com.and.games505.TerrariaPaid` | 1.4.6.2.1 | Play Store |
+| Waymo | `com.waymo.carapp` | 26110906.1023210034-release | Play Store (no launcher icon) |
 | Waze | `com.waze` | 5.26.5.0 | Play Store |
 | YouTube | `com.google.android.youtube` | 21.44.534 | Play Store |
 | YouTube Music | `com.google.android.apps.youtube.music` | 9.47.52 | Play Store |
@@ -505,13 +541,13 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). RetroArch needs its s
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Obtainium | `dev.imranr.obtainium` | 1.7.4 | manual APK |
-| Proton Calendar | `me.proton.android.calendar` | 2.34.1 | Obtainium |
-| Proton Drive | `me.proton.android.drive` | 3.3.1 | Obtainium |
+| Obtainium | `dev.imranr.obtainium` | 1.7.5 | manual APK |
+| Proton Calendar | `me.proton.android.calendar` | 2.34.2 | Obtainium |
+| Proton Drive | `me.proton.android.drive` | 3.4.0 | Obtainium |
 | Proton Lumo | `me.proton.android.lumo` | 2.2.0-nogms | Obtainium |
-| Proton Mail | `ch.protonmail.android` | 7.12.4 | Obtainium |
+| Proton Mail | `ch.protonmail.android` | 7.12.13 | Obtainium |
 | Proton Meet | `proton.android.meet` | 1.2.2 | Obtainium |
-| Proton Pass | `proton.android.pass` | 1.41.5 | Obtainium |
+| Proton Pass | `proton.android.pass` | 1.43.0 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Proton Wallet | `me.proton.wallet.android` | 1.3.5 | Obtainium |
 
@@ -520,18 +556,18 @@ RetroArch and Syncthing-Fork (see *Syncthing-Fork* below). RetroArch needs its s
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
-| Facebook | `com.facebook.katana` | 580.0.0.51.74 | Aurora Store |
+| Facebook | `com.facebook.katana` | 589.0.0.103.55 | Aurora Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
-| Instagram | `com.instagram.android` | 449.0.0.52.84 | Aurora Store |
+| Instagram | `com.instagram.android` | 457.0.0.55.73 | Aurora Store |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
-| Messenger | `com.facebook.orca` | 580.0.0.49.91 | Aurora Store |
-| Meta AI / Meta View | `com.facebook.stella` | 290.1.0.42.163 | Aurora Store |
-| Meta Quest (Horizon) | `com.oculus.twilight` | 391.0.0.20.229 | Aurora Store |
+| Messenger | `com.facebook.orca` | 589.0.0.118.98 | Aurora Store |
+| Meta AI / Meta View | `com.facebook.stella` | 302.0.0.22.166 | Aurora Store |
+| Meta Quest (Horizon) | `com.oculus.twilight` | 398.1.0.41.225 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
-| Threads | `com.instagram.barcelona` | 449.0.0.54.82 | Aurora Store |
-| WhatsApp | `com.whatsapp` | 2.26.37.73 | Aurora Store |
+| Threads | `com.instagram.barcelona` | 458.0.0.54.164 | Aurora Store |
+| WhatsApp | `com.whatsapp` | 2.26.47.82 | Aurora Store |
 
 ### 30 – D-BOX
 
@@ -554,8 +590,11 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 
 ### 31 – Tencent
 
+**Pending:** Epic Games Store, Fortnite, Fall Guys and Rocket League Sideswipe move to 34 Epic (Tencent owns a minority of Epic only): `pm uninstall --user 31` all four once Max has signed in to Epic in 34 and played each there.
+
 | App | Package | Version | Source |
 |---|---|---|---|
+| 8 Ball Pool | `com.miniclip.eightballpool` | 56.36.2 | Aurora Store |
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Boom Beach | `com.supercell.boombeach` | 64.96 | Aurora Store |
 | Brawl Stars | `com.supercell.brawlstars` | 70.888 | Aurora Store |
@@ -577,11 +616,14 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | PUBG Mobile | `com.tencent.ig` | 4.7.0 | Aurora Store |
 | Rocket League Sideswipe | `com.Psyonix.RL2D` | 1.12.5 | Epic Games Store |
 | Squad Busters | `com.supercell.squad` | 140415001 | Aurora Store |
+| Subway Surfers | `com.kiloo.subwaysurf` | 3.72.10 | Aurora Store |
 | Teamfight Tactics | `com.riotgames.league.teamfighttactics` | 18.7-6007566 | Aurora Store |
 | WeChat | `com.tencent.mm` | 8.0.72 | Aurora Store |
 | Wild Rift | `com.riotgames.league.wildrift` | 7.3.0.2813 | Aurora Store |
 
 ### 32 – Banking
+
+Several companies together, and that's fine: they already know of each other through the accounts and transfers linking them, so being installed side by side tells them nothing new.
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -608,14 +650,70 @@ The phone's Hisense profile (ConnectLife), above ID 32 and so with the storage b
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
+### 34 – Epic
+
+Epic's games, out of 31 Tencent (Tencent owns about 40 % of Epic, without control). Above ID 32 (*Known bug*): the games keep their data in their own storage. Apps added with `pm install-existing --user 34` from 31's copies. No Google Play services. Always-on VPN: Proton VPN, with *Block connections without VPN*.
+
+| App | Package | Version | Source |
+|---|---|---|---|
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
+| Epic Games Store | `com.epicgames.portal` | 1.7.4 | manual APK |
+| Fall Guys | `com.Mediatonic.FallGuys_client` | 21.3.1 | Epic Games Store |
+| Fortnite | `com.epicgames.fortnite` | 43.11.0-60687381-Android | Epic Games Store |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
+| Rocket League Sideswipe | `com.Psyonix.RL2D` | 1.12.5 | Epic Games Store |
+
+### 35 – Radio Garden
+
+Above ID 32 (*Known bug*). Radio Garden installed from Aurora in this profile; Aurora set up as in the others (anonymous, *Filter all other installers*). It stops playing when another profile comes to the front unless the profile may run in the background (*Profile permissions and locks*). Always-on VPN: Proton VPN, with *Block connections without VPN*.
+
+| App | Package | Version | Source |
+|---|---|---|---|
+| Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
+| Radio Garden | `com.jonathanpuckey.radiogarden` | 5.1.1 | Aurora Store |
+
+### 36 – Valve
+
+Steam, out of 11 (*11 – Valve*): above ID 32 (*Known bug*), Steam needs no shared storage. Apps added with `pm install-existing --user 36`. Always-on VPN: Proton VPN, with *Block connections without VPN*.
+
+| App | Package | Version | Source |
+|---|---|---|---|
+| Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
+| Steam | `com.valvesoftware.android.steam.community` | 3.10.11 | Aurora Store |
+| Steam Chat | `com.valvesoftware.android.steam.friendsui` | 1.1 | Aurora Store |
+
+### 37 – Alibaba
+
+AliExpress and Alipay, out of 16 (*16 – Alibaba*): above ID 32 (*Known bug*). Apps added with `pm install-existing --user 37`. Always-on VPN: Proton VPN, with *Block connections without VPN*.
+
+| App | Package | Version | Source |
+|---|---|---|---|
+| AliExpress | `com.alibaba.aliexpresshd` | 8.180.1 | Aurora Store |
+| Alipay | `com.eg.android.AlipayGphone` | 12.12.16.7200 | Aurora Store |
+| Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
+| Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
+| HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
+| Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
+
 ## Apps by source
 
 - **Accrescent**: Accrescent (app store), Molly (Signal fork)
-- **Aurora Store**: 8 Ball Pool, AB Friends (Angry Birds Friends), AliExpress, Alipay, Block Blast!, BMO, Bolt, Boom Beach, Brawl Stars, Call of Duty: Mobile, Candy Crush Saga, Clash of Clans, Clash Royale, Claude, Communauto, Confluence, ConnectLife (Hisense), Cut the Rope, DiDi, Discord, Doodle Jump, DoorDash, Duo Mobile, Facebook, Free Fire, Free Fire MAX, Fruit Ninja, Hay Day, Hearthstone, Hill Climb Racing, Honor of Kings, Instagram, Jira, League of Legends (Riot Mobile), Legends of Runeterra, LinkedIn, Ludo King, Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, My Talking Angela, My Talking Tom, My Talking Tom 2, Nextcloud, OneNote, Outlook, PayPal, Pou, PUBG Mobile, RBC, Reddit, Roblox, SkipTheDishes, Slack, Squad Busters, Steam, Steam Chat, Subway Surfers, Teams, Teamfight Tactics, Temple Run, Temple Run 2, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wild Rift, Wise
+- **Aurora Store**: 8 Ball Pool, AB Friends (Angry Birds Friends), AliExpress, Alipay, Block Blast!, Bluesky, BMO, Bolt, Boom Beach, Brawl Stars, Call of Duty: Mobile, Candy Crush Saga, Clash of Clans, Clash Royale, Claude, Communauto, Confluence, ConnectLife (Hisense), Cut the Rope, DiDi, Discord, Doodle Jump, DoorDash, Duo Mobile, Facebook, Free Fire, Free Fire MAX, Fruit Ninja, Hay Day, Hearthstone, Hill Climb Racing, Honor of Kings, Instagram, Jira, League of Legends (Riot Mobile), Legends of Runeterra, LinkedIn, Ludo King, Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, My Talking Angela, My Talking Tom, My Talking Tom 2, Nextcloud, OneNote, Outlook, PayPal, Pou, PUBG Mobile, Radio Garden, RBC, Reddit, Roblox, SkipTheDishes, Slack, Squad Busters, Steam, Steam Chat, Subway Surfers, Teams, Teamfight Tactics, Temple Run, Temple Run 2, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wild Rift, Wise, X
 - **Epic Games Store**: Fall Guys, Fortnite, Rocket League Sideswipe
 - **GrapheneOS App Store**: Android Auto, Google Play Store, Google Play services (sandboxed)
 - **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, mpv, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale
-- **Play Store**: Bloons TD 6, Chargemap, Chrome, Gboard, Gemini, Geometry Dash, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, Minecraft, Mini Metro, RedNote (Xiaohongshu), Stardew Valley, Terraria, Waze, YouTube, YouTube Music
+- **Play Store**: Bloons TD 6, Chargemap, Chrome, Gboard, Gemini, Geometry Dash, Gmail, Google Calendar, Google Docs, Google Drive, Google Earth, Google Maps, Google Meet, Google Sheets, Google Slides, Google Translate, Google app, Minecraft, Mini Metro, RedNote (Xiaohongshu), Stardew Valley, Terraria, Waymo, Waze, YouTube, YouTube Music
 - **manual APK**: Aurora Store, Epic Games Store, Obtainium
 - **built here** (`Clipboard Sync/`): Clipboard Sync
 
@@ -630,8 +728,8 @@ Each app has **one** updater, in every profile:
   - 25 RetroArch: RetroArch (AArch64), Syncthing-Fork
   - 28 Proton: Proton Calendar, Drive, Lumo, Mail, Meet, Pass, Wallet, and Proton VPN (for every profile)
   - Each of the five also tracks Obtainium itself (left that way on purpose).
-- **Aurora Store** updates only the apps it installed: in every profile that has it (10–16, 18, 19, 24, 26, 29–32), Aurora → More → Settings → Updates → *Filter apps from other sources* → **Filter all other installers** on. Without it, Aurora offered the Play Store build of Proton VPN over the Obtainium one. After turning it on, pull down on the Updates tab to refresh the list.
-- **Play Store** (17, 27), **Accrescent** (22), **Epic Games Store** (31) and the **GrapheneOS App Store** update their own apps.
+- **Aurora Store** updates only the apps it installed: in every profile that has it (10–16, 18, 19, 24, 26, 29–32, 35–37), Aurora → More → Settings → Updates → *Filter apps from other sources* → **Filter all other installers** on. Without it, Aurora offered the Play Store build of Proton VPN over the Obtainium one. After turning it on, pull down on the Updates tab to refresh the list.
+- **Play Store** (17, 27), **Accrescent** (22), **Epic Games Store** (31, 34) and the **GrapheneOS App Store** update their own apps.
 
 ## HeliBoard (settings)
 
@@ -719,28 +817,29 @@ Images and files on the phone: the clipboard holds them as files of Clipboard Sy
 
 Not sent back: a profile writing a clip it received is a copy too for Android; the hub ignores that profile's notices from the moment it hands the clip over until 3 s after the profile comes back waiting (once the clip is written), and one copy logged twice is read once. Clipboard Sync never sends a clip it wrote itself (its label is "Clipboard Sync").
 
-The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipboard_sync_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/config/clipboard_sync/clipboard_sync_device_cert.sh <name>` from the authority in `x86-64_setup/secrets/clipboard_sync_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clipboard Sync/devices` on the desktop (one name per line, `#` comments allowed; `clipboard_sync_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
+The hub is reached at `headscale.maximilien.leclei.net:1765` (the router forwards port 1765, as 8443 for Headscale), whatever the VPN: a profile behind Proton VPN goes out through Proton and comes back to the home address (Android's lockdown keeps it from the home network itself, even with Proton's *LAN connections* on). Anyone can try the port, so: HTTPS with the hub's own certificate (`x86-64_setup/secrets/clipboard_sync_tls.crt`), whose SHA-256 the app pins; **each device has its own client certificate**, named after the device (`phone-<ID>`, `s9`, `s10`, `tablet`, `tv`...), issued by `x86-64_setup/"config/app/Clipboard Sync/clipboard_sync_device_cert.sh" <name>` from the authority in `x86-64_setup/secrets/clipboard_sync_ca.*`; a connection without one is refused in the TLS handshake, and a certificate is accepted only while the device's name is listed in `~/app/Clipboard Sync/devices` on the desktop (one name per line, `#` comments allowed; `clipboard_sync_device_cert.sh` adds the name when it issues the certificate). **Revoking a lost device: delete its line in that file**; it takes effect on the next request. A device acts only under its own name, and a token derived from a shared key (`x86-64_setup/secrets/clipboard_push_key`) is checked too. The hub runs sandboxed (it can write only its cache).
 
 What you see: after each copy, Android's "Clipboard Sync pasted from your clipboard" message and, if the keyboard is open, a short flicker. **After each restart (and each Clipboard Sync update), unlock Owner and tap *Allow*** on the log-access prompt; without it, copies are not noticed (received ones still arrive). Owner's watcher tells the hub every 5 minutes that it runs, and again as soon as the screen comes on (its 5-minute wait doesn't count deep sleep); it says so only once the log reaches it: when the log reader starts, the watcher reads the clipboard from the background, which makes Android write the same line for Owner ("... for user 0"), and waits up to about a minute for it (that line is not sent as a copy). A reader Android refused stops instead, and the next unlock of Owner starts one again, from the front, with the prompt. That matters because Android refuses, without a prompt, a log reader started in the background, which happens whenever Android brings Clipboard Sync back on its own: low memory, an update, and, some hours after each update, once more when it has finished compiling the app in the background (`dumpsys activity exit-info local.clipboardsync` shows `bg-dexopt-completed`). Once Owner's watcher has been silent for 12.5 minutes, the profile on screen shows the notification **"Copies here aren't sent"** until it runs again: only with the screen on and from a question asked 10 s or more after it came on, so never at night nor for a watcher that just hadn't had the chance to say so after a sleep. That covers a restart of Android itself (system_server crashing, which kills every app without rebooting the phone): the phone may come back in Owner's lock screen and let you switch straight to another profile, and Owner's watcher then starts only the next time Owner is on screen and unlocked.
 
 | | |
 |---|---|
-| Installed | every profile, 0 and 10–33 (accessibility service *Clipboard Sync* on). 23 Brave and 32 Banking have a screen lock: unlock them by hand before setting them up over adb. |
+| Installed | every profile, 0 and 10–37 (accessibility service *Clipboard Sync* on). 23 Brave and 32 Banking have a screen lock: unlock them by hand before setting them up over adb. |
 | Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash "Clipboard Sync/build.sh"`; signed by `sign.sh` with RSA-3072; its keys in `Clipboard Sync/secrets/` (git-ignored, keep them: another key can't update the app; `lineage` is the old EC key's signature of the RSA one, which lets installed copies take the update). The app bundles its own TLS library, Conscrypt (`conscrypt.sh` downloads the pinned release into `.cache/` and checks its SHA-256), and offers only the post-quantum key exchange `X25519MLKEM768`: Android's own TLS has it only with Google Play system updates or Android 17. The hub's log shows it per device (`<device>: key exchange X25519MLKEM768`) |
 | Install | `adb install -r --user <ID> "Clipboard Sync/clipboardsync.apk"` (**always with `--user`**: without it, every profile gets it; an update reaches every profile that has it), or `pm install-existing --user <ID> local.clipboardsync` once one profile has it |
 | Update | rebuild, then `adb install -r "Clipboard Sync/clipboardsync.apk"` **without** `--user` on every device that has it: the Pixel (reaches all its profiles), S9, S10, tablet and TV (`adb connect 192.168.2.14:5555` first if it isn't listed), then the desktop hub if it changed (`sudo install -m 755 x86-64_setup/config/clipboard_sync/clipboard_sync_hub.py /usr/local/bin/x86-64-setup-clipboard-sync`, `systemctl --user restart x86-64-setup-clipboard-sync`). Don't `am force-stop` the app. After installing, check that `settings get secure enabled_accessibility_services` still lists `local.clipboardsync/local.clipboardsync.ClipService` (an update can drop it: put the device's full list back, then `settings put secure accessibility_enabled 1`). **Then tell Max to tap *Allow* on the log-access prompt** in the Pixel's Owner, on the S9, S10 and tablet (Android 13+ asks again whenever the app restarts; the TV, on Android 12, doesn't ask). Check with the hub's log (`journalctl --user -u x86-64-setup-clipboard-sync`) that each device is back waiting |
-| Configure | profile running and unlocked (`am start-user -w <ID>` starts one without a screen lock in the background; `am stop-user <ID>` after), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipboardsync/.ConfigReceiver --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key <key> --es pin <SHA-256 of the certificate> --es client "$(config/clipboard_sync/clipboard_sync_device_cert.sh phone-<ID>)"` (`openssl x509 -in private/secrets/clipboard_sync_tls.crt -outform der \| sha256sum`; `--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
-| Permissions | `pm grant --user <ID> local.clipboardsync android.permission.ACCESS_LOCAL_NETWORK`; profiles 10–33 also `android.permission.POST_NOTIFICATIONS` (the "Copies here aren't sent" notification) |
+| Configure | profile running and unlocked (`am start-user -w <ID>` starts one without a screen lock in the background; `am stop-user <ID>` after), then `adb shell am broadcast --user <ID> -f 0x20 -n local.clipboardsync/.ConfigReceiver --es hosts headscale.maximilien.leclei.net --ei port 1765 --es key <key> --es pin <SHA-256 of the certificate> --es client "$("config/app/Clipboard Sync/clipboard_sync_device_cert.sh" phone-<ID>)"` (`openssl x509 -in private/secrets/clipboard_sync_tls.crt -outform der \| sha256sum`; `--es name <name>` for a device other than phone-<ID>); only adb can send it (the receiver requires `DUMP`) |
+| Permissions | `pm grant --user <ID> local.clipboardsync android.permission.ACCESS_LOCAL_NETWORK`; profiles 10–37 also `android.permission.POST_NOTIFICATIONS` (the "Copies here aren't sent" notification) |
+| Clipboard access | **Allow**, in every profile: Settings → Apps → Clipboard Sync → Clipboard access (`am start --user <ID> -a android.settings.OPEN_APP_CLIPBOARD_READ_SETTINGS -d package:local.clipboardsync`). The phone's default is *Paste only* (below, *Privacy*), under which Android refuses Clipboard Sync the copy it should send (`ClipboardService: Clipboard Sync was blocked from accessing`): received clips still arrive, the profile's own copies go nowhere, and no notification says so. GrapheneOS keeps this per app and per profile and only Settings' screen changes it (no adb command), so with the profile on screen; for many profiles at once, AGENTS.md's script (point 7); the four with a screen lock (20, 23, 28, 32) by hand |
 | Turn on | `adb shell settings put --user <ID> secure enabled_accessibility_services local.clipboardsync/local.clipboardsync.ClipService:local.brightnesssync/local.brightnesssync.SyncService` (the list holds every enabled service: keep Brightness Sync's entry) and `... secure accessibility_enabled 1`; Owner also `pm grant --user 0 local.clipboardsync android.permission.READ_LOGS` |
 | Debug | `--ez debug true` to the same broadcast: logs (tag `ClipboardSync`) what happens; Owner's watcher then logs every line it reads |
 
 Switching profiles over adb sometimes leaves an empty password-like screen: turning the screen off and on again gets past it.
 
-**Privacy:** whatever is copied anywhere (a password from Proton Pass included, images and files too) reaches the clipboard of every one of these profiles, where the foreground app can read it, and the latest image or files are in every profile's file picker: TikTok, WeChat, Meta's apps, Discord, Reddit.
+**Privacy:** whatever is copied anywhere (a password from Proton Pass included, images and files too) reaches the clipboard of every one of these profiles, and the latest image or files are in every profile's file picker: TikTok, WeChat, Meta's apps, Discord, Reddit. Apps don't read it on their own: GrapheneOS's **Clipboard access** default (Owner → Settings → Privacy → Clipboard access → *Default access for third-party apps*) is **Paste only**, one setting for the whole phone (`settings get global allow_clipboard_read` shows `0`; only Settings can write it): a third-party app reads only what it copied itself or what you paste into it. Exceptions, per app and per profile, on the same page (*Manage app access*): Clipboard Sync, *Allow* (its table above). System apps and the keyboard (HeliBoard) always have access.
 
 ## Brightness Sync in every profile
 
-Android keeps a screen brightness per profile, so switching profiles would change it. **Brightness Sync** (the app in `Brightness Sync/`, built here, Pixel only) makes it one brightness: each profile starts with the brightness last set in any profile. Installed in every profile, 0 and 10–33.
+Android keeps a screen brightness per profile, so switching profiles would change it. **Brightness Sync** (the app in `Brightness Sync/`, built here, Pixel only) makes it one brightness: each profile starts with the brightness last set in any profile. Installed in every profile, 0 and 10–37.
 
 How it works: in the profile on screen (its accessibility service is the only part that runs, and Android binds it in the profile on screen only), it writes each change of the profile's brightness and auto-brightness mode to two global settings, shared by every profile (`settings get global brightness_sync_level`, `brightness_sync_mode`). When a profile comes on screen, its copy sets the profile's brightness to them; for 2 s after that, a change to another value is taken for Android loading the profile's own brightness and undone. No network, no running Owner needed. It reads nothing on screen.
 
@@ -766,7 +865,7 @@ It belongs in **20 Headscale**, the only profile on the tailnet: the hub listens
 |---|---|
 | Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash "Pi Remote/build.sh"`; signed by `sign.sh` with RSA-3072; its keys in `Pi Remote/secrets/` (git-ignored, keep them: another key can't update the app; `lineage` is the old EC key's signature of the RSA one, which lets installed copies take the update). Bundles Conscrypt and offers only `X25519MLKEM768`, as Clipboard Sync |
 | Install | `adb install -r --user <ID> "Pi Remote/piremote.apk"` |
-| Configure | profile running and unlocked, then `adb shell am broadcast --user <ID> -f 0x20 -n local.piremote/.ConfigReceiver --es hosts 100.64.0.1 --ei port 1766 --es pin <SHA-256 of x86-64_setup/secrets/clipboard_sync_tls.crt> --es client "$(DEVICES=/home/max/app/Pi/remote-devices config/clipboard_sync/clipboard_sync_device_cert.sh pi-phone-<ID>)"` (run from x86-64_setup on the desktop); only adb can send it |
+| Configure | profile running and unlocked, then `adb shell am broadcast --user <ID> -f 0x20 -n local.piremote/.ConfigReceiver --es hosts 100.64.0.1 --ei port 1766 --es pin <SHA-256 of x86-64_setup/secrets/clipboard_sync_tls.crt> --es client "$(DEVICES=/home/max/app/Pi/remote-devices "config/app/Clipboard Sync/clipboard_sync_device_cert.sh" pi-phone-<ID>)"` (run from x86-64_setup on the desktop); only adb can send it |
 | Permissions | `pm grant --user <ID> local.piremote android.permission.ACCESS_LOCAL_NETWORK` |
 | Revoke | delete the device's line in `~/app/Pi/remote-devices` on the desktop |
 
@@ -775,7 +874,7 @@ It belongs in **20 Headscale**, the only profile on the tailnet: the hub listens
 Checked over adb (system packages only, profile by profile). GrapheneOS ships almost no bloat, and nothing was debloated by hand beyond the choices below.
 
 **GrapheneOS defaults, nothing to redo:**
-- Every secondary profile (10–33) lacks the same 16 system packages, which GrapheneOS installs only for Owner: SIM/eSIM/carrier and virtualization parts (`com.google.euiccpixel*`, `com.google.android.iwlan`, `com.google.android.rilextension`, `com.android.qns`, `com.android.rkpdapp`, `com.android.DeviceAsWebcam`, `com.android.pacprocessor`, `com.android.proxyhandler`, `com.android.statementservice`, `com.android.appsearch.*`, `com.android.compos.payload`, `com.android.microdroid.empty_payload`, `com.android.privatespace`).
+- Every secondary profile (10–37) lacks the same 16 system packages, which GrapheneOS installs only for Owner: SIM/eSIM/carrier and virtualization parts (`com.google.euiccpixel*`, `com.google.android.iwlan`, `com.google.android.rilextension`, `com.android.qns`, `com.android.rkpdapp`, `com.android.DeviceAsWebcam`, `com.android.pacprocessor`, `com.android.proxyhandler`, `com.android.statementservice`, `com.android.appsearch.*`, `com.android.compos.payload`, `com.android.microdroid.empty_payload`, `com.google.android.overlay.DeviceAsWebcam`).
 - Disabled in every profile after setup: `app.grapheneos.setupwizard`, `com.android.devicelockcontroller`, `com.android.virtualization.terminal`; in secondary profiles also `app.seamlessupdate.client`, `com.android.stk`, `com.google.android.euicc`.
 - Owner: `com.android.privatespace` not installed (Private Space unused).
 
@@ -786,9 +885,9 @@ Checked over adb (system packages only, profile by profile). GrapheneOS ships al
   adb shell settings put --user <ID> secure enabled_input_methods helium314.keyboard/.latin.LatinIME
   adb shell settings put --user <ID> secure default_input_method helium314.keyboard/.latin.LatinIME
   ```
-- AOSP keyboard (`com.android.inputmethod.latin`) **disabled until used** in every profile (0 and 10–33): hidden, and kept as Android's fallback, which turns it back on by itself if no other keyboard is left (HeliBoard broken or removed). adb can't set it (`pm disable-user` and `pm disable-until-used` are refused: *Shell cannot change component state*); Android sets it each time a profile starts while another keyboard is selected. So after installing and selecting the replacement keyboard, start each profile once (no unlock needed, works on a stopped profile) and check:
+- AOSP keyboard (`com.android.inputmethod.latin`) **disabled until used** in every profile (0 and 10–37): hidden, and kept as Android's fallback, which turns it back on by itself if no other keyboard is left (HeliBoard broken or removed). adb can't set it (`pm disable-user` and `pm disable-until-used` are refused: *Shell cannot change component state*); Android sets it each time a profile starts while another keyboard is selected. So after installing and selecting the replacement keyboard, start each profile once (no unlock needed, works on a stopped profile) and check:
   ```sh
-  for u in $(seq 10 33); do adb shell "am start-user -w $u; am stop-user -w $u"; done   # not a profile in use or one that should keep running (28, 29)
+  for u in $(seq 10 37); do adb shell "am start-user -w $u; am stop-user -w $u"; done   # not a profile in use or one that should keep running (28, 29)
   adb shell dumpsys package com.android.inputmethod.latin | grep -oE "User [0-9]+: .* enabled=[0-9]+" | sed -E 's/: .* enabled=/=/'   # 4 everywhere
   ```
   Enabling it, even for a moment, counts as using it: the state goes back to enabled (0) until the profile starts again.
