@@ -16,7 +16,7 @@ serial=$1 core=$2 game=$3 shot=${4:-}
 adb=(timeout 60 adb -s "$serial")
 package=com.retroarch.aarch64
 activity=$package/com.retroarch.browser.retroactivity.RetroActivityFuture
-layer_pattern="$activity(\$_[0-9]+)?#[0-9]+"  # The game is drawn in the activity's SurfaceView ($_<n>)
+layer_pattern="$activity(\\\$_[0-9]+)?#[0-9]+"  # The game is drawn in the activity's SurfaceView ($_<n>)
 
 # A copy of the device's settings whose saves go to a folder of its own, deleted after: a run must
 # never write a save, which Syncthing sends to every device (a blank one would replace real progress)
