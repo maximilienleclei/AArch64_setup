@@ -1,0 +1,29 @@
+// The game library's platforms this device downloads (an include list; device-local,
+// Syncthing doesn't sync it). The desktop sends every game it keeps: only these come here.
+// The first line a path matches decides: the games left out come before their platform.
+// The arcade folder's computers (MAME's PDP-1, Apple IIe): this device's MAME is the arcade one
+/19711101 Arcade/spacewar
+/19711101 Arcade/icss
+/19711101 Arcade/oregon
+// Arcade games below full speed here, or dipping (measured: AArch64_setup, this device's guide),
+// and Killer Instinct, whose hard disk image (CHD) isn't in the library
+/19711101 Arcade/pong.zip
+/19711101 Arcade/breakout.zip
+/19711101 Arcade/kinst.zip
+// The 3D arcade boards: below full speed here (measured 2026-12-11, 26-37 fps; Daytona USA 50-53 with no shader)
+/19711101 Arcade/vf.zip
+/19711101 Arcade/daytona.zip
+/19711101 Arcade/ridgerac.zip
+!/19711101 Arcade
+!/19830715 Family Computer
+!/19851020 Sega Mark III
+!/19881029 Mega Drive
+!/19890421 Game Boy
+!/19901006 Sega Game Gear
+!/19901121 Super Famicom
+!/19911213 PC Engine Super CD-ROM²
+!/19941203 PlayStation
+!/19981021 Game Boy Color
+!/20010321 Game Boy Advance
+!/20041121 Nintendo DS
+*

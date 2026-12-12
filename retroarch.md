@@ -18,8 +18,8 @@ box (the magnifier) opens RetroArch's own keyboard, which takes taps on its keys
    lines but the `//` comments) into Syncthing-Fork → the folder → Edit Folder → *Ignore Patterns*
    (Clipboard Sync brings them; in the field select all, then tap the keyboard's clipboard chip), then ✓.
    It leaves out what is each device's own: the shader presets, the DS games' picture, PPSSPP's files.
-3. The game library's include list (its file, *Which games come here*): only the platforms this device
-   plays.
+3. The game library's include list (`library/<device>.stignore`, pushed as `library/README.md` says; why each
+   line, its file, *Which games come here*): only the platforms this device plays.
 4. **Wait until RetroArch's folder is Up to Date before starting any game.** Until then the device lacks
    the BIOS files (`system/`: `disksys.rom`, `syscard3.pce`, `scph550x.bin`, `bios7.bin`, `bios9.bin`,
    `firmware.bin`, `gba_bios.bin`), so those games don't start, and the saves: a game started without its
