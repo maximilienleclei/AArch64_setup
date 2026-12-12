@@ -71,8 +71,14 @@ Start Core, the Quick Menu (the on-screen controls' RetroArch button), then Quit
 |---|---|---|
 | Video driver: Vulkan (the presets' `.slang` shaders don't run on `gl`) | Settings → Drivers → Video | `video_driver = "vulkan"` |
 | Shaders on (the presets load) | Quick Menu → Shaders → Video Shaders | `video_shader_enable = "true"` |
+| The menu's OK on the bottom button, Back on the right (every controller by the position of its buttons, as on the PCs) | Settings → Input → Menu Controls → Menu Swap OK and Cancel Buttons | `menu_swap_ok_cancel_buttons = "true"` (RetroArch's own default here) |
 | No on-screen controls (the 8BitDo FlipPad's buttons play) | Settings → User Interface → On-Screen Overlay → Display Overlay | `input_overlay_enable = "false"` |
 | No save states | the shared overrides; the device's own config too | x86-64_setup's `config/app/RetroArch/no-save-states.cfg`'s lines |
+
+In the games, every controller (the FlipPad, a Switch Pro controller) plays by the position of its buttons, as an Xbox
+controller's, and the Nintendo platforms have Nintendo's A on the bottom button: the shared remaps
+(`config/remaps/<Core>/<Core>.rmp`, x86-64_setup's `config/app/RetroArch/shared/remaps/`) do it, through Syncthing,
+nothing to set here but the remap folder, `config/remaps` (`input_remapping_directory`, the default).
 
 `retroarch.cfg` is `/storage/emulated/<user>/Android/data/com.retroarch.aarch64/files/retroarch.cfg`;
 adb writes it on the S9, the S10 and the tablet, not in the Pixel's profile 25 (the menu, then).

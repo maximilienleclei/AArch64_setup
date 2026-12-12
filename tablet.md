@@ -11,6 +11,11 @@ Use it to put the tablet back after a factory reset. Steps that need the screen 
 - Memory card: the core keeps every game's saves on `system/pcsx2/memcards/Mcd001.ps2`, the file the PCs' LRPS2 uses, synced both ways. Save states don't carry over between the cores (each core has its own `states/` folder). Let Syncthing finish before starting a PS2 game here: a game saved on two machines before the card synced leaves a conflict copy (`Mcd001.sync-conflict-*.ps2`).
 - Then check that a save made on a PC loads here and the reverse, and add the core to section 4's RetroArch notes.
 
+**Pending** (Max, once): Eden's controller, Switch A on the bottom button, as on the PCs (x86-64_setup: every controller by
+the position of its buttons, Xbox's). Eden → Settings → *Input* → Player 1: for each controller played here, its
+buttons A on the bottom one, B on the right, X on the left, Y on the top (Eden's own mapping has a Nintendo
+controller's: A on the right), saved as a profile named after the controller.
+
 ## 0. Get adb access
 
 **(Max)** Settings → About tablet → Software information → tap *Build number* 7 times. In Developer options turn on *USB debugging*, plug into the desktop and accept *Allow USB debugging?* with *Always allow* ticked.
