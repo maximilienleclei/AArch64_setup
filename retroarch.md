@@ -72,7 +72,7 @@ Start Core, the Quick Menu (the on-screen controls' RetroArch button), then Quit
 | Video driver: Vulkan (the presets' `.slang` shaders don't run on `gl`) | Settings → Drivers → Video | `video_driver = "vulkan"` |
 | Shaders on (the presets load) | Quick Menu → Shaders → Video Shaders | `video_shader_enable = "true"` |
 | The menu's OK on the bottom button, Back on the right (every controller by the position of its buttons, as on the PCs) | Settings → Input → Menu Controls → Menu Swap OK and Cancel Buttons | `menu_swap_ok_cancel_buttons = "true"` (RetroArch's own default here) |
-| Start + Select closes the game, at once (the combo that closes every game, on the PCs too) | Settings → Input → Hotkeys → Quit (Controller Combo); Settings → User Interface → *Confirm Quit* off | `input_quit_gamepad_combo = "4"`, `quit_press_twice = "false"` |
+| Start + Select closes the game, at once (the combo that closes every game, on the PCs too) | Settings → Input → Hotkeys → Quit (Controller Combo), and *Confirm Quit* off in the same menu | `input_quit_gamepad_combo = "4"`, `quit_press_twice = "false"` |
 | Down + Select opens the menu (as on the PCs) | Settings → Input → Hotkeys → Menu Toggle (Controller Combo) | `input_menu_toggle_gamepad_combo = "9"` |
 | No on-screen controls (the 8BitDo FlipPad's buttons play) | Settings → User Interface → On-Screen Overlay → Display Overlay | `input_overlay_enable = "false"` |
 | No save states | the shared overrides; the device's own config too | x86-64_setup's `config/app/RetroArch/no-save-states.cfg`'s lines |
