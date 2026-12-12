@@ -426,6 +426,8 @@ No Google Play: Molly gets its notifications over its own WebSocket instead of G
 
 Installed and set up by the steps of `retroarch.md` (Syncthing first, storage access, cores, settings, presets); what this device chose is below.
 
+**Pending** **(Max)**, in RetroArch's menu (adb can't write profile 25's `retroarch.cfg`): the controller combos of `retroarch.md` §4, Quit (Controller Combo) *Start + Select*, Menu Toggle (Controller Combo) *Down + Select*, *Confirm Quit* off; then Quit from the menu so it saves.
+
 Done (2026-12-09): the RetroArch folder's ignore patterns (x86-64_setup's `RetroArch.stignore`, pasted), its storage access, the cores of `retroarch.md`'s table for its platforms, Vulkan, shaders on, no on-screen controls (through the 2048 core, `retroarch.md` §4), the PCs' presets written in (the media index).
 
 Its presets (measured 2026-12-09 with RetroArch's frame counter, as SurfaceFlinger lists no layer of profile 25's RetroArch): the PCs', every one: the Philips 27PS55 CRT on full crt-guest-advanced (Famicom, Super Famicom, PC Engine CD, PlayStation), `crt/crt-guest-advanced-ntsc` (Mark III, Mega Drive), `handheld/gameboy`, `handheld/authentic_gbc`, x86-64_setup's Game Gear one, `handheld/ags001`: 60 fps each.
