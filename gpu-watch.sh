@@ -22,8 +22,13 @@ starlte) light=$top; heavy="" ;;  # S9, 572 MHz top: every core
 *) echo "$(date '+%F %T') not an S9 or S10" >> $log; exit 1 ;;
 esac
 # One copy only: another start while one runs (its PID in the file, still this script) ends here
+# (its command line exactly: the file outlives a restart, and boots hand out much the same PIDs, so
+# the old PID can be the shell starting this one, whose command line names the script too)
 old=$(cat $pidfile 2>/dev/null)
-if [ -n "$old" ] && grep -q gpu-watch "/proc/$old/cmdline" 2>/dev/null; then exit 0; fi
+if [ -n "$old" ] && [ "$old" != $$ ] && [ "$(tr '\0' ' ' < "/proc/$old/cmdline" 2>/dev/null)" = "sh /data/local/tmp/gpu-watch.sh " ]; then
+	echo "$(date '+%F %T') already running ($old)" >> $log
+	exit 0
+fi
 echo $$ > $pidfile
 echo "$(date '+%F %T') start: lowest $lowest, light $light, top $top, heavy: $heavy" >> $log
 front=0 last_pid='' core='' n=0
