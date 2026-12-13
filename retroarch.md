@@ -98,10 +98,12 @@ names have `∶`, which RetroArch's menu font lacks), in release order, with the
 and the core that plays it (`/data/user/<user>/<package>/cores/<core>_libretro_android.so`). A game the desktop
 keeps or lets go is in or out of the list within minutes; its file can take longer to come. Don't scan the
 content folder (Import Content) here: that writes RetroArch's own lists into the same folder, beside these.
-History and favourites stay in that folder too (the desktop leaves them alone).
+RetroArch keeps its History (and Favourites) in that folder's `builtin/` and its play times in its `logs/`:
+the device's own, which Syncthing leaves out (`RetroArch.stignore`) and the desktop doesn't touch. When the
+folder was set, the History the device had (`playlists/builtin/content_history.lpl`) was copied there.
 
-**Pending** (every device): `playlist_directory` above isn't set yet. Set it once the desktop has been rebuilt
-with x86-64_setup's commit "Android RetroArch playlists" and its `device_playlists/` has reached the device.
+**Pending** (the Pixel, profile 25): `playlist_directory` isn't set there yet (the menu, in profile 25), nor its
+`.stignore` updated with the `device_playlists` lines (the media index, `phone.md`).
 
 ## 5. Presets, measured
 
