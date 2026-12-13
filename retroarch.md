@@ -110,18 +110,38 @@ game, 68 for Midway's 54.7 Hz boards, 51 for Star Wars, which MAME runs at 41.0 
 Only faithful looks (2026-12-10): a platform's real look (the Philips CRT, a handheld's own screen) or that look's fast
 version (the Philips CRT's fast and fastest, `authentic_gbc_fast`); never a generic stand-in, the zfast family
 (`crt/zfast-crt-curvature`, `handheld/zfast-lcd`): a platform none of those holds on a device stays off it.
-On the S9 and the S10 the uncapped rate doesn't vouch for a **look**: capped, their GPU stays at a low
-clock (the S9's Mali, s9.md), so a shader that runs far above 75 uncapped can miss 60 at the game's own
-speed (Sonic with the fastest Philips CRT: 103–121 uncapped, 48 capped, 2026-12-10). There a platform's
-look is judged capped, the counter read for a minute (two readings), and the SurfaceFlinger figures
-(`retroarch-fps.sh`) don't count either: they had read 59–60 for that Sonic. A higher GPU clock would hold the fastest Philips CRT (Sonic
-59.4–59.8 on both with the clock at its maximum, 2026-12-11), but only root sets it: the power service
-(`android.hardware.power-service.pixel-libperfmgr`, `/vendor/etc/powerhint.json`) rewrites
-`/sys/kernel/gpu/gpu_min_clock` as apps start; the governors (Booster, Static) and the Mali driver's
-`highspeed_clock`/`highspeed_load` don't raise it; its *expensive rendering* mode (`service call
-android.hardware.power.IPower/default 1 i32 6 i32 1`, adb root) reaches the maximum on the S10 only (338 MHz
-on the S9: a dip to 55.5), until a restart. The S10 needs it for its CRT consoles: a root watcher started at boot keeps it on (s10.md, *GPU clock*, *Root watcher*); the S9 is left as it is (no PC re-applying it, no Magisk module). The other devices' uncapped
-figures agreed with their capped runs (the Pixel, the TV and the MacBook checked on 2026-12-10).
+On the S9 and the S10 the uncapped rate doesn't vouch for a **look**: capped, Android lets their GPU sink
+to a low clock between frames, so a shader that runs far above 75 uncapped can miss 60 at the game's own
+speed (Sonic with the fastest Philips CRT: 103–121 uncapped, 48 capped, 2026-12-10). There a look is
+judged capped with the GPU watcher running (below): a reading every 30 s for 5 minutes, RetroArch's counter
+and SurfaceFlinger's frame times (late frames: gaps over 25 ms), and over 15 minutes for a look that
+heats the GPU, since heat lowers its clock (the thermal limit on the G3D sensor: the S10 from 65 °C, held
+at 88; the S9 from 80, held at 88). The other devices' uncapped figures agreed with their capped runs (the
+Pixel, the TV and the MacBook checked on 2026-12-10).
+
+**GPU watcher** (the S9 and the S10): `gpu-watch.sh` (this repository), run as root from
+`/data/local/tmp`, raises the GPU's minimum clock (`/sys/kernel/gpu/gpu_min_clock`) while RetroArch is the
+app in front, to the floor of the core it runs, and gives the lowest step back when RetroArch leaves. The
+power service (`/vendor/etc/powerhint.json`) writes the minimum back whenever an app starts or the screen
+is touched, so the watcher checks every second; only root writes it, and nothing else raises it (the
+governors, the Mali driver's `highspeed_clock`, RetroArch's sustained performance mode; the power
+service's *expensive rendering* mode reaches 572 MHz on the S10 but 338 on the S9, and turns itself off).
+The floors: on the S10 572 MHz of its 702, and 702 for the Mega Drive and Mark III cores (Genesis Plus GX,
+Gearsystem); on the S9 its top, 572, for every core. The maximum stays the top of the table, and heat
+still lowers it. Root is adb's: at every boot Termux:Boot runs `gpu-boot.sh` (Termux's
+`~/.termux/boot/`), which connects Termux's adb to the phone's own adbd (127.0.0.1:5555, *Rooted
+debugging* on), restarts adbd as root and starts the watcher. adbd then stays root until the next restart:
+back to the shell user (`adb unroot`), it would end the watcher. One copy only (its PID in
+`/data/local/tmp/gpu-watch.pid`); its log is `/data/local/tmp/gpu-watch.log`, the boot script's is
+Termux's `~/gpu-boot.log`. A frequency in `/data/local/tmp/gpu-floor` replaces every floor while the file
+exists (for measuring). Set up from a PC with `./gpu-watch-setup.sh <adb serial>` (adb as root): it
+installs Termux and Termux:Boot (their GitHub builds, debuggable, so `run-as com.termux` reaches Termux's
+files), unpacks Termux's bootstrap, installs adb in Termux from packages downloaded on the PC (Termux's
+`apt` can't resolve names through `run-as`), authorises Termux's adb key, puts the two scripts in place and
+runs the boot script once, which also takes Termux:Boot out of the *stopped* state of a never-opened app.
+Where the system rewrites `/data/misc/adb/adb_keys` (the S9's /e/OS), the key is accepted on the
+*Allow USB debugging* prompt, which the script taps after checking its fingerprint. Run it again after
+changing either script.
 
 Measuring:
 
