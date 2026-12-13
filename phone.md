@@ -927,7 +927,8 @@ Tested including with the phone's Wi-Fi off (on mobile data). The phone opens an
 
 Limits:
 - **Only while profile 20 is in front.** It doesn't run in the background (since 2026-12-01; *Profile permissions and locks*): leaving it stops Tailscale and the tunnel, so the phone is reachable over adb only from inside profile 20. To have the tunnel survive switching profiles, allow 20 to run in the background again (Owner → Settings → System → Multiple users → Headscale).
-- **A dead connection** is dropped by the desktop after 90 s (x86-64_setup's `/etc/ssh/sshd_config.d/11-x86-64-setup-keepalive.conf`), which frees port 15555 for the next one.
+- **A dead connection** is dropped by the desktop after 90 s (x86-64_setup's `/etc/ssh/sshd_config.d/11-x86-64-setup-keepalive.conf`), which frees port 15555 for the next one. Until then a new one fails with *remote port forwarding failed for listen port 15555*; `sudo kill` the old `sshd-session` that holds it (`sudo ss -ltnp | grep 15555` on the desktop) to free it at once.
+- **Host key verification failed**: the desktop's host key changed. In Acode, Ctrl+C, `ssh-keygen -R 100.64.0.1`, then `ssh desktop true` and accept the key only if its fingerprint is the desktop's (`ssh-keygen -lf /var/lib/x86-64-setup-ssh/ssh_host_ed25519_key.pub` there: `SHA256:ciWn/3nqeac8ziAhEAcu1+MJ0cvBXoZaFIjtP9KPstY`), then `tunnel` again.
 
 ## Not captured here (do these too)
 
