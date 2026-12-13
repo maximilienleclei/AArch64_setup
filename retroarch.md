@@ -94,8 +94,11 @@ ladders (*Shared RetroArch settings*) where it misses full speed (no dips, below
 device's file, and keep a copy of its files in `retroarch/<device>/config/` (this repository; `retroarch/README.md`). Put a preset in place with `adb push <file> "<RetroArch folder>/config/<Core>/"`; in a
 profile adb can't write, through the media index: `content insert --user 25 --uri
 content://media/external/file --bind _display_name:s:<name> --bind relative_path:s:RetroArch/config/<Core>/`,
-then `adb exec-in "content write --user 25 --uri content://media/external/file/<id>" < <file>` (`<id>` from
-`content query --user 25 --uri content://media/external/file --projection _id --where "_data='<path>'"`).
+then the file pushed to `/data/local/tmp/` and, in `adb shell`, `content write --user 25 --uri
+content://media/external/file/<id> < /data/local/tmp/<file>` (`<id>` from `content query --user 25 --uri
+content://media/external/file --projection _id --where "_data='<path>'"`): piped in through `adb exec-in`, the
+write ends without an error and writes nothing (2026-12-13). Profile 25 must be the one in front: it can't run
+in the background (phone.md, *25 – RetroArch*).
 
 A game that costs more than its platform's measured one (a Super Famicom game with an extra chip, say)
 gets a game preset of its own, one rung down: `config/<Core>/<the game's file name, without its extension>.slangp` (RetroArch
