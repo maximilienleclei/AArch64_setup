@@ -49,7 +49,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 25 | RetroArch | none | – | no | no |
 | 26 | Reddit | none | – | no | no |
 | 27 | Google | none | – | no | no |
-| 28 | Proton | **yes** | 2 | **yes** | **yes** |
+| 28 | Proton | **yes** | 2 | no | **yes** |
 | 29 | Meta | none | – | **yes** | no |
 | 30 | D-BOX | none | – | no | no |
 | 31 | Tencent | none | – | no | **yes** |
@@ -62,7 +62,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 
 Profiles without a screen lock still have their own encryption, but it unlocks without any input when you switch to them. GrapheneOS also blocks the microphone for profiles running in the background (`no_record_audio`); that is automatic, not a setting.
 
-*Run in background* is the user restriction `no_run_in_background` (shown by `dumpsys user`); only Owner's Settings can change it (`pm set-user-restriction` from adb is refused). A profile without it is stopped as soon as you switch away. At most **5 profiles run at once**, Owner and the one in front included (fixed in GrapheneOS, no setting), so 3 places are left; Proton, Meta and Headscale use them (Headscale for adb Tunnel), so none is pushed out. Nothing starts them after a restart: open each once (Proton and Headscale unlock with their password), then go back to the one in use.
+*Run in background* is the user restriction `no_run_in_background` (shown by `dumpsys user`); only Owner's Settings can change it (`pm set-user-restriction` from adb is refused). A profile without it is stopped as soon as you switch away. At most **5 profiles run at once**, Owner and the one in front included (fixed in GrapheneOS, no setting). A switch starts the new profile before it stops the one left, so for that moment one more counts: only **two** profiles run in the background, Meta and Headscale (Headscale for adb Tunnel). With a third, each switch to a profile not yet running stopped the least recently used background one, and Android restarted it locked, its apps not running until its password: Proton ran that way, its notifications (Proton Calendar's reminders) missing, so it doesn't run in the background, and its notifications reach other profiles only while it is still running after use. Nothing starts Meta and Headscale after a restart: open each once (Headscale unlocks with its password), then go back to the one in use.
 
 **Night Light** (each profile its own): *Scheduled at a custom time*, 17:00–07:00, in every profile but 17 rednote (off, 21:00–09:00 left as found). A fixed schedule rather than *Sunset to sunrise*, which needs location. Over adb: `settings put --user <ID> secure night_display_auto_mode 1`, `night_display_custom_start_time 61200000`, `night_display_custom_end_time 25200000` (milliseconds after midnight). The S9 and S10 have it on the same schedule (their own files); the TV has none.
 
@@ -102,7 +102,7 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 | 34 | Epic | 6 | purple (`#AF5CF7`) |
 | 35 | Radio Garden | 4 | green (`#1EA446`) |
 | 36 | Valve | 5 | red (`#E46962`) |
-| 37 | Alibaba | 5 | grey |
+| 37 | Alibaba | 5 | orange (`#FA903E`) |
 
 ## Home screens
 
