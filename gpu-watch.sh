@@ -8,6 +8,9 @@
 # the GPU's table, and heat still wins: the thermal limit (G3D past 65 °C on the S10, 80 on the S9; held at 88) lowers it.
 # A frequency in /data/local/tmp/gpu-floor, if the file exists, replaces every floor (for
 # measuring). Logs each change to /data/local/tmp/gpu-watch.log.
+# Being root and always running, it also answers Clipboard Sync's log-access prompt (phone.md,
+# *Clipboard Sync*), which Android shows after each restart: every 2 s it looks at the window in
+# front, and on that prompt, for Clipboard Sync only, taps *Allow one-time access*.
 gpu=/sys/kernel/gpu
 override=/data/local/tmp/gpu-floor
 log=/data/local/tmp/gpu-watch.log
@@ -31,8 +34,30 @@ if [ -n "$old" ] && [ "$old" != $$ ] && [ "$(tr '\0' ' ' < "/proc/$old/cmdline" 
 fi
 echo $$ > $pidfile
 echo "$(date '+%F %T') start: lowest $lowest, light $light, top $top, heavy: $heavy" >> $log
-front=0 last_pid='' core='' n=0
+front=0 last_pid='' core='' n=0 tick=0 prompt=''
+ui=/data/local/tmp/gpu-watch-ui.xml
+allow_logs() {  # The log-access prompt in front: Clipboard Sync's gets its Allow tapped, another app's is left (once)
+	uiautomator dump $ui >/dev/null 2>&1
+	dump=$(cat $ui 2>/dev/null); rm -f $ui
+	if ! echo "$dump" | grep -q 'text="Allow Clipboard Sync to access all device logs?" resource-id="com.android.systemui:id/log_access_dialog_title"'; then
+		echo "$(date '+%F %T') a log-access prompt for another app: left alone" >> $log
+		return 1
+	fi
+	# shellcheck disable=SC2046 # The four numbers of the button's bounds, split on purpose
+	set -- $(echo "$dump" | grep -oE 'resource-id="com.android.systemui:id/log_access_dialog_allow_button"[^>]*bounds="[^"]*"' | grep -oE '[0-9]+' | tail -4)
+	[ $# = 4 ] || return 1
+	input tap $((($1 + $3) / 2)) $((($2 + $4) / 2))
+	echo "$(date '+%F %T') Clipboard Sync's log-access prompt: allowed" >> $log
+}
 while :; do
+	tick=$((tick + 1))
+	if [ $((tick % 2)) = 0 ]; then
+		focus=$(dumpsys window displays 2>/dev/null | grep -m1 mCurrentFocus)
+		case $focus in
+		*LogAccessDialogActivity*) [ "$prompt" = "$focus" ] || { allow_logs || prompt=$focus; } ;;
+		*) prompt='' ;;
+		esac
+	fi
 	pid=$(pidof com.retroarch.aarch64)
 	if [ -n "$pid" ] && grep -qx "$pid" /dev/cpuset/top-app/cgroup.procs 2>/dev/null; then
 		n=$((n + 1))

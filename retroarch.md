@@ -134,7 +134,10 @@ debugging* on), restarts adbd as root and starts the watcher. adbd then stays ro
 back to the shell user (`adb unroot`), it would end the watcher. One copy only (its PID in
 `/data/local/tmp/gpu-watch.pid`); its log is `/data/local/tmp/gpu-watch.log`, the boot script's is
 Termux's `~/gpu-boot.log`. A frequency in `/data/local/tmp/gpu-floor` replaces every floor while the file
-exists (for measuring). Set up from a PC with `./gpu-watch-setup.sh <adb serial>` (adb as root): it
+exists (for measuring). Being root and always running, it also answers Clipboard Sync's log-access prompt
+(phone.md, *Clipboard Sync*), shown after each restart: every 2 s it looks at the window in front
+(`dumpsys window displays`), and on that prompt, for Clipboard Sync only (its title read through
+`uiautomator dump`), taps *Allow one-time access*; another app's prompt is left alone. Set up from a PC with `./gpu-watch-setup.sh <adb serial>` (adb as root): it
 installs Termux and Termux:Boot (their GitHub builds, debuggable, so `run-as com.termux` reaches Termux's
 files), unpacks Termux's bootstrap, installs adb in Termux from packages downloaded on the PC (Termux's
 `apt` can't resolve names through `run-as`), authorises Termux's adb key, puts the two scripts in place and
