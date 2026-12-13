@@ -41,7 +41,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 17 | rednote | none | – | no | no |
 | 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
-| 20 | Headscale | **yes** (password) | 2 | no | no |
+| 20 | Headscale | **yes** (password) | 2 | yes | no |
 | 21 | Jellyfin | none | – | no | no |
 | 22 | Molly | none | – | no | no |
 | 23 | Brave | **yes** | 3 | no | **yes** |
@@ -62,7 +62,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 
 Profiles without a screen lock still have their own encryption, but it unlocks without any input when you switch to them. GrapheneOS also blocks the microphone for profiles running in the background (`no_record_audio`); that is automatic, not a setting.
 
-*Run in background* is the user restriction `no_run_in_background` (shown by `dumpsys user`); only Owner's Settings can change it (`pm set-user-restriction` from adb is refused). A profile without it is stopped as soon as you switch away. At most **5 profiles run at once**, Owner and the one in front included (fixed in GrapheneOS, no setting), so 3 places are left; only Proton and Meta use them (Headscale and Brave stopped running in the background on 2026-12-01), so neither is pushed out any more. Nothing starts them after a restart: open each once (Proton unlocks with its password), then go back to the one in use.
+*Run in background* is the user restriction `no_run_in_background` (shown by `dumpsys user`); only Owner's Settings can change it (`pm set-user-restriction` from adb is refused). A profile without it is stopped as soon as you switch away. At most **5 profiles run at once**, Owner and the one in front included (fixed in GrapheneOS, no setting), so 3 places are left; Proton, Meta and Headscale use them (Headscale for adb Tunnel), so none is pushed out. Nothing starts them after a restart: open each once (Proton and Headscale unlock with their password), then go back to the one in use.
 
 **Night Light** (each profile its own): *Scheduled at a custom time*, 17:00–07:00, in every profile but 17 rednote (off, 21:00–09:00 left as found). A fixed schedule rather than *Sunset to sunrise*, which needs location. Over adb: `settings put --user <ID> secure night_display_auto_mode 1`, `night_display_custom_start_time 61200000`, `night_display_custom_end_time 25200000` (milliseconds after midnight). The S9, S10 and TV have no night light.
 
@@ -913,7 +913,24 @@ Paired with the desktop. GrapheneOS has no root here, so the port cannot be fixe
   - **Screen timeout.** Every profile turns the screen off after 30 s, which brings the lock screen back mid-work: raise it while working in a profile and put it back after (`settings put --user <ID> system screen_off_timeout 600000`, then `30000`).
 - Leave Wireless debugging off when it is not needed: while on, any computer on the home Wi-Fi can ask to pair (it still needs the code shown on the phone).
 
+## adb Tunnel (the phone's adb on the desktop, by itself)
+
+**adb Tunnel** (the app in `adb Tunnel/`, package `local.adbtunnel`, built here) puts the Pixel's adb on the desktop's `localhost:15555`, whatever profile is in front and wherever the phone is, with nothing typed: on the desktop, `adb connect localhost:15555`; from another computer, `ssh -fNL 15555:127.0.0.1:15555 desktop` first. It lives in **20 Headscale**, the only profile on the tailnet, which is allowed to run in the background (Owner → Settings → System → Multiple users → Headscale), so it stays up while another profile is in front. Plain adb can't do this: Proton VPN's lockdown keeps the home network out of the other profiles, and a VPN carries only its own profile's apps, so adbd (the system's) answers nothing that comes in through 20's Tailscale. The app reaches out instead: it keeps one TLS connection waiting at the desktop's relay (x86-64_setup's `config/app/adb Tunnel/adb_tunnel.py`, on `100.64.0.1:1767`, the tailnet only), and when the desktop's adb connects to `localhost:15555` it joins that connection to adbd on the phone's own loopback (`127.0.0.1:5555`). It starts when profile 20 starts and is unlocked, and after an update; a notification (minimised) says *Ready* or *Waiting for the desktop*. Behind Clipboard Sync's certificates (certificate `adb-phone-20`), accepted only while listed in the desktop's `~/app/adb Tunnel/devices`.
+
+adb must still be listening on port 5555 (*adb without a cable* above): it closes at every restart, so after one, Wireless debugging from Owner, then `adb tcpip 5555`, as before. Measured 2026-12-12: about 0.9 MB/s through Tailscale's relay servers (a 20 MB pull in 21 s), plenty for commands and screenshots.
+
+| What | How |
+|---|---|
+| Build | `JAVA_HOME=<JDK 17+> ANDROID_SDK=<SDK with platforms;android-35, build-tools;35.0.0> bash "adb Tunnel/build.sh"`; signed by `sign.sh` with RSA-3072; its keys in `adb Tunnel/secrets/` (git-ignored, keep them: another key can't update the app). Bundles Conscrypt and offers only `X25519MLKEM768`, as Clipboard Sync |
+| Install | `adb install -r --user 20 "adb Tunnel/adbtunnel.apk"` (an update restarts it by itself) |
+| Permissions | `pm grant --user 20 local.adbtunnel android.permission.POST_NOTIFICATIONS` and `... android.permission.ACCESS_LOCAL_NETWORK`; `dumpsys deviceidle whitelist +local.adbtunnel` (its network in Doze, screen off) |
+| Configure | profile 20 running and unlocked, then `adb shell am broadcast --user 20 -f 0x20 -n local.adbtunnel/.ConfigReceiver --es hosts 100.64.0.1 --ei port 1767 --es pin <SHA-256 of the certificate> --es client "$(DEVICES="$HOME/app/adb Tunnel/devices" bash "config/app/Clipboard Sync/clipboard_sync_device_cert.sh" adb-phone-20)"` (on the desktop, from x86-64_setup; `openssl x509 -in /etc/x86-64-setup/clipboard_sync_tls.crt -outform der \| sha256sum`); only adb can send it (the receiver requires `DUMP`) |
+| Start | the first time, `adb shell am start-foreground-service --user 20 -n local.adbtunnel/.TunnelService` (a broadcast may not start it; the service, too, only adb can start from outside) |
+| Debug | `--ez debug true` to the same broadcast, then `adb logcat -s AdbTunnel`; the desktop's side: `journalctl --user -u x86-64-setup-adb-tunnel` |
+
 ## adb away from home (reverse tunnel from Acode)
+
+The fallback when adb Tunnel can't help (its relay or app broken): the same port, so only while the relay is stopped (`systemctl --user stop x86-64-setup-adb-tunnel` on the desktop).
 
 Tested including with the phone's Wi-Fi off (on mobile data). The phone opens an SSH connection to the desktop over the tailnet and carries its own adb port back with it, so nothing new is open to the internet: the port appears only on the desktop's localhost.
 
@@ -922,11 +939,11 @@ Tested including with the phone's Wi-Fi off (on mobile data). The phone opens an
    ```sh
    echo "while true; do ssh remote-adb; sleep 10; done" > /usr/local/bin/tunnel; chmod +x /usr/local/bin/tunnel
    ```
-   It reconnects by itself when the network changes. It stops when you leave profile 20 (it doesn't run in the background), so adb works only while 20 is in front. Close the terminal tab to stop it.
+   It reconnects by itself when the network changes. It keeps running when another profile comes to the front (20 runs in the background). Close the terminal tab to stop it.
 3. **On the desktop:** `adb connect localhost:15555`, then `adb -s localhost:15555 …`.
 
 Limits:
-- **Only while profile 20 is in front.** It doesn't run in the background (since 2026-12-01; *Profile permissions and locks*): leaving it stops Tailscale and the tunnel, so the phone is reachable over adb only from inside profile 20. To have the tunnel survive switching profiles, allow 20 to run in the background again (Owner → Settings → System → Multiple users → Headscale).
+- **Profile 20 runs in the background** (*Profile permissions and locks*), so Tailscale and the tunnel survive switching profiles; after a restart, open and unlock 20 once.
 - **A dead connection** is dropped by the desktop after 90 s (x86-64_setup's `/etc/ssh/sshd_config.d/11-x86-64-setup-keepalive.conf`), which frees port 15555 for the next one. Until then a new one fails with *remote port forwarding failed for listen port 15555*; `sudo kill` the old `sshd-session` that holds it (`sudo ss -ltnp | grep 15555` on the desktop) to free it at once.
 - **Host key verification failed**: the desktop's host key changed. In Acode, Ctrl+C, `ssh-keygen -R 100.64.0.1`, then `ssh desktop true` and accept the key only if its fingerprint is the desktop's (`ssh-keygen -lf /var/lib/x86-64-setup-ssh/ssh_host_ed25519_key.pub` there: `SHA256:ciWn/3nqeac8ziAhEAcu1+MJ0cvBXoZaFIjtP9KPstY`), then `tunnel` again.
 
