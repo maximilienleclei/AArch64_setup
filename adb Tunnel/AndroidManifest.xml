@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="local.adbtunnel">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The phone's own adbd, on its loopback (granted over adb, in case
+         Android counts it as the local network). -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false">
+
+        <!-- Keeps a connection to the desktop's relay waiting, and joins it to
+             adbd when the desktop's adb comes. Exported to adb alone (DUMP, as
+             ConfigReceiver): `am start-foreground-service` starts it the first
+             time, which a broadcast can't. -->
+        <service
+            android:name=".TunnelService"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Carries this phone's adb to the owner's desktop over their tailnet" />
+        </service>
+
+        <!-- Starts the service when the profile starts (BOOT_COMPLETED comes
+             to each profile once it is unlocked) and after an update. -->
+        <receiver
+            android:name=".StartReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Configured over adb only: DUMP is held by the adb shell and can't
+             be obtained by an app, so no app can point this one elsewhere. -->
+        <receiver
+            android:name=".ConfigReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+</manifest>
