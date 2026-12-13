@@ -94,7 +94,7 @@ adb writes it on the S9, the S10 and the tablet, not in the Pixel's profile 25 (
 
 The desktop writes each device's playlists (x86-64_setup's Digital Play Interface,
 `play/android_playlists.py`, every 5 minutes) into the synced RetroArch folder's `device_playlists/<device>/`, one per
-platform, named as its library folder (`19941203 PlayStation`), and on the phones three blank ones after them (names of no-break spaces: room to scroll the last platforms above the 8BitDo FlipPad): the games it sends that the device's include list
+platform, named as its library folder (`19941203 PlayStation`), and on the phones five blank ones after them (names of no-break spaces: room to scroll the last platforms above the 8BitDo FlipPad): the games it sends that the device's include list
 (`library/<device>.stignore`) lets through, each labelled with its release date and its name as the
 desktop's game list spells it (`1987-01-14 Zelda II: The Adventure of Link`, with a real `:`: the file
 names have `∶`, which RetroArch's menu font lacks), in release order, with the device's own path to the file
