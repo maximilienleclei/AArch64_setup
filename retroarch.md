@@ -81,6 +81,7 @@ Start Core, the Quick Menu (the on-screen controls' RetroArch button), then Quit
 | RetroArch opens on the Playlists tab (the phones) | Settings → User Interface → Startup Page → Playlists | `menu_startup_page = "5"` (0 Main Menu, 1 History, 2 Favourites, 3 Contentless Cores, 4 Explore, 5 Playlists) |
 | The Main Menu holds Net-play, Online Updater and Quit only (the phones) | Settings → User Interface → Menu Item Visibility → Main Menu: Load Core, Load Content, Information, Configuration File off | `menu_show_load_core = "false"`, `menu_show_load_content = "false"`, `menu_show_information = "false"`, `menu_show_configurations = "false"` |
 | No box-art frame beside each game (the desktop's playlists have no pictures; the phones) | Settings → User Interface → Appearance → Thumbnails view (portrait and landscape): Disabled | `materialui_thumbnail_view_portrait = "0"`, `materialui_thumbnail_view_landscape = "0"` |
+| Each game one line, its name: no core, runtime or last played under it (the phones) | Settings → Playlists → Show Playlist Sub-Labels: off | `playlist_show_sublabels = "false"` |
 | The games' lists are the desktop's (below, *Playlists*) | Settings → Directory → Playlists | `playlist_directory = "<RetroArch folder>/device_playlists/<device>"` (`<device>`: its Syncthing name, `s9`, `s10`, `tablet`, `phone`, `tv`; in the Pixel's profile 25 through the menu's folder browser, as the controller profiles) |
 
 In the games, every controller (the FlipPad, a Switch Pro controller) plays by the position of its buttons, as an Xbox
@@ -106,7 +107,7 @@ RetroArch keeps its History (and Favourites) in that folder's `builtin/` and its
 the device's own, which Syncthing leaves out (`RetroArch.stignore`) and the desktop doesn't touch. When the
 folder was set, the History the device had (`playlists/builtin/content_history.lpl`) was copied there.
 
-**Pending** (the Pixel, profile 25): the Playlists tab's entries, the Startup Page, the Main Menu and the Thumbnails view above; its RetroArch folder's ignore patterns lack the two `device_playlists` lines
+**Pending** (the Pixel, profile 25): the Playlists tab's entries, the Startup Page, the Main Menu, the Thumbnails view and the Sub-Labels above; its RetroArch folder's ignore patterns lack the two `device_playlists` lines
 (Syncthing-Fork → the folder → Edit Folder → *Ignore Patterns*, `phone.md`); its History wasn't copied over.
 
 ## 5. Presets, measured
