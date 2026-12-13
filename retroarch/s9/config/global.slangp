@@ -1,4 +1,5 @@
 #reference "../shaders/shaders_slang/crt/crt-guest-advanced-fastest.slangp"
+fcompat = "1.000000"
 AS = "0.000000"
 CP = "-1.000000"
 WP = "-70.000000"
