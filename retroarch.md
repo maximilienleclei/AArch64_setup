@@ -108,7 +108,7 @@ RetroArch keeps its History (and Favourites) in that folder's `builtin/` and its
 the device's own, which Syncthing leaves out (`RetroArch.stignore`) and the desktop doesn't touch. When the
 folder was set, the History the device had (`playlists/builtin/content_history.lpl`) was copied there.
 
-**Pending**: the tablet, a game's menu with Run only (it wasn't on adb). The Pixel, profile 25: the Playlists tab's entries, the Startup Page, the Main Menu, the Thumbnails view, the Sub-Labels and a game's menu above; its RetroArch folder's ignore patterns lack the two `device_playlists` lines
+**Pending** (the Pixel, profile 25): the Playlists tab's entries, the Startup Page, the Main Menu, the Thumbnails view, the Sub-Labels and a game's menu above; its RetroArch folder's ignore patterns lack the two `device_playlists` lines
 (Syncthing-Fork → the folder → Edit Folder → *Ignore Patterns*, `phone.md`); its History wasn't copied over.
 
 ## 5. Presets, measured

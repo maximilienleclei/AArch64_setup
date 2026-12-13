@@ -301,7 +301,7 @@ Everything else at Eden's defaults: handheld mode, resolution 1× (`resolution_s
 
 Samsung's own system (user build): no rooted debugging, so no permanent fixed port.
 
-1. With the cable once: `adb tcpip 5555`. Until the next restart: `adb connect 192.168.2.145:5555` on the home Wi-Fi.
+1. With the cable once: `adb tcpip 5555`. Until the next restart: `adb connect 192.168.2.22:5555` on the home Wi-Fi.
 2. After a restart: tap the **Wireless debugging** tile in quick settings (Developer options → *Quick settings developer tiles* → Wireless debugging; home Wi-Fi is "always allowed"), find the port with `adb mdns services`, `adb connect IP:PORT`, then `adb tcpip 5555` again.
 
 ### Tailscale (removed)
