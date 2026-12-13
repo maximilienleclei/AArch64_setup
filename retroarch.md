@@ -123,7 +123,8 @@ Pixel, the TV and the MacBook checked on 2026-12-10).
 `/data/local/tmp`, raises the GPU's minimum clock (`/sys/kernel/gpu/gpu_min_clock`) while RetroArch is the
 app in front, to the floor of the core it runs, and gives the lowest step back when RetroArch leaves. The
 power service (`/vendor/etc/powerhint.json`) writes the minimum back whenever an app starts or the screen
-is touched, so the watcher checks every second; only root writes it, and nothing else raises it (the
+or a controller is touched (every few seconds in play, to 156 or 377 MHz, and each time the sound chops),
+so the watcher looks for RetroArch every second and, while it is in front, puts the floor back within 0.1 s; only root writes it, and nothing else raises it (the
 governors, the Mali driver's `highspeed_clock`, RetroArch's sustained performance mode; the power
 service's *expensive rendering* mode reaches 572 MHz on the S10 but 338 on the S9, and turns itself off).
 The floors: on the S10 572 MHz of its 702, and 702 for the Mega Drive and Mark III cores (Genesis Plus GX,

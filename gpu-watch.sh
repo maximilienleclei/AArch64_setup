@@ -2,8 +2,9 @@
 # *GPU watcher*), as root, from /data/local/tmp/gpu-watch.sh; started at boot by gpu-boot.sh, it runs
 # until the next restart. Android's governor lets the GPU sink to its lowest clock between frames
 # and the CRT looks then miss frames; the power service also writes the minimum back whenever an
-# app starts or the screen is touched. So every second, while RetroArch is the app in front: the
-# minimum is the floor of the core it runs (below), set again if anything changed it. RetroArch
+# app starts or the screen or a controller is touched (every few seconds in play, to 156 or 377
+# MHz: the sound then chops). So every second it looks for RetroArch in front, and while it is
+# there the minimum is the floor of the core it runs (below), put back within 0.1 s when changed. RetroArch
 # leaving the front gives the minimum back (the lowest step), once. The maximum stays the top of
 # the GPU's table, and heat still wins: the thermal limit (G3D past 65 °C on the S10, 80 on the S9; held at 88) lowers it.
 # A frequency in /data/local/tmp/gpu-floor, if the file exists, replaces every floor (for
@@ -79,5 +80,13 @@ while :; do
 		echo "$(date '+%F %T') RetroArch left: minimum $lowest" >> $log
 		front=0 last_pid=''
 	fi
-	sleep 1
+	if [ $front = 1 ]; then  # In front: the floor put back within 0.1 s (`read`, no process started)
+		for _ in 1 2 3 4 5 6 7 8 9 10; do
+			sleep 0.1
+			read -r m < $gpu/gpu_min_clock
+			[ "$m" = "$floor" ] || echo "$floor" > $gpu/gpu_min_clock
+		done
+	else
+		sleep 1
+	fi
 done
