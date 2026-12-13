@@ -3,7 +3,7 @@
 # ~/.termux/boot/. Root here is adb's: this connects Termux's adb (its key authorised in
 # /data/misc/adb/adb_keys) to the phone's own adbd (persist.adb.tcp.port 5555, *Rooted debugging*
 # on), restarts adbd as root and starts /data/local/tmp/s10-watch.sh (this repository's
-# s10-watch.sh), which keeps the GPU fast and switches the night tint. adbd stays root until the
+# s10-watch.sh), which keeps the GPU fast. adbd stays root until the
 # next restart: going back to the shell user would end the watcher. What it did goes to
 # ~/gpu-boot.log. The watcher keeps a single copy itself (its PID file).
 a=127.0.0.1:5555
@@ -23,7 +23,7 @@ up || { echo "adbd never answered on $a"; adb kill-server; exit 1; }
 adb -s $a root
 sleep 3
 up || { echo "adbd didn't come back as root"; adb kill-server; exit 1; }
-adb -s $a shell 'setsid nohup sh /data/local/tmp/s10-watch.sh </dev/null >/dev/null 2>&1 &'
+adb -s $a shell 'setsid nohup sh /data/local/tmp/s10-watch.sh </dev/null >/dev/null 2>&1 & sleep 2'  # The session held a moment, or its end can take the watcher along
 sleep 2
 # shellcheck disable=SC2016 # Expanded on the phone's side
 adb -s $a shell 'cat /proc/$(cat /data/local/tmp/s10-watch.pid)/cmdline >/dev/null 2>&1 && echo "watcher running"'
