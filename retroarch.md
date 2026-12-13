@@ -77,6 +77,7 @@ Start Core, the Quick Menu (the on-screen controls' RetroArch button), then Quit
 | The controller profiles from the shared folder: RetroArch's own Android ones (copied from its APK, `assets/autoconfig/android/`) and the 8BitDo FlipPad's, which RetroArch lacks (its buttons come by their labels, Nintendo's; x86-64_setup's `config/app/RetroArch/shared/autoconfig/android/`) | Settings → Directory → Controller Profiles | `joypad_autoconfig_dir = "/storage/emulated/0/RetroArch/config/autoconfig"` (RetroArch reads only its `android/` folder; set on the S9 and the S10; on the Pixel, in profile 25, through the menu: in its folder browser, *Parent Directory* up past `/` to the list of places, `/storage/emulated/25/RetroArch` → `config` → `autoconfig` → *Use This Directory*, then *Quit*) |
 | No on-screen controls (the 8BitDo FlipPad's buttons play) | Settings → User Interface → On-Screen Overlay → Display Overlay | `input_overlay_enable = "false"` |
 | No save states | the shared overrides; the device's own config too | x86-64_setup's `config/app/RetroArch/no-save-states.cfg`'s lines |
+| The games' lists are the desktop's (below, *Playlists*) | Settings → Directory → Playlists | `playlist_directory = "<RetroArch folder>/device_playlists/<device>"` (`<device>`: its Syncthing name, `s9`, `s10`, `tablet`, `phone`, `tv`; in the Pixel's profile 25 through the menu's folder browser, as the controller profiles) |
 
 In the games, every controller (the FlipPad, a Switch Pro controller) plays by the position of its buttons, as an Xbox
 controller's, and the Nintendo platforms have Nintendo's A on the bottom button: the shared remaps
@@ -85,6 +86,22 @@ nothing to set here but the remap folder, `config/remaps` (`input_remapping_dire
 
 `retroarch.cfg` is `/storage/emulated/<user>/Android/data/com.retroarch.aarch64/files/retroarch.cfg`;
 adb writes it on the S9, the S10 and the tablet, not in the Pixel's profile 25 (the menu, then).
+
+### Playlists
+
+The desktop writes each device's playlists (x86-64_setup's Digital Play Interface,
+`play/android_playlists.py`, every 5 minutes) into the synced RetroArch folder's `device_playlists/<device>/`, one per
+platform (`1994-12-03 PlayStation`): the games it sends that the device's include list
+(`library/<device>.stignore`) lets through, each labelled with its release date and its name as the
+desktop's game list spells it (`1987-01-14 Zelda II: The Adventure of Link`, with a real `:`: the file
+names have `∶`, which RetroArch's menu font lacks), in release order, with the device's own path to the file
+and the core that plays it (`/data/user/<user>/<package>/cores/<core>_libretro_android.so`). A game the desktop
+keeps or lets go is in or out of the list within minutes; its file can take longer to come. Don't scan the
+content folder (Import Content) here: that writes RetroArch's own lists into the same folder, beside these.
+History and favourites stay in that folder too (the desktop leaves them alone).
+
+**Pending** (every device): `playlist_directory` above isn't set yet. Set it once the desktop has been rebuilt
+with x86-64_setup's commit "Android RetroArch playlists" and its `device_playlists/` has reached the device.
 
 ## 5. Presets, measured
 
