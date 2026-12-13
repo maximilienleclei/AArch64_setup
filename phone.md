@@ -20,7 +20,7 @@ Every profile is set up the same way, in this order:
 
 ### Known bug: profiles above ID 32
 
-Profiles with a user ID **above 32** (here: 33 to 37) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why the profiles above 32 hold only apps that need no shared storage (33 Hisense, 34 Epic, 35 Radio Garden, 36 Valve, 37 Alibaba), and why a profile that needs storage takes over the ID of one that doesn't, which is recreated above 32: 12 (as Indie F2P) and 18 (as Microsoft) were reused that way, and 11 and 16 are being turned into X and Bluesky (*11 – Valve*). For HeliBoard's settings in these profiles: *33 – Hisense*.
+Profiles with a user ID **above 32** (here: 33 to 37) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why the profiles above 32 hold only apps that need no shared storage (33 Hisense, 34 Epic, 35 Radio Garden, 36 Valve, 37 Alibaba), and why a profile that needs storage takes over the ID of one that doesn't, which is recreated above 32: 12 (as Indie F2P) and 18 (as Microsoft) were reused that way, 16 as Bluesky, and 11 is being turned into X (*11 – Valve*). For HeliBoard's settings in these profiles: *33 – Hisense*.
 
 What breaks: the media database can't create files for user 33. MediaProvider logs `Xattr:user.extdbnextrowid33 not found on external storage: ... ENODATA` and every insert into `/storage/emulated/33` fails with `SQLiteException: Exception thrown by custom scalar function`. So nothing new can be saved to 33's shared storage (Download, pictures, screenshots, files an app saves there). Apps' private data works: installing an app with `pm install-existing`, signing in to Proton VPN, and ConnectLife all work. To get a file into 33, use Clipboard Sync (copy it on the desktop, then pick it in the file picker under *Clipboard Sync*), not the media-index route used elsewhere in this file.
 
@@ -37,7 +37,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 13 | Discord | none | – | no | no |
 | 14 | Communauto | none | – | no | no |
 | 15 | Taxi/Courrier | none | – | no | no |
-| 16 | Alibaba | none | – | no | no |
+| 16 | Bluesky | none | – | no | no |
 | 17 | rednote | none | – | no | no |
 | 18 | Microsoft | none | – | no | no |
 | 19 | Anthropic | none | – | no | no |
@@ -55,10 +55,10 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 | 31 | Tencent | none | – | no | **yes** |
 | 32 | Banking | **yes** | 2 | no | no |
 | 33 | Hisense | none | – | no | no |
-| 34 | Epic | none | – | yes (**Pending**: no) | no |
-| 35 | Radio Garden | none | – | yes | no |
-| 36 | Valve | none | – | yes (**Pending**: no) | no |
-| 37 | Alibaba | none | – | yes (**Pending**: no) | no |
+| 34 | Epic | none | – | no | no |
+| 35 | Radio Garden | none | – | no | no |
+| 36 | Valve | none | – | no | no |
+| 37 | Alibaba | none | – | no | no |
 
 Profiles without a screen lock still have their own encryption, but it unlocks without any input when you switch to them. GrapheneOS also blocks the microphone for profiles running in the background (`no_record_audio`); that is automatic, not a setting.
 
@@ -81,7 +81,7 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 | 13 | Discord | 5 | purple (`#AF5CF7`) |
 | 14 | Communauto | 6 | green (`#1EA446`) |
 | 15 | Taxi/Courrier | 12 | yellow (`#FBBC04`) |
-| 16 | Alibaba | 6 | red (`#E46962`) |
+| 16 | Bluesky | 4 | blue (`#4C8DF6`) |
 | 17 | rednote | 6 | pink (`#F439A0`) |
 | 18 | Microsoft | 7 | blue (`#4C8DF6`) |
 | 19 | Anthropic | 5 | orange (`#FA903E`) |
@@ -99,14 +99,16 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 | 31 | Tencent | 25 | green (`#1EA446`) |
 | 32 | Banking | 7 | yellow (`#FBBC04`) |
 | 33 | Hisense | 4 | cyan (`#4ECDE6`) |
-| 34 | Epic | 6 | **Pending** (read off the user picker) |
-| 35 | Radio Garden | 4 | **Pending** |
-| 36 | Valve | 5 | **Pending** |
-| 37 | Alibaba | 5 | **Pending** |
+| 34 | Epic | 6 | purple (`#AF5CF7`) |
+| 35 | Radio Garden | 4 | green (`#1EA446`) |
+| 36 | Valve | 5 | red (`#E46962`) |
+| 37 | Alibaba | 5 | grey |
 
 ## Home screens
 
 Read over adb: a screenshot plus `uiautomator dump` of the launcher in each profile, switching with `am switch-user` (the five profiles with a screen lock unlocked by hand when they came up). Each switch gives the phone a new Wi-Fi address (.30, .31, .32 and so on) and wireless debugging a new port, so adb has to reconnect each time (`adb mdns services`, then `adb connect`). Launcher3 (Quickstep) uses a grid of 4 columns × 6 rows.
+
+Set over adb too, from a script on the phone: `layout` in `profile-home-lib.sh` gives a profile its row of the table below (AGENTS.md, point 9).
 
 **The rule:** one page, no search bar, the dock empty. The apps go in alphabetical order, read left to right then top to bottom, and are packed into the bottom-right corner: the last app sits bottom right, the bottom row fills first, and an incomplete row is the top one, pushed to the right.
 
@@ -115,13 +117,13 @@ Read over adb: a screenshot plus `uiautomator dump` of the launcher in each prof
 | 0 | Owner | **empty** |
 | 10 | Academia | row 6: Duo Mobile, Nextcloud, Outlook, Slack |
 | 11 | Valve | **Pending** (X added; Steam leaving): row 6: · · · X |
-| 12 | Indie F2P | **Pending** (three games moved out): row 3: AB Friends, Block Blast!, Cut the Rope, Doodle Jump; row 4: Free Fire, Free Fire MAX, Fruit Ninja, Hill Climb Racing; row 5: Ludo King, My Angela, My Tom, My Tom 2; row 6: Pou, Roblox, TempleRun, TempleRun2 |
+| 12 | Indie F2P | row 3: AB Friends, Block Blast!, Cut the Rope, Doodle Jump; row 4: Free Fire, Free Fire MAX, Fruit Ninja, Hill Climb Racing; row 5: Ludo King, My Angela, My Tom, My Tom 2; row 6: Pou, Roblox, TempleRun, TempleRun2 |
 | 13 | Discord | row 6: · · · Discord |
 | 14 | Communauto | row 6: · · · Communauto |
 | 15 | Taxi/Courrier | row 5: · Bolt, DiDi, DoorDash; row 6: Lyft, Skip, Uber, Uber Eats |
-| 16 | Alibaba | **Pending** (Bluesky added; AliExpress and Alipay leaving): row 6: · · · Bluesky |
+| 16 | Bluesky | row 6: · · · Bluesky |
 | 17 | rednote | row 6: · · · rednote |
-| 18 | Microsoft | **Pending** (Candy Crush added): row 6: Call of Duty, Candy Crush Saga, Hearthstone, LinkedIn |
+| 18 | Microsoft | row 6: Call of Duty, Candy Crush Saga, Hearthstone, LinkedIn |
 | 19 | Anthropic | row 6: · · · Claude |
 | 20 | Headscale | row 6: · Acode, aFreeRDP, Pi |
 | 21 | Jellyfin | row 6: · · · Jellyfin |
@@ -134,13 +136,13 @@ Read over adb: a screenshot plus `uiautomator dump` of the launcher in each prof
 | 28 | Proton | row 5: Lumo, Proton Calendar, Proton Drive, Proton Mail; row 6: Proton Meet, Proton Pass, Proton VPN, Proton Wallet |
 | 29 | Meta | row 5: · Facebook, Instagram, Messenger; row 6: Meta AI, Meta Horizon, Threads, WhatsApp |
 | 30 | D-BOX | row 5: · Claude, Confluence, Jira; row 6: OneNote, Outlook, Teams, Trello |
-| 31 | Tencent | **Pending** (8 Ball Pool and Subway Surf added, Epic's games leaving): row 3: · 8 Ball Pool, Boom Beach, Brawl Stars; row 4: Clash of Clans, Clash Royale, Hay Day, Honor of Kings; row 5: LoR, PUBG MOBILE, Riot Mobile, Squad Busters; row 6: Subway Surf, TFT, WeChat, Wild Rift |
+| 31 | Tencent | row 3: · 8 Ball Pool, Boom Beach, Brawl Stars; row 4: Clash of Clans, Clash Royale, Hay Day, Honor of Kings; row 5: LoR, PUBG MOBILE, Riot Mobile, Squad Busters; row 6: Subway Surf, TFT, WeChat, Wild Rift |
 | 32 | Banking | row 6: BMO, PayPal, RBC Mobile, Wise |
 | 33 | Hisense | row 6: · · · ConnectLife |
-| 34 | Epic | **Pending** (Max places the icons; page and dock cleared): row 6: · Fall Guys, Fortnite, RL Sideswipe |
-| 35 | Radio Garden | **Pending** (Max places the icon; page and dock cleared): row 6: · · · Radio Garden |
-| 36 | Valve | **Pending** (Max places the icons; page and dock cleared): row 6: · · Steam, Steam Chat |
-| 37 | Alibaba | **Pending** (Max places the icons; page and dock cleared): row 6: · · AliExpress, Alipay |
+| 34 | Epic | row 6: · Fall Guys, Fortnite, RL Sideswipe |
+| 35 | Radio Garden | row 6: · · · Radio Garden |
+| 36 | Valve | row 6: · · Steam, Steam Chat |
+| 37 | Alibaba | row 6: · · AliExpress, Alipay |
 
 ## Quick settings
 
@@ -293,18 +295,16 @@ Competitors together on purpose, an exception to keeping each company in its own
 | Uber | `com.ubercab` | 4.650.10003 | Aurora Store |
 | Uber Eats | `com.ubercab.eats` | 6.342.10001 | Aurora Store |
 
-### 16 – Alibaba
+### 16 – Bluesky
 
-**Pending:** becomes the **Bluesky** profile (Bluesky needs shared storage, and AliExpress and Alipay don't: they move to 37). Bluesky is already installed here. Once Max has signed in to both in 37: `pm uninstall --user 16` AliExpress and Alipay, rename the profile *Bluesky*.
+Bluesky needs shared storage, so it has an ID below 33; Alibaba's apps, which don't, are in 37.
 
 | App | Package | Version | Source |
 |---|---|---|---|
-| AliExpress | `com.alibaba.aliexpresshd` | 8.180.1 | Aurora Store |
-| Alipay | `com.eg.android.AlipayGphone` | 12.12.16.7200 | Aurora Store |
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
+| Bluesky | `xyz.blueskyweb.app` | 1.139.1 | Aurora Store |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
-| Bluesky | `xyz.blueskyweb.app` | 1.139.1 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 
@@ -667,7 +667,7 @@ Epic's games, out of 31 Tencent (Tencent owns about 40 % of Epic, without contro
 
 ### 35 – Radio Garden
 
-Above ID 32 (*Known bug*). Radio Garden installed from Aurora in this profile; Aurora set up as in the others (anonymous, *Filter all other installers*). It stops playing when another profile comes to the front unless the profile may run in the background (*Profile permissions and locks*). Always-on VPN: Proton VPN, with *Block connections without VPN*.
+Above ID 32 (*Known bug*). Radio Garden installed from Aurora in this profile; Aurora set up as in the others (anonymous, *Filter all other installers*). It stops playing when another profile comes to the front because the profile may not run in the background (*Profile permissions and locks*). Always-on VPN: Proton VPN, with *Block connections without VPN*.
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -694,7 +694,7 @@ Steam, out of 11 (*11 – Valve*): above ID 32 (*Known bug*), Steam needs no sha
 
 ### 37 – Alibaba
 
-AliExpress and Alipay, out of 16 (*16 – Alibaba*): above ID 32 (*Known bug*). Apps added with `pm install-existing --user 37`. Always-on VPN: Proton VPN, with *Block connections without VPN*.
+AliExpress and Alipay: above ID 32 (*Known bug*). Apps added with `pm install-existing --user 37`. Always-on VPN: Proton VPN, with *Block connections without VPN*.
 
 | App | Package | Version | Source |
 |---|---|---|---|
