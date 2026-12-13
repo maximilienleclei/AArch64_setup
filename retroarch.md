@@ -77,6 +77,7 @@ Start Core, the Quick Menu (the on-screen controls' RetroArch button), then Quit
 | The controller profiles from the shared folder: RetroArch's own Android ones (copied from its APK, `assets/autoconfig/android/`) and the 8BitDo FlipPad's, which RetroArch lacks (its buttons come by their labels, Nintendo's; x86-64_setup's `config/app/RetroArch/shared/autoconfig/android/`) | Settings → Directory → Controller Profiles | `joypad_autoconfig_dir = "/storage/emulated/0/RetroArch/config/autoconfig"` (RetroArch reads only its `android/` folder; set on the S9 and the S10; on the Pixel, in profile 25, through the menu: in its folder browser, *Parent Directory* up past `/` to the list of places, `/storage/emulated/25/RetroArch` → `config` → `autoconfig` → *Use This Directory*, then *Quit*) |
 | No on-screen controls (the 8BitDo FlipPad's buttons play) | Settings → User Interface → On-Screen Overlay → Display Overlay | `input_overlay_enable = "false"` |
 | No save states | the shared overrides; the device's own config too | x86-64_setup's `config/app/RetroArch/no-save-states.cfg`'s lines |
+| The Playlists tab holds only the platforms, so more of them sit above the 8BitDo FlipPad (the phones: the S9, the S10, the Pixel) | Settings → User Interface → Menu Item Visibility: History, Favourites, Images, Import Content, Explore off, Contentless Cores *Off* | `content_show_history = "false"`, `content_show_favorites = "false"`, `content_show_images = "false"`, `content_show_add_entry = "0"`, `content_show_contentless_cores = "0"`, `content_show_explore = "false"` |
 | The games' lists are the desktop's (below, *Playlists*) | Settings → Directory → Playlists | `playlist_directory = "<RetroArch folder>/device_playlists/<device>"` (`<device>`: its Syncthing name, `s9`, `s10`, `tablet`, `phone`, `tv`; in the Pixel's profile 25 through the menu's folder browser, as the controller profiles) |
 
 In the games, every controller (the FlipPad, a Switch Pro controller) plays by the position of its buttons, as an Xbox
@@ -102,7 +103,7 @@ RetroArch keeps its History (and Favourites) in that folder's `builtin/` and its
 the device's own, which Syncthing leaves out (`RetroArch.stignore`) and the desktop doesn't touch. When the
 folder was set, the History the device had (`playlists/builtin/content_history.lpl`) was copied there.
 
-**Pending** (the Pixel, profile 25): its RetroArch folder's ignore patterns lack the two `device_playlists` lines
+**Pending** (the Pixel, profile 25): the Playlists tab's entries above (Menu Item Visibility); its RetroArch folder's ignore patterns lack the two `device_playlists` lines
 (Syncthing-Fork → the folder → Edit Folder → *Ignore Patterns*, `phone.md`); its History wasn't copied over.
 
 ## 5. Presets, measured
