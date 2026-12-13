@@ -194,3 +194,13 @@ The FlipPad covers the phone's lower part: both DS screens go above it, a conten
 `custom_viewport_x = "0"` (RetroArch centres a custom area and adds x to it), `custom_viewport_y = "0"`.
 Find the pad's edge on a screen with text (the Wireless debugging page, Settings) and `uiautomator dump`
 or a screenshot; set it, start a DS game, and adjust with the pad on.
+
+The vertical arcade games (MAME reports their aspect as 0.750: `[Core] Geometry: …, Aspect: 0.750` in
+RetroArch's log, with `log_to_file` and `log_verbosity` on) fill a portrait screen's width, which makes
+their picture taller than the space above the pad: the bottom of the playfield goes under it. Each gets a
+game override, `config/MAME/<game>.cfg` (each phone's own, x86-64_setup's `RetroArch.stignore`), the
+same custom area in 3:4, as tall as the DS's: the S10 1350×1800, the S9 1386×1848, the Pixel 1035×1380.
+The library's vertical games: `centiped`, `dkong`, `frogger`, `galaga`, `invaders`, `mspacman`,
+`puckman`, `qbert` (Mario Bros., Asteroids, Defender and the others are horizontal). A vertical game
+added to the library gets its file on each phone that plays the arcade (the S9, the S10 and the Pixel's
+profile 25). The files are in `retroarch/<device>/config/MAME/`.
