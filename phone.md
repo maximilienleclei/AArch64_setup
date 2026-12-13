@@ -20,7 +20,7 @@ Every profile is set up the same way, in this order:
 
 ### Known bug: profiles above ID 32
 
-Profiles with a user ID **above 32** (here: 33 to 37) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why the profiles above 32 hold only apps that need no shared storage (33 Hisense, 34 Epic, 35 Radio Garden, 36 Valve, 37 Alibaba), and why a profile that needs storage takes over the ID of one that doesn't, which is recreated above 32: 12 (as Indie F2P) and 18 (as Microsoft) were reused that way, 16 as Bluesky, and 11 as X. For HeliBoard's settings in these profiles: *33 – Hisense*.
+Profiles with a user ID **above 32** (here: 33 to 37) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why the profiles above 32 hold only apps that need no shared storage (33 Hisense, 34 Epic, 35 Radio Garden, 36 Valve, 37 Alibaba), and why a profile that needs storage takes over the ID of one that doesn't, which is recreated above 32: 12 (as Indie F2P) and 18 (as Microsoft) were reused that way, 16 as Bluesky, and 11 as SpaceX. For HeliBoard's settings in these profiles: *33 – Hisense*.
 
 What breaks: the media database can't create files for user 33. MediaProvider logs `Xattr:user.extdbnextrowid33 not found on external storage: ... ENODATA` and every insert into `/storage/emulated/33` fails with `SQLiteException: Exception thrown by custom scalar function`. So nothing new can be saved to 33's shared storage (Download, pictures, screenshots, files an app saves there). Apps' private data works: installing an app with `pm install-existing`, signing in to Proton VPN, and ConnectLife all work. To get a file into 33, use Clipboard Sync (copy it on the desktop, then pick it in the file picker under *Clipboard Sync*), not the media-index route used elsewhere in this file.
 
@@ -32,7 +32,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 |---|---|---|---|---|---|
 | 0 | Owner | yes | 2 | always | yes |
 | 10 | Academia | none | – | no | no |
-| 11 | X | none | – | no | no |
+| 11 | SpaceX | none | – | no | no |
 | 12 | Indie F2P | none | – | no | no |
 | 13 | Discord | none | – | no | no |
 | 14 | Communauto | none | – | no | no |
@@ -76,7 +76,7 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 |---|---|---|---|
 | 0 | Owner | 2 | red (`#E46962`) |
 | 10 | Academia | 8 | blue (`#4C8DF6`) |
-| 11 | X | 6 | purple (`#AF5CF7`) |
+| 11 | SpaceX | 7 | blue (`#4C8DF6`) |
 | 12 | Indie F2P | 19 | yellow (`#FBBC04`) |
 | 13 | Discord | 5 | purple (`#AF5CF7`) |
 | 14 | Communauto | 6 | green (`#1EA446`) |
@@ -116,7 +116,7 @@ Set over adb too, from a script on the phone: `layout` in `profile-home-lib.sh` 
 |---|---|---|
 | 0 | Owner | **empty** |
 | 10 | Academia | row 6: Duo Mobile, Nextcloud, Outlook, Slack |
-| 11 | X | row 6: · · · X |
+| 11 | SpaceX | row 6: · · Grok, X |
 | 12 | Indie F2P | row 3: AB Friends, Block Blast!, Cut the Rope, Doodle Jump; row 4: Free Fire, Free Fire MAX, Fruit Ninja, Hill Climb Racing; row 5: Ludo King, My Angela, My Tom, My Tom 2; row 6: Pou, Roblox, TempleRun, TempleRun2 |
 | 13 | Discord | row 6: · · · Discord |
 | 14 | Communauto | row 6: · · · Communauto |
@@ -205,15 +205,16 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Slack | `com.Slack` | 26.09.41.0 | Aurora Store |
 
-### 11 – X
+### 11 – SpaceX
 
-X needs shared storage, so it has an ID below 33; Valve's apps, which don't, are in 36.
+SpaceX's apps. X needs shared storage, so it has an ID below 33; Valve's apps, which don't, are in 36.
 
 | App | Package | Version | Source |
 |---|---|---|---|
 | Aurora Store | `com.aurora.store` | 4.8.4 | manual APK |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
+| Grok | `ai.x.grok` | 1.2.63-release.00 | Aurora Store |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | X | `com.twitter.android` | 12.51.0-prod.01 | Aurora Store |
@@ -701,7 +702,7 @@ AliExpress and Alipay: above ID 32 (*Known bug*). Apps added with `pm install-ex
 ## Apps by source
 
 - **Accrescent**: Accrescent (app store), Molly (Signal fork)
-- **Aurora Store**: 8 Ball Pool, AB Friends (Angry Birds Friends), AliExpress, Alipay, Block Blast!, Bluesky, BMO, Bolt, Boom Beach, Brawl Stars, Call of Duty: Mobile, Candy Crush Saga, Clash of Clans, Clash Royale, Claude, Communauto, Confluence, ConnectLife (Hisense), Cut the Rope, DiDi, Discord, Doodle Jump, DoorDash, Duo Mobile, Facebook, Free Fire, Free Fire MAX, Fruit Ninja, Hay Day, Hearthstone, Hill Climb Racing, Honor of Kings, Instagram, Jira, League of Legends (Riot Mobile), Legends of Runeterra, LinkedIn, Ludo King, Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, My Talking Angela, My Talking Tom, My Talking Tom 2, Nextcloud, OneNote, Outlook, PayPal, Pou, PUBG Mobile, Radio Garden, RBC, Reddit, Roblox, SkipTheDishes, Slack, Squad Busters, Steam, Steam Chat, Subway Surfers, Teams, Teamfight Tactics, Temple Run, Temple Run 2, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wild Rift, Wise, X
+- **Aurora Store**: 8 Ball Pool, AB Friends (Angry Birds Friends), AliExpress, Alipay, Block Blast!, Bluesky, BMO, Bolt, Boom Beach, Brawl Stars, Call of Duty: Mobile, Candy Crush Saga, Clash of Clans, Clash Royale, Claude, Communauto, Confluence, ConnectLife (Hisense), Cut the Rope, DiDi, Discord, Doodle Jump, DoorDash, Duo Mobile, Facebook, Free Fire, Free Fire MAX, Fruit Ninja, Grok, Hay Day, Hearthstone, Hill Climb Racing, Honor of Kings, Instagram, Jira, League of Legends (Riot Mobile), Legends of Runeterra, LinkedIn, Ludo King, Lyft, Messenger, Meta AI / Meta View, Meta Quest (Horizon), Mobile Legends, My Talking Angela, My Talking Tom, My Talking Tom 2, Nextcloud, OneNote, Outlook, PayPal, Pou, PUBG Mobile, Radio Garden, RBC, Reddit, Roblox, SkipTheDishes, Slack, Squad Busters, Steam, Steam Chat, Subway Surfers, Teams, Teamfight Tactics, Temple Run, Temple Run 2, Threads, TikTok, Trello, Uber, Uber Eats, WeChat, WhatsApp, Wild Rift, Wise, X
 - **Epic Games Store**: Fall Guys, Fortnite, Rocket League Sideswipe
 - **GrapheneOS App Store**: Android Auto, Google Play Store, Google Play services (sandboxed)
 - **Obtainium**: Acode, Brave, HeliBoard, Jellyfin, mpv, Proton Calendar, Proton Drive, Proton Lumo, Proton Mail, Proton Meet, Proton Pass, Proton VPN, Proton Wallet, RetroArch (AArch64), Syncthing-Fork, Tailscale
