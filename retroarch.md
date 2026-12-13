@@ -120,7 +120,7 @@ look is judged capped, the counter read for a minute (two readings), and the Sur
 `/sys/kernel/gpu/gpu_min_clock` as apps start; the governors (Booster, Static) and the Mali driver's
 `highspeed_clock`/`highspeed_load` don't raise it; its *expensive rendering* mode (`service call
 android.hardware.power.IPower/default 1 i32 6 i32 1`, adb root) reaches the maximum on the S10 only (338 MHz
-on the S9: a dip to 55.5), until a restart. Left as it is (no PC re-applying it, no Magisk module). The other devices' uncapped
+on the S9: a dip to 55.5), until a restart. The S10 needs it for its CRT consoles and gets it by hand after each restart (s10.md, *GPU clock*); the S9 is left as it is (no PC re-applying it, no Magisk module). The other devices' uncapped
 figures agreed with their capped runs (the Pixel, the TV and the MacBook checked on 2026-12-10).
 
 Measuring:
