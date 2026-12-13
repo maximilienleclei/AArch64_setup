@@ -755,7 +755,7 @@ In every profile that has it (all but 17 rednote), the same as the S9, S10 and t
 
 ## Syncthing-Fork (profile 25 RetroArch)
 
-Profile 25 does not run in the background, so it syncs only while RetroArch is the profile in front: saves made elsewhere arrive when you open it, and its own saves leave before you switch away (give it a moment). To sync it without taking the screen, over adb: `am start-user -w 25`, then `am broadcast --user 25 -a com.github.catfriend1.syncthingfork.action.START -n com.github.catfriend1.syncthingfork/com.nutomic.syncthingandroid.receiver.AppConfigReceiver`; it runs until Android stops the profile.
+Profile 25 does not run in the background, so it syncs only while RetroArch is the profile in front: saves made elsewhere arrive when you open it, and its own saves leave before you switch away (give it a moment). It can't be started in the background either: `am start-user -w 25` is refused (`Cannot start DISALLOW_RUN_IN_BACKGROUND user #25 in background`), so anything written into it over adb (the media index) is done while it is in front.
 
 In profile 25. The desktop side is in the `x86-64_setup` repository (`config/app/Syncthing/syncthing_configure.py`; device IDs in its git-ignored `private/secrets/syncthing_devices.json`, where this phone is `phone`). A new install has a new device ID: put it there and re-run the desktop's `x86-64-setup-syncthing-configure`.
 
