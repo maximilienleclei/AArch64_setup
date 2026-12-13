@@ -20,7 +20,7 @@ Every profile is set up the same way, in this order:
 
 ### Known bug: profiles above ID 32
 
-Profiles with a user ID **above 32** (here: 33 to 37) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why the profiles above 32 hold only apps that need no shared storage (33 Hisense, 34 Epic, 35 Radio Garden, 36 Valve, 37 Alibaba), and why a profile that needs storage takes over the ID of one that doesn't, which is recreated above 32: 12 (as Indie F2P) and 18 (as Microsoft) were reused that way, 16 as Bluesky, and 11 is being turned into X (*11 – Valve*). For HeliBoard's settings in these profiles: *33 – Hisense*.
+Profiles with a user ID **above 32** (here: 33 to 37) have storage problems. This is an upstream bug with an open issue thread on GitHub, expected to be fixed in the next AOSP release. Until then, use only profiles up to ID 32 for anything that needs storage, and don't delete and recreate profiles: freed IDs aren't reused, so a recreated profile gets an ID above 32. That's why the profiles above 32 hold only apps that need no shared storage (33 Hisense, 34 Epic, 35 Radio Garden, 36 Valve, 37 Alibaba), and why a profile that needs storage takes over the ID of one that doesn't, which is recreated above 32: 12 (as Indie F2P) and 18 (as Microsoft) were reused that way, 16 as Bluesky, and 11 as X. For HeliBoard's settings in these profiles: *33 – Hisense*.
 
 What breaks: the media database can't create files for user 33. MediaProvider logs `Xattr:user.extdbnextrowid33 not found on external storage: ... ENODATA` and every insert into `/storage/emulated/33` fails with `SQLiteException: Exception thrown by custom scalar function`. So nothing new can be saved to 33's shared storage (Download, pictures, screenshots, files an app saves there). Apps' private data works: installing an app with `pm install-existing`, signing in to Proton VPN, and ConnectLife all work. To get a file into 33, use Clipboard Sync (copy it on the desktop, then pick it in the file picker under *Clipboard Sync*), not the media-index route used elsewhere in this file.
 
@@ -32,7 +32,7 @@ Read over adb (`dumpsys user`, `dumpsys fingerprint`, `cmd lock_settings`). Set 
 |---|---|---|---|---|---|
 | 0 | Owner | yes | 2 | always | yes |
 | 10 | Academia | none | – | no | no |
-| 11 | Valve | none | – | no | no |
+| 11 | X | none | – | no | no |
 | 12 | Indie F2P | none | – | no | no |
 | 13 | Discord | none | – | no | no |
 | 14 | Communauto | none | – | no | no |
@@ -76,7 +76,7 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 |---|---|---|---|
 | 0 | Owner | 2 | red (`#E46962`) |
 | 10 | Academia | 8 | blue (`#4C8DF6`) |
-| 11 | Valve | 8 | purple (`#AF5CF7`) |
+| 11 | X | 6 | purple (`#AF5CF7`) |
 | 12 | Indie F2P | 19 | yellow (`#FBBC04`) |
 | 13 | Discord | 5 | purple (`#AF5CF7`) |
 | 14 | Communauto | 6 | green (`#1EA446`) |
@@ -96,7 +96,7 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 | 28 | Proton | 11 | purple (`#AF5CF7`) |
 | 29 | Meta | 12 | blue (`#4C8DF6`) |
 | 30 | D-BOX | 11 | orange (`#FA903E`) |
-| 31 | Tencent | 25 | green (`#1EA446`) |
+| 31 | Tencent | 21 | green (`#1EA446`) |
 | 32 | Banking | 7 | yellow (`#FBBC04`) |
 | 33 | Hisense | 4 | cyan (`#4ECDE6`) |
 | 34 | Epic | 6 | purple (`#AF5CF7`) |
@@ -116,7 +116,7 @@ Set over adb too, from a script on the phone: `layout` in `profile-home-lib.sh` 
 |---|---|---|
 | 0 | Owner | **empty** |
 | 10 | Academia | row 6: Duo Mobile, Nextcloud, Outlook, Slack |
-| 11 | Valve | **Pending** (X added; Steam leaving): row 6: · · · X |
+| 11 | X | row 6: · · · X |
 | 12 | Indie F2P | row 3: AB Friends, Block Blast!, Cut the Rope, Doodle Jump; row 4: Free Fire, Free Fire MAX, Fruit Ninja, Hill Climb Racing; row 5: Ludo King, My Angela, My Tom, My Tom 2; row 6: Pou, Roblox, TempleRun, TempleRun2 |
 | 13 | Discord | row 6: · · · Discord |
 | 14 | Communauto | row 6: · · · Communauto |
@@ -205,11 +205,9 @@ Source = the app that installed it (where to get it again). An app's APK is stor
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | Slack | `com.Slack` | 26.09.41.0 | Aurora Store |
 
-### 11 – Valve
+### 11 – X
 
-No GameNative or Steam Link (uninstalled with their data, in every profile).
-
-**Pending:** becomes the **X** profile (X needs shared storage, and Valve doesn't: Valve moves to 36). X is already installed here. Once Max has signed in to Steam in 36 and moved the Steam Guard authenticator there: `pm uninstall --user 11` Steam and Steam Chat, rename the profile *X* (Owner → Settings → System → Multiple users; adb can't rename), and this section loses its Steam rows.
+X needs shared storage, so it has an ID below 33; Valve's apps, which don't, are in 36.
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -218,8 +216,6 @@ No GameNative or Steam Link (uninstalled with their data, in every profile).
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
-| Steam | `com.valvesoftware.android.steam.community` | 3.10.11 | Aurora Store |
-| Steam Chat | `com.valvesoftware.android.steam.friendsui` | 1.1 | Aurora Store |
 | X | `com.twitter.android` | 12.51.0-prod.01 | Aurora Store |
 
 ### 12 – Indie F2P
@@ -590,7 +586,7 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 
 ### 31 – Tencent
 
-**Pending:** Epic Games Store, Fortnite, Fall Guys and Rocket League Sideswipe move to 34 Epic (Tencent owns a minority of Epic only): `pm uninstall --user 31` all four once Max has signed in to Epic in 34 and played each there.
+Epic's games are in 34 Epic: Tencent owns a minority of Epic only.
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -602,9 +598,6 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | Clash Royale | `com.supercell.clashroyale` | 160635013 | Aurora Store |
 | Brightness Sync | `local.brightnesssync` | 1.0 | built here (`Brightness Sync/`) |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`) |
-| Epic Games Store | `com.epicgames.portal` | 1.7.4 | manual APK |
-| Fall Guys | `com.Mediatonic.FallGuys_client` | 21.3.1 | Epic Games Store |
-| Fortnite | `com.epicgames.fortnite` | 43.11.0-60687381-Android | Epic Games Store |
 | Google Play services (sandboxed) | `com.google.android.gms` | 26.40.32 (260400-995630914) | GrapheneOS App Store |
 | Google Play Store | `com.android.vending` | 53.5.48-34 [0] [PR] 995634172 | GrapheneOS App Store |
 | Hay Day | `com.supercell.hayday` | 1.73.91 | Aurora Store |
@@ -614,7 +607,6 @@ Always-on VPN: Proton VPN, **without** *Block connections without VPN* (the only
 | Legends of Runeterra | `com.riotgames.legendsofruneterra` | 07.11.015 | Aurora Store |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium |
 | PUBG Mobile | `com.tencent.ig` | 4.7.0 | Aurora Store |
-| Rocket League Sideswipe | `com.Psyonix.RL2D` | 1.12.5 | Epic Games Store |
 | Squad Busters | `com.supercell.squad` | 140415001 | Aurora Store |
 | Subway Surfers | `com.kiloo.subwaysurf` | 3.72.10 | Aurora Store |
 | Teamfight Tactics | `com.riotgames.league.teamfighttactics` | 18.7-6007566 | Aurora Store |
@@ -652,7 +644,7 @@ The phone's Hisense profile (ConnectLife), above ID 32 and so with the storage b
 
 ### 34 – Epic
 
-Epic's games, out of 31 Tencent (Tencent owns about 40 % of Epic, without control). Above ID 32 (*Known bug*): the games keep their data in their own storage. Apps added with `pm install-existing --user 34` from 31's copies. No Google Play services. Always-on VPN: Proton VPN, with *Block connections without VPN*.
+Epic's games, apart from 31 Tencent (Tencent owns about 40 % of Epic, without control). Above ID 32 (*Known bug*): the games keep their data in their own storage. The Epic Games Store installs and updates the games. No Google Play services. Always-on VPN: Proton VPN, with *Block connections without VPN*.
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -680,7 +672,7 @@ Above ID 32 (*Known bug*). Radio Garden installed from Aurora in this profile; A
 
 ### 36 – Valve
 
-Steam, out of 11 (*11 – Valve*): above ID 32 (*Known bug*), Steam needs no shared storage. Apps added with `pm install-existing --user 36`. Always-on VPN: Proton VPN, with *Block connections without VPN*.
+Steam: above ID 32 (*Known bug*), Steam needs no shared storage. No GameNative or Steam Link (uninstalled with their data, in every profile). The Steam Guard authenticator is to be added here (its recovery code is with Max). Always-on VPN: Proton VPN, with *Block connections without VPN*.
 
 | App | Package | Version | Source |
 |---|---|---|---|
@@ -729,7 +721,7 @@ Each app has **one** updater, in every profile:
   - 28 Proton: Proton Calendar, Drive, Lumo, Mail, Meet, Pass, Wallet, and Proton VPN (for every profile)
   - Each of the five also tracks Obtainium itself (left that way on purpose).
 - **Aurora Store** updates only the apps it installed: in every profile that has it (10–16, 18, 19, 24, 26, 29–32, 35–37), Aurora → More → Settings → Updates → *Filter apps from other sources* → **Filter all other installers** on. Without it, Aurora offered the Play Store build of Proton VPN over the Obtainium one. After turning it on, pull down on the Updates tab to refresh the list.
-- **Play Store** (17, 27), **Accrescent** (22), **Epic Games Store** (31, 34) and the **GrapheneOS App Store** update their own apps.
+- **Play Store** (17, 27), **Accrescent** (22), **Epic Games Store** (34) and the **GrapheneOS App Store** update their own apps.
 
 ## HeliBoard (settings)
 
