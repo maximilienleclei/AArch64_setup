@@ -300,7 +300,7 @@ Pitfall: `pkill -f retroarch-game-mode` inside `adb shell '…'` kills the adb s
 
 ### Jellyfin (Android TV)
 
-- Server: `http://192.168.2.12:8096/<secret path>`, the desktop over the LAN (section 5: the lock exempts Jellyfin), typed as in section 7, *Clipboard Sync*; user `max` **(Max: password)**.
+- Server: `http://192.168.2.28:8096/<secret path>`, the desktop over the LAN (section 5: the lock exempts Jellyfin), typed as in section 7, *Clipboard Sync*; user `max` **(Max: password)**.
 - Settings → Playback → Advanced playback preferences:
 
 | Setting | Value |
@@ -372,7 +372,7 @@ Settings → Behaviour → **Autostart: on** (start at boot). Without it, Syncth
 
 ### Clipboard Sync
 
-The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (no Tailscale), so its internet doesn't depend on the desktop. It reaches the desktop through the internet, except Jellyfin: Jellyfin at `http://192.168.2.12:8096/<secret path>` over the LAN (x86-64_setup's `private/secrets/jellyfin_path`; typed over adb with `input text` into the app's address field; section 5 for why), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home the desktop opens the connection to the TV over the LAN, 192.168.2.14: the lock only blocks connections the TV's apps open), Clipboard Sync at `headscale.maximilien.leclei.net:1765`.
+The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (no Tailscale), so its internet doesn't depend on the desktop. It reaches the desktop through the internet, except Jellyfin: Jellyfin at `http://192.168.2.28:8096/<secret path>` over the LAN (x86-64_setup's `private/secrets/jellyfin_path`; typed over adb with `input text` into the app's address field; section 5 for why), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home the desktop opens the connection to the TV over the LAN, 192.168.2.14: the lock only blocks connections the TV's apps open), Clipboard Sync at `headscale.maximilien.leclei.net:1765`.
 
 **Clipboard Sync** (`Clipboard Sync/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart. Set up as on the S9, from this folder (`X=../x86-64_setup`):
 ```sh
