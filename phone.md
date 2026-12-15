@@ -139,7 +139,7 @@ Set over adb too, from a script on the phone: `layout` in `profile-home-lib.sh` 
 | 31 | Tencent | row 3: · 8 Ball Pool, Boom Beach, Brawl Stars; row 4: Clash of Clans, Clash Royale, Hay Day, Honor of Kings; row 5: LoR, PUBG MOBILE, Riot Mobile, Squad Busters; row 6: Subway Surf, TFT, WeChat, Wild Rift |
 | 32 | Banking | row 6: BMO, PayPal, RBC Mobile, Wise |
 | 33 | Hisense | row 6: · · · ConnectLife |
-| 34 | Epic | row 6: · Fall Guys, Fortnite, RL Sideswipe |
+| 34 | Epic | row 6: Epic Games Store, Fall Guys, Fortnite, RL Sideswipe |
 | 35 | Radio Garden | row 6: · · · Radio Garden |
 | 36 | Valve | row 6: · · Steam, Steam Chat |
 | 37 | Alibaba | row 6: · · AliExpress, Alipay |
