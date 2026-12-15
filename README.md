@@ -3,7 +3,11 @@
 How my Android devices are set up, written down precisely enough to rebuild each one after a loss or a reset: apps and
 where they come from, settings, removed bloat, and the few small apps and scripts I had to write myself.
 
+<div align="center">
+
 [<img src="screenshot.webp" width="300" alt="The Pixel's user profiles, one per company, with a clip just received from a computer">](screenshot.webp)
+
+</div>
 
 | Device | System | Guide |
 | --- | --- | --- |
