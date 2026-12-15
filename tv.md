@@ -12,7 +12,7 @@ Secrets are not in this file (this repository is public):
 ## 0. Get adb access
 
 1. **(Max)** Settings → System → About → press *Build* 7 times to unlock Developer options. Then in Developer options, turn on *USB debugging* and *Network debugging* (adb over TCP port 5555).
-2. From the desktop, on the home Wi-Fi: `adb connect 192.168.2.14:5555`. **(Max)** On the TV, accept *Allow USB debugging?* with *Always allow from this computer* ticked.
+2. From the desktop, on the home Wi-Fi: `adb connect 192.168.2.26:5555`. **(Max)** On the TV, accept *Allow USB debugging?* with *Always allow from this computer* ticked.
 3. Leave Developer options on: the RetroArch automation (section 6) relies on adb-granted permissions.
 
 ## 1. Apps
@@ -221,7 +221,7 @@ The router broadcasts its network on 2.4, 5 and 6 GHz under one name. The TV see
    ```
    adb shell "cmd wifi connect-network <Wi-Fi name> wpa2 '<Wi-Fi password>' -b <5 GHz BSSID> -r none"
    ```
-   It updates the saved entry rather than adding one. `-r none` keeps the TV's own MAC address (`28:2e:89:ef:23:ff`), so it keeps 192.168.2.14. Wi-Fi reconnects, so adb drops for a few seconds: `adb connect 192.168.2.14:5555` again.
+   It updates the saved entry rather than adding one. `-r none` keeps the TV's own MAC address (`28:2e:89:ef:23:ff`), which the router reserves 192.168.2.26 for. Wi-Fi reconnects, so adb drops for a few seconds: `adb connect 192.168.2.26:5555` again.
 2. Check: `adb shell cmd wifi status` shows `BSSID: <5 GHz BSSID>` and `Frequency: 5500MHz`; `adb shell dumpsys wifi | grep 'SSID: "<Wi-Fi name>"'` shows the saved entry with `BSSID: <5 GHz BSSID>`.
 
 If the router is replaced, its radios get new BSSIDs and the TV no longer connects. **(Max)** Forget the network and join it again with the remote (Settings → Network & Internet), then pick the new 5 GHz BSSID from `adb shell cmd wifi list-scan-results` and run step 1 with it.
@@ -240,7 +240,7 @@ The TV runs the **Proton VPN app** as its **always-on VPN**, with lockdown ("blo
    adb shell settings put secure always_on_vpn_lockdown_whitelist org.jellyfin.androidtv
    ```
    Then restart the TV (`adb reboot`, a few seconds after the last command so the setting is saved first; Android reads the list only at startup). On Android 12 the lock blocks every app's traffic outside the tunnel, the LAN included, even with *Allow LAN connections* on: apps on the TV get `Permission denied` connecting to the desktop. The list exempts Jellyfin alone, so it streams from the desktop over the home Wi-Fi rather than out through the internet upload and back through Proton, which can't keep up with 4K remuxes (about 90 Mbit/s on average, more in busy scenes). Jellyfin only talks to the desktop. Every other app stays locked.
-5. Check: `adb shell settings get secure always_on_vpn_lockdown_whitelist` still shows `org.jellyfin.androidtv` after the restart; `adb shell ping -c2 github.com` answers; while Jellyfin is open, the desktop's `ss -tn state established '( sport = :8096 )'` lists connections from the TV's address (192.168.2.14).
+5. Check: `adb shell settings get secure always_on_vpn_lockdown_whitelist` still shows `org.jellyfin.androidtv` after the restart; `adb shell ping -c2 github.com` answers; while Jellyfin is open, the desktop's `ss -tn state established '( sport = :8096 )'` lists connections from the TV's address (192.168.2.26).
 
 ## 6. RetroArch switches the picture mode (Termux)
 
@@ -372,7 +372,7 @@ Settings → Behaviour → **Autostart: on** (start at boot). Without it, Syncth
 
 ### Clipboard Sync
 
-The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (no Tailscale), so its internet doesn't depend on the desktop. It reaches the desktop through the internet, except Jellyfin: Jellyfin at `http://192.168.2.28:8096/<secret path>` over the LAN (x86-64_setup's `private/secrets/jellyfin_path`; typed over adb with `input text` into the app's address field; section 5 for why), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home the desktop opens the connection to the TV over the LAN, 192.168.2.14: the lock only blocks connections the TV's apps open), Clipboard Sync at `headscale.maximilien.leclei.net:1765`.
+The TV runs **Proton VPN** as its always-on VPN with *Block connections without VPN* (no Tailscale), so its internet doesn't depend on the desktop. It reaches the desktop through the internet, except Jellyfin: Jellyfin at `http://192.168.2.28:8096/<secret path>` over the LAN (x86-64_setup's `private/secrets/jellyfin_path`; typed over adb with `input text` into the app's address field; section 5 for why), Syncthing with `tcp://headscale.maximilien.leclei.net:22000` first in the desktop's addresses (set in Syncthing-Fork's Edit Device screen; at home the desktop opens the connection to the TV over the LAN, 192.168.2.26: the lock only blocks connections the TV's apps open), Clipboard Sync at `headscale.maximilien.leclei.net:1765`.
 
 **Clipboard Sync** (`Clipboard Sync/`) shares the clipboard (text, images, files) with the desktop and every other device, as on the S9 (`s9.md`), device name `tv`. Android 12 has no log-access prompt: the `READ_LOGS` grant is enough, nothing to tap after a restart. Set up as on the S9, from this folder (`X=../x86-64_setup`):
 ```sh
