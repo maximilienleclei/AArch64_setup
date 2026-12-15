@@ -178,6 +178,8 @@ The same in every secondary profile, each profile having its own (`settings put 
 | Do Not Disturb on | `cmd notification set_dnd priority`, with the profile on screen |
 | Disabled system apps | *Removed and disabled system apps* |
 
+**Charge limit: on**, one setting for the whole phone (Owner → Settings → Battery).
+
 ## Apps per profile
 
 Source = the app that installed it (where to get it again). An app's APK is stored once per phone and its source is recorded per app, so "Obtainium" appears in profiles that don't have Obtainium. Obtainium itself is only in 20 Acode, 21 Jellyfin, 23 Brave, 25 RetroArch and 28 Proton. Install an app once (from Obtainium or Aurora in some profile), then enable it in every other profile listed below with *Settings → Apps → <app> → Install in another user* or `adb shell pm install-existing --user <N> <package>`. An update made in any profile updates all of them.
