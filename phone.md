@@ -110,11 +110,9 @@ Each profile's icon (the user picker, the quick settings' user button) is a colo
 | 35 | Radio Garden | 4 | green (`#1EA446`) |
 | 36 | Valve | 5 | red (`#E46962`) |
 | 37 | 37 | 3 | orange (`#FA903E`) |
-| 38 | 38 | 3 | **Pending** |
-| 39 | 39 | 3 | **Pending** |
-| 40 | 40 | 3 | **Pending** |
-
-**Pending:** the icon colours of 38, 39 and 40, to be read off a screenshot of the user picker.
+| 38 | 38 | 3 | yellow (`#FBBC04`) |
+| 39 | 39 | 3 | orange (`#FA903E`) |
+| 40 | 40 | 3 | red (`#E46962`) |
 
 ## Home screens
 
@@ -174,7 +172,7 @@ Each profile has its own tiles, read with `adb shell settings --user <N> get sec
 
 ## Auto-rotate
 
-**Off** in every profile (`accelerometer_rotation` 0): each profile has its own, `adb shell settings --user <N> put system accelerometer_rotation 0` (works for a profile that isn't running).
+**Off** in every profile (`accelerometer_rotation` 0): each profile has its own, `adb shell settings --user <N> put system accelerometer_rotation 0` (works for a profile that isn't running). `monkey` turns it back on in the profile in front each time it ends; `profile-home-lib.sh`, which drags icons with it, turns it off again.
 
 ## Other settings in every profile
 
@@ -364,7 +362,7 @@ Lyft, installed with `pm install-existing --user 16`, as Google Play services an
 | HeliBoard | `helium314.keyboard` | 4.2 | Obtainium |
 | Obtainium | `dev.imranr.obtainium` | 1.7.5 | manual APK |
 | Pi | `local.piremote` | 1.0 | built here (`Pi Remote/`) |
-| Tailscale | `com.tailscale.ipn` | 1.106.5 | Obtainium (first installed from pkgs.tailscale.com) |
+| Tailscale | `com.tailscale.ipn` | 1.106.7 | Obtainium (first installed from pkgs.tailscale.com) |
 
 The phone's only profile on the tailnet (its name is set inside the profile, Settings → System → Multiple users → *You* → name). No Proton VPN; Tailscale installed with `adb install --user 20` from Tailscale's own APK, Acode with `pm install-existing --user 20 com.foxdebug.acode`, Obtainium (`pm install-existing`) to keep both up to date: an app is updated by the Obtainium of a profile it is installed in. Its entries were added with `obtainium://app/<URL-encoded app JSON>` links (`adb shell am start -a android.intent.action.VIEW -d '<link>' dev.imranr.obtainium`, then *Continue*), the JSON taken from `s9-s10-tablet-obtainium.json`. Always-on VPN: Tailscale, with *Block connections without VPN*.
 

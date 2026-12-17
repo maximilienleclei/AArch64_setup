@@ -29,7 +29,8 @@ mdrag(){ # x1 y1 x2 y2: one continuous touch through monkey: long press, move, h
     for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
       echo "DispatchPointer(0,0,2,$(( $1 + ($3-$1)*i/20 )),$(( $2 + ($4-$2)*i/20 )),1.0,1.0,0,1.0,1.0,0,0)"; echo "UserWait(40)"; done
     echo "UserWait(1000)"; echo "DispatchPointer(0,0,1,$3,$4,1.0,1.0,0,1.0,1.0,0,0)"; } > $f
-  monkey -f $f 1 >/dev/null 2>&1; sleep 2; }
+  monkey -f $f 1 >/dev/null 2>&1; sleep 2
+  settings put --user "$(am get-current-user)" system accelerometer_rotation 0; } # monkey turns auto-rotate on when it ends
 # while an icon from the drawer is held, the home page shrinks: its cells are here
 sx(){ echo $(( 845 - (4-$1)*186 )); }
 sy(){ echo $(( 1720 - (6-$1)*227 )); }
