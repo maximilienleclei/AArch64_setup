@@ -8,6 +8,8 @@ Sideloaded apps are not listed here.
 
 ## 0. Get adb access
 
+**Read first what adb gives away: [`README.md`](README.md#adb).**
+
 1. **(Max)** Developer mode: in the Meta Horizon app on the phone (profile 29 Meta), Devices → the Quest → *Developer Mode* on. The Meta account needs to be a (free) developer account.
 2. Plug the headset into the desktop by USB. **(Max)** In the headset, accept *Allow USB debugging?* with *Always allow from this computer* ticked; if the prompt doesn't show, unplug and replug while wearing it.
 3. `adb devices` lists it by its serial, model `Quest_2`. Wireless adb is off (`adb_wifi_enabled=0`); the headset has no network anyway (section 2).

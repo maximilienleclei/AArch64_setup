@@ -18,6 +18,8 @@ controller's: A on the right), saved as a profile named after the controller.
 
 ## 0. Get adb access
 
+**Read first what adb gives away: [`README.md`](README.md#adb).**
+
 **(Max)** Settings → About tablet → Software information → tap *Build number* 7 times. In Developer options turn on *USB debugging*, plug into the desktop and accept *Allow USB debugging?* with *Always allow* ticked.
 
 ## 1. Apps

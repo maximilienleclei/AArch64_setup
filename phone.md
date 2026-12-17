@@ -899,6 +899,8 @@ Profile numbers come from creation order; after a rebuild, check them with `adb 
 
 ## adb without a cable (Wireless debugging, home Wi-Fi only)
 
+**Read first what adb gives away: [`README.md`](README.md#adb).**
+
 Paired with the desktop. GrapheneOS has no root here, so the port cannot be fixed: Wireless debugging picks a new port each time it starts, and the desktop finds it by mDNS.
 
 - **Turn on:** Owner → Settings → System → Developer options → **Wireless debugging** (or its quick settings tile: Developer options → *Quick settings developer tiles*). Android turns it off after a restart and when the phone leaves the home Wi-Fi.

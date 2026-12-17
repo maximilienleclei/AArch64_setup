@@ -28,6 +28,23 @@ Read it, take pieces of it, or fork/clone it and make it yours.
 > **Don't run a guide's commands as is on another device.** The lists of removed and disabled system apps were made for
 > one model on one version of its system: elsewhere they can break something you need.
 
+<a id="adb"></a>
+
+> [!WARNING]
+> **This setup depends on adb, a development interface, and leaves it on.** Know what you accept before enabling it:
+>
+> - A computer you *Always allow* keeps its access. It can install and remove apps, grant them permissions, read shared
+>   files and control the screen, across the Pixel's user profiles too, and as root on the S9 and S10.
+> - Whoever gets that computer's adb key (`~/.android/adbkey`), or runs code as you there, gets the same. So does the
+>   coding agent you point at these devices.
+> - Port 5555, which the guides open on all but the Quest, asks for an authorized key but isn't encrypted, unlike
+>   Wireless debugging: only use it on a network you trust.
+> - The S9 and S10 have no PIN here: anyone holding one can authorize another computer. On both, Termux has
+>   an authorized key too, for the GPU watcher: whatever runs in it has root.
+>
+> Only allow a computer you control. To end the access: Developer options → *Revoke USB debugging authorisations*, then
+> turn debugging off. What runs over adb stops with it: adb Tunnel, and the GPU watcher.
+
 ## How it works
 
 - **Guides, not an installer.** Android can't be rebuilt from a script as a computer can, so each device has a file that

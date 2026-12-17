@@ -11,6 +11,8 @@ Secrets are not in this file (this repository is public):
 
 ## 0. Get adb access
 
+**Read first what adb gives away: [`README.md`](README.md#adb).**
+
 1. **(Max)** Settings → System → About → press *Build* 7 times to unlock Developer options. Then in Developer options, turn on *USB debugging* and *Network debugging* (adb over TCP port 5555).
 2. From the desktop, on the home Wi-Fi: `adb connect 192.168.2.26:5555`. **(Max)** On the TV, accept *Allow USB debugging?* with *Always allow from this computer* ticked.
 3. Leave Developer options on: the RetroArch automation (section 6) relies on adb-granted permissions.
