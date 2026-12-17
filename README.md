@@ -11,7 +11,7 @@ where they come from, settings, removed bloat, and the few small apps and script
 
 | Device | System | Guide |
 | --- | --- | --- |
-| Pixel 8 | GrapheneOS (Android 17), 29 user profiles | [`phone.md`](phone.md) |
+| Pixel 8 | GrapheneOS (Android 17), 32 user profiles | [`phone.md`](phone.md) |
 | Galaxy S9 | /e/OS (Android 15) | [`s9.md`](s9.md) |
 | Galaxy S10 | LineageOS (Android 16) | [`s10.md`](s10.md) |
 | Galaxy Tab S9+ | One UI (Android 16), without Google | [`tablet.md`](tablet.md) |

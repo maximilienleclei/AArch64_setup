@@ -22,7 +22,7 @@ How each one is set up: the device's guide, listed in [`README.md`](README.md).
 
 ## User profiles (Pixel)
 
-- **One profile per company**, a few exceptions aside: 29 profiles, so that companies' apps don't see each other.
+- **One profile per company**, a few exceptions aside: 32 profiles, so that companies' apps don't see each other.
 - **One VPN connection per profile**, so that they don't share an address.
 - **Locks where they matter**: only the sensitive profiles ask for a PIN or a fingerprint.
 - **Ordered for the thumb**: the most used profiles are at the bottom of the list.
