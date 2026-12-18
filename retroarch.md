@@ -56,6 +56,11 @@ put the `azahar_libretro.so` it holds, renamed `azahar_libretro_android.so`, in 
 `downloads` folder (`adb push`), then Load Core → *Install or Restore a Core* → that file. Installed cores
 show `[#]` in the Core Downloader; Settings → Core → Manage Cores deletes one.
 
+Over adb, start RetroArch through its launcher, `am start [--user N] -n
+com.retroarch.aarch64/com.retroarch.browser.mainmenu.MainMenuActivity`: started at
+`RetroActivityFuture` directly, it runs on a blank default configuration (no cores, no folders, Core
+Downloader *No Entries*), which looks like a broken install and isn't one.
+
 ## 4. Settings
 
 RetroArch saves its settings when it quits from its menu (*Quit*; a force stop saves nothing) and only if
