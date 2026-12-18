@@ -4,8 +4,6 @@ Snapshot over adb on 2026-11-25, kept up to date since. Sony BRAVIA XR-65X90L (m
 
 Use it to put the TV back after a factory reset. An agent with adb access to the TV can do almost everything below; steps that need the remote or a secret are marked **(Max)**.
 
-**Pending**: RetroArch's Gearsystem and Beetle PCE Fast cores go (its library has no Mark III or PC Engine CD games), and the System Card, `syscard3.pce`, from RetroArch's `system/`: Main Menu → Settings → Core → *Manage Cores* → each → *Delete core*.
-
 Secrets are not in this file (this repository is public):
 - the Proton account password: Max signs in by QR code (section 5);
 - the IP control pre-shared key: Max knows it; written `<PSK>` below;

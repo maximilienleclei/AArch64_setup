@@ -4,7 +4,7 @@ Snapshot over adb on 2026-11-23, kept up to date since. GrapheneOS build 2026121
 
 Use it to rebuild the phone after a loss: create the same profiles, then install each profile's apps from the source listed.
 
-**Pending**: profile 25's RetroArch still has the Gearsystem and Beetle PCE Fast cores (its library has no Mark III, Game Gear or PC Engine CD games): Main Menu → Settings → Core → *Manage Cores* → each → *Delete core*.
+**Pending**: profile 25's RetroArch has no core installed (2026-12-17: *Load Core* and *Manage Cores* list none, its *Files and media* permission granted): reinstall the cores of `retroarch.md`'s table for this phone's platforms (Online Updater → Core Downloader).
 
 ## How each profile was built
 
