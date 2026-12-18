@@ -4,8 +4,6 @@ Snapshot over adb on 2026-11-26, kept up to date since. Samsung Galaxy Tab S9+ W
 
 Use it to put the tablet back after a factory reset. Steps that need the screen are marked **(Max)**.
 
-**Pending**: RetroArch's Gearsystem and Beetle PCE Fast cores go (its library has no Mark III, Game Gear or PC Engine CD games): Main Menu → Settings → Core → *Manage Cores* → each → *Delete core*.
-
 **Pending** (once the desktop is rebuilt with x86-64_setup's PS2 changes; until then nothing to do): PS2 in RetroArch, on the same memory card as the PCs.
 - The content folder then also brings the PlayStation 2 games installed on the desktop's Home (Digital Play Interface), into `20000304 PlayStation 2`; uninstalled there, they leave here too. Check the free space before installing many: the platform is 251 GB in all.
 - **(Max)** RetroArch → Online Updater → Core Downloader → *Sony - PlayStation 2 (ARMSX2)* (`armsx2_libretro_android.so`, the libretro buildbot's nightly).

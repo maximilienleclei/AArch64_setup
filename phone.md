@@ -4,7 +4,7 @@ Snapshot over adb on 2026-11-23, kept up to date since. GrapheneOS build 2026121
 
 Use it to rebuild the phone after a loss: create the same profiles, then install each profile's apps from the source listed.
 
-**Pending**: profile 25's game library leaves out the Mark III, the Game Gear and the PC Engine CD. Write `library/phone.stignore` through the media index (`library/README.md`), then delete those three platform folders from `/storage/emulated/25/consume#play#digital#content`, and their cores (Gearsystem, Beetle PCE Fast) in RetroArch: Main Menu → Settings → Core → *Manage Cores* → each → *Delete core*.
+**Pending**: profile 25's RetroArch still has the Gearsystem and Beetle PCE Fast cores (its library has no Mark III, Game Gear or PC Engine CD games): Main Menu → Settings → Core → *Manage Cores* → each → *Delete core*.
 
 ## How each profile was built
 
