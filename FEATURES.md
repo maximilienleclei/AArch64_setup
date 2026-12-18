@@ -49,8 +49,8 @@ How each one is set up: the device's guide, listed in [`README.md`](README.md).
 
 - **Same library everywhere**: the desktop sends each device only the platforms it plays at full speed.
 - **Same saves everywhere**, computers included, through Syncthing.
-- **Platforms**: arcade, Famicom, Mark III, Mega Drive, Super Famicom, PC Engine CD, Game Boy Color and Game Boy Advance.
-  - Game Boy **(all but the S9)**, Game Gear **(Pixel, tablet)**, PlayStation and DS **(all but the TV)**.
+- **Platforms**: arcade, Famicom, Mega Drive, Super Famicom, Game Boy Color and Game Boy Advance.
+  - Game Boy **(all but the S9)**, PlayStation and DS **(all but the TV)**.
   - N64, Dreamcast, PS2, GameCube, PSP, 3DS and Switch **(tablet)**.
 - **Faithful looks**: a curved Philips CRT for consoles and each handheld's own screen, in the best version that holds
   full speed on that device.

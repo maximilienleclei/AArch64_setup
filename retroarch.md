@@ -43,11 +43,9 @@ device plays. Online Updater → Core Downloader → search, then the entry:
 |---|---|---|
 | Arcade | Arcade (MAME/Arcade) | Multi (MAME/MESS): a black screen here; the MAME 20xx ones |
 | Family Computer | Nintendo - NES / Famicom (Mesen) | Mesen-S |
-| Mark III, Game Gear | Sega - MS/GG/SG-1000 (Gearsystem) | |
 | Mega Drive | Sega - MS/GG/MD/CD (Genesis Plus GX) | Genesis Plus GX Wide, BlastEm |
 | Game Boy, Game Boy Color | Nintendo - Game Boy / Color (SameBoy) | Gambatte |
 | Super Famicom | Nintendo - SNES / SFC (Snes9x) | Snes9x 2002, 2005, 2010 |
-| PC Engine CD | NEC - PC Engine / CD (Beetle PCE FAST) | Beetle PCE |
 | PlayStation | Sony - PlayStation (SwanStation) | |
 | Game Boy Advance | Nintendo - Game Boy Advance (mGBA) | |
 | Nintendo DS | Nintendo - DS (melonDS DS) | melonDS |
@@ -153,8 +151,8 @@ or a controller is touched (every few seconds in play, to 156 or 377 MHz, and ea
 so the watcher looks for RetroArch every second and, while it is in front, puts the floor back within 0.1 s; only root writes it, and nothing else raises it (the
 governors, the Mali driver's `highspeed_clock`, RetroArch's sustained performance mode; the power
 service's *expensive rendering* mode reaches 572 MHz on the S10 but 338 on the S9, and turns itself off).
-The floors: on the S10 572 MHz of its 702, and 702 for the Mega Drive and Mark III cores (Genesis Plus GX,
-Gearsystem); on the S9 its top, 572, for every core. The maximum stays the top of the table, and heat
+The floors: on the S10 572 MHz of its 702, and 702 for the Mega Drive core (Genesis Plus GX);
+on the S9 its top, 572, for every core. The maximum stays the top of the table, and heat
 still lowers it. Root is adb's: at every boot Termux:Boot runs `gpu-boot.sh` (Termux's
 `~/.termux/boot/`), which connects Termux's adb to the phone's own adbd (127.0.0.1:5555, *Rooted
 debugging* on), restarts adbd as root and starts the watcher. adbd then stays root until the next restart:
