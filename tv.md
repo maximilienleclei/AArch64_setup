@@ -37,9 +37,9 @@ Install Obtainium first (manual APK from its GitHub releases). Then import `tv-o
 | TizenTube (Cobalt) | `io.gh.reisxd.tizentube.cobalt` | 2.0.3 | Obtainium: https://github.com/reisxd/TizenTubeCobalt |
 | TV Remote | `com.porter.tvremote` | 1.7 | Obtainium: https://github.com/Legvan/tv-remote |
 | Proton VPN | `ch.protonvpn.android` | 5.21.57.0 | Obtainium: https://github.com/ProtonVPN/android-app (APK `production-vanilla-direct-release`; it holds `armeabi-v7a`) |
+| ltvL launcher | `com.leanbitlab.ltvL` | 2026.12.17 (2026-12-20) | Obtainium: https://github.com/leanbitlab-org/LtvLauncher (APK `LTvLauncher-armeabi-v7a-release.apk`) |
 | TiviMate | `ar.tvplayer.tv` | 5.3.3 | manual APK |
 | 爱壹帆 (iyf) | `tv.ifvod.classic` | 2.4.5 | manual APK |
-| ltvL launcher | `com.leanbitlab.ltvL` | 2026.08.10 | manual APK |
 | Clipboard Sync | `local.clipboardsync` | 1.0 | built here (`Clipboard Sync/`), `adb install`; section 7, *Clipboard Sync* |
 
 Obtainium refuses Android backups, so the export file is the only copy of its list: after adding or removing an Obtainium app on the TV, export again (Obtainium → Settings → Export, saved to `Download/Obtainium/`) and replace `tv-obtainium.json`.

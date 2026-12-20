@@ -1,37 +1,64 @@
 {
   "version": 1,
   "settings": {
-    "show_time_in_status_bar": true,
-    "show_notifications_widget_in_status_bar": false,
-    "back_button_action": "SCREENSAVER",
+    "auto_add_new_apps": true,
+    "app_highlight_animation_enabled": true,
+    "app_key_click_enabled": true,
+    "auto_hide_app_bar": false,
     "show_category_titles": false,
-    "show_inputs_widget_in_status_bar": false,
-    "show_wifi_widget_in_status_bar": false,
-    "app_banner_shape": "premium",
-    "gradient_uuid": "00000000-0000-0000-0000-000000000000",
-    "time_format": "hh:mm a",
-    "show_date_in_status_bar": true,
-    "show_network_indicator_in_status_bar": false,
+    "show_category_app_count": false,
     "show_app_names_below_icons": false,
-    "accent_color": "7C4DFF",
+    "app_banner_shape": "premium",
+    "hide_highlight_outline_on_homescreen": false,
+    "app_selector_transition_animation_enabled": true,
+    "show_date_in_status_bar": true,
+    "show_time_in_status_bar": true,
+    "gradient_uuid": "00000000-0000-0000-0000-000000000000",
+    "back_button_action": "SCREENSAVER",
     "date_format": "MMM d, y",
+    "time_format": "hh:mm a",
+    "wifi_usage_period": "daily",
+    "show_wifi_widget_in_status_bar": false,
+    "show_network_indicator_in_status_bar": false,
+    "accent_color": "7C4DFF",
+    "screensaver_clock_style": "minimal",
+    "screensaver_animation_style": "bounce",
     "time_based_wallpaper_enabled": false,
-    "show_continue_watching": false
+    "show_inputs_widget_in_status_bar": false,
+    "show_continue_watching": false,
+    "continue_watching_card_size": "normal",
+    "continue_watching_max_items": 15,
+    "continue_watching_show_progress": true,
+    "continue_watching_show_percentage": true,
+    "continue_watching_show_description": true,
+    "continue_watching_order": 0,
+    "continue_watching_hide_threshold": 0,
+    "hidden_watch_next_program_ids": [],
+    "hidden_watch_next_packages": [],
+    "start_on_boot": false,
+    "show_notifications_widget_in_status_bar": false,
+    "auto_hide_notifications_widget": false,
+    "app_language": "",
+    "show_weather_in_status_bar": false,
+    "show_weather_warnings": true,
+    "temperature_unit": "celsius",
+    "last_seen_build": 8122,
+    "tv_apps_section_order_default_v1": true
   },
   "apps": [
     {
       "packageName": "com.leanbitlab.ltvL",
       "name": "LTvLauncher",
-      "version": "2026.08.10",
+      "version": "2026.12.17",
       "hidden": true,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1787440040000
     },
     {
       "packageName": "com.sony.dtv.tvx",
       "name": "TV",
       "version": "14.1.14-S",
       "hidden": true,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1788910474000
     },
     {
       "packageName": "com.sony.dtv.timers",
@@ -52,42 +79,42 @@
       "name": "Jellyfin",
       "version": "0.20.2",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1796165793000
     },
     {
       "packageName": "com.porter.tvremote",
       "name": "TV Remote",
       "version": "1.8",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1795915481000
     },
     {
       "packageName": "com.android.tv.settings",
       "name": "Settings",
       "version": "1.0",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1795724673000
     },
     {
       "packageName": "io.gh.reisxd.tizentube.cobalt",
       "name": "TizenTube",
       "version": "2.0.3",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1795916416000
     },
     {
       "packageName": "tv.ifvod.classic",
       "name": "爱壹帆",
       "version": "2.4.5",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1794065302000
     },
     {
       "packageName": "is.xyz.mpv",
       "name": "mpv",
       "version": "2026-09-17-release",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1794001565000
     },
     {
       "packageName": "com.sony.dtv.sonytab",
@@ -101,28 +128,28 @@
       "name": "Obtainium",
       "version": "1.7.6",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1795915642000
     },
     {
       "packageName": "io.github.sds100.keymapper",
       "name": "Key Mapper",
       "version": "4.7.3-foss",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1795994668000
     },
     {
       "packageName": "ar.tvplayer.tv",
       "name": "TiviMate",
       "version": "5.3.3",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1795916427000
     },
     {
       "packageName": "com.retroarch",
       "name": "RetroArch",
       "version": "1.22.2_GIT",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1796959154000
     },
     {
       "packageName": "com.brave.browser",
@@ -136,21 +163,21 @@
       "name": "Aurora Store",
       "version": "4.8.6",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1795712107000
     },
     {
       "packageName": "com.github.catfriend1.syncthingfork",
       "name": "Syncthing-Fork",
       "version": "2.2.0.2",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1796237274000
     },
     {
       "packageName": "me.zhanghai.android.files",
       "name": "Material Files",
       "version": "1.7.5",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1795915671000
     },
     {
       "packageName": "com.termux",
@@ -171,7 +198,7 @@
       "name": "Proton VPN",
       "version": "5.22.38.0",
       "hidden": false,
-      "lastLaunchedAt": null
+      "lastLaunchedAt": 1795711348000
     }
   ],
   "categories": [
