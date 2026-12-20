@@ -389,11 +389,11 @@ Its accessibility service is in the list of section 2.
 
 ### ltvL launcher (home screen)
 
-Settings as of 2026-11-28, saved next to this file as `tv-ltvl-backup.json` (ltvL → gear → System → Backup & Restore → *Export Backup*, which writes to `/sdcard/Android/data/com.leanbitlab.ltvL/files/downloads/`). To restore: `adb push tv-ltvl-backup.json /sdcard/Android/data/com.leanbitlab.ltvL/files/downloads/`, then *Import Backup*.
+Settings as of 2026-12-20, saved next to this file as `tv-ltvl-backup.json` (ltvL → gear → System → Backup & Restore → *Export Backup*, which writes to `/sdcard/Android/data/com.leanbitlab.ltvL/files/downloads/`). To restore: `adb push tv-ltvl-backup.json /sdcard/Android/data/com.leanbitlab.ltvL/files/downloads/`, then *Import Backup*.
 
-- **Home row** (one section, *TV Apps*, 5 columns): Jellyfin, RetroArch, TiviMate, TizenTube, 爱壹帆. No favourites.
-- **Hidden** (Applications → hidden tab): Aurora Store, BRAVIA notifications, Brave, Key Mapper, LTvLauncher, Material Files, Obtainium, Proton VPN, Settings, Sony Tab, Syncthing-Fork, TV, TV Remote, Termux, Termux:Boot, Timers & Clock, mpv. They open from Key Mapper's buttons (below) or Applications.
-- **Interface:** theme *Premium*, accent *Purple* (`7C4DFF`), wallpaper *Gradient* (time-based off). Status bar: date and time only (format `MMM d, y`, `hh:mm a`), not hidden automatically. Miscellaneous: app card highlight animation on, click sound on key press on, category titles off, app names below icons off, highlight outline on the home screen kept, app selector transition animation on, *Continue Watching* on the home screen on.
+- **Home row** (one section, *Favorites*, 5 columns, sorted by name): Jellyfin, RetroArch, TiviMate, TizenTube, 爱壹帆.
+- **Other apps** are not on the home screen but not hidden either: they open from Applications (gear → Applications) or Key Mapper's buttons (below). Hidden (Applications → hidden tab): only Sony's and the launcher's own, BRAVIA notifications, LTvLauncher, Sony Tab, TV, Timers & Clock.
+- **Interface:** theme *Premium*, accent *Purple* (`7C4DFF`), wallpaper *Gradient* (time-based off). Status bar: date and time only (format `MMM d, y`, `hh:mm a`), not hidden automatically. Miscellaneous: app card highlight animation on, click sound on key press on, category titles off, app names below icons off, highlight outline on the home screen kept, app selector transition animation on, *Continue Watching* on the home screen off.
 - **System:** *Back button action*: screensaver.
 - **Accessibility:** ltvL is the default launcher; *Home Button Fix (Google TV)* off (not needed: Google TV's launcher is removed).
 

@@ -61,7 +61,7 @@ How each one is set up: the device's guide, listed in [`README.md`](README.md).
 
 ## TV
 
-- **Own home screen**: ltvL, with five apps and nothing else.
+- **Own home screen**: ltvL, with five favourite apps; the others are in its app list.
 - **Picture mode follows the game**: Game while RetroArch is in front, Custom for the rest.
 - **Untouched sound**: Dolby (Atmos and TrueHD included) and DTS go as they are to the soundbar.
 - **Tied to the 5 GHz Wi-Fi**, so that 4K films don't stop to buffer.
