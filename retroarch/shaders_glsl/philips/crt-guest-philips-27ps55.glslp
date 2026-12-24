@@ -1,7 +1,7 @@
 # Philips 27PS55 by Syboxez (crt-guest-advanced-hd), GLSL port for
 # RetroArch's "gl" video driver (OpenGL / OpenGL ES 3).
 # Source: shaders_slang/presets/crt-guest-philips-27ps55-syboxez.slangp,
-# with warpX = 0.03 and warpY = 0.04.
+# with warpX = 0 and warpY = 0 (a flat screen).
 # Android: 8-bit framebuffers (float_framebuffer = "false"): RetroArch's GL driver on the tablet
 # (Adreno 740) fails to create its float ones and stops.
 # Differences from the slang preset:
@@ -131,6 +131,6 @@ mask_zoom = "2.000000"
 mask_layout = "0.000000"
 slotmask = "0.800000"
 mclip = "1.000000"
-warpX = "0.030000"
-warpY = "0.040000"
+warpX = "0.000000"
+warpY = "0.000000"
 csize = "0.030000"

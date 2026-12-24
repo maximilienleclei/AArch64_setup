@@ -3,7 +3,7 @@
 # alternative to ../philips/crt-guest-philips-27ps55.glslp (crt-guest-advanced-hd).
 # Source: shaders_slang/crt/crt-guest-advanced-fastest.slangp with the
 # parameter values of the S9's global.slangp (Philips 27PS55 by Syboxez,
-# warpX 0.03, warpY 0.04, csize 0.03).
+# warpX 0, warpY 0: a flat screen, csize 0.03).
 # Converted by text with tools/convert_fastest.py (from the hd port's convert.py).
 # Android: 8-bit framebuffers (float_framebuffer = "false"): RetroArch's GL
 # driver on the tablet (Adreno 740) failed to create its float ones.
@@ -97,6 +97,6 @@ mask_zoom = "2.000000"
 mask_layout = "0.000000"
 slotmask = "0.800000"
 mclip = "1.000000"
-warpX = "0.030000"
-warpY = "0.040000"
+warpX = "0.000000"
+warpY = "0.000000"
 csize = "0.030000"

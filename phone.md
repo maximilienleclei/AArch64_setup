@@ -471,8 +471,6 @@ Its controller settings of `retroarch.md` §4 are set through the menu (adb can'
 
 Done (2026-12-09): the RetroArch folder's ignore patterns (x86-64_setup's `RetroArch.stignore`, pasted), its storage access, the cores of `retroarch.md`'s table for its platforms, Vulkan, shaders on, no on-screen controls (through the 2048 core, `retroarch.md` §4), the PCs' presets written in (the media index).
 
-**Pending** (2026-12-23): profile 25's RetroArch presets become the flat CRT: `warpX`/`warpY` `"0.000000"` in `config/global.slangp` and `config/Genesis Plus GX/Genesis Plus GX.slangp` (x86-64_setup's `config/app/RetroArch/shared/`), and `config/Gearsystem/` and `config/Beetle PCE Fast/` deleted.
-
 Its presets (measured 2026-12-09 with RetroArch's frame counter, as SurfaceFlinger lists no layer of profile 25's RetroArch): the PCs', every one: the Philips 27PS55 CRT on full crt-guest-advanced (Famicom, Super Famicom, PlayStation), `crt/crt-guest-advanced-ntsc` (Mega Drive), `handheld/gameboy`, `handheld/authentic_gbc`, `handheld/ags001`: 60 fps each.
 
 The DS games' picture sits above the 8BitDo FlipPad, which covers the screen from about y = 1540 of 2400 (just under *Modes* in Settings): `config/melonDS DS/20041121 Nintendo DS.cfg`, a content folder override (this device's own, x86-64_setup's `RetroArch.stignore`; `retroarch.md` §6): `aspect_ratio_index = "23"` (custom), `custom_viewport_width = "920"`, `custom_viewport_height = "1380"`, `custom_viewport_x = "0"`, `custom_viewport_y = "0"`: both screens stacked and centred (checked by eye with Kirby Super Star Ultra).

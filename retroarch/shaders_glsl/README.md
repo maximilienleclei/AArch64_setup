@@ -6,7 +6,7 @@ RetroArch's N64 core (Mupen64Plus-Next, GLideN64) draws with OpenGL. On the PCs 
 
 | Folder | Look | Used by |
 |---|---|---|
-| `philips/` | the Philips 27PS55 by Syboxez (crt-guest-advanced-hd), `warpX 0.03`, `warpY 0.04` | the tablet |
+| `philips/` | the Philips 27PS55 by Syboxez (crt-guest-advanced-hd), `warpX 0`, `warpY 0` (a flat screen) | the tablet |
 | `philips-fastest/` | the same settings on crt-guest-advanced-fastest (`tools/convert_fastest.py`) | none: the TV crackles with it (Donkey Kong 64 28.7 of its 30) |
 
 `philips/` was converted from libretro's slang-shaders with `tools/convert.py` (`convert.py <slang-shaders
