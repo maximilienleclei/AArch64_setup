@@ -52,7 +52,7 @@ How each one is set up: the device's guide, listed in [`README.md`](README.md).
 - **Platforms**: arcade, Famicom, Mega Drive, Super Famicom, Game Boy Color and Game Boy Advance.
   - Game Boy **(all but the S9)**, PlayStation and DS **(all but the TV)**.
   - N64, Dreamcast, PS2, GameCube, PSP, 3DS and Switch **(tablet)**.
-- **Faithful looks**: a curved Philips CRT for consoles and each handheld's own screen, in the best version that holds
+- **Faithful looks**: a flat Philips CRT with rounded corners for consoles and each handheld's own screen, in the best version that holds
   full speed on that device.
 - **Game lists made by the desktop**, in release order, updated within minutes.
 - **Same controls everywhere**: buttons by position, Start + Select quits, Down + Select opens the menu.

@@ -129,7 +129,7 @@ in the background (phone.md, *25 – RetroArch*).
 A game that costs more than its platform's measured one (a Super Famicom game with an extra chip, say)
 gets a game preset of its own, one rung down: `config/<Core>/<the game's file name, without its extension>.slangp` (RetroArch
 loads it for that game, over the core's and `global.slangp`), e.g. `#reference
-"../../shaders/shaders_slang/crt/zfast-crt-curvature.slangp"`. Android's Syncthing writes a `:` of a
+"../../shaders/shaders_slang/crt/zfast-crt.slangp"`. Android's Syncthing writes a `:` of a
 file name as `∶` (U+2236), so the game's file and its preset carry `∶` there
 (`Super Mario RPG∶ Legend of the Seven Stars.slangp`).
 
@@ -138,7 +138,7 @@ game, 68 for Midway's 54.7 Hz boards, 51 for Star Wars, which MAME runs at 41.0 
 60 in the sustained test below. A platform or game that doesn't stays off the device (its include list).
 Only faithful looks (2026-12-10): a platform's real look (the Philips CRT, a handheld's own screen) or that look's fast
 version (the Philips CRT's fast and fastest, `authentic_gbc_fast`); never a generic stand-in, the zfast family
-(`crt/zfast-crt-curvature`, `handheld/zfast-lcd`): a platform none of those holds on a device stays off it.
+(`crt/zfast-crt`, `handheld/zfast-lcd`): a platform none of those holds on a device stays off it.
 On the S9 and the S10 the uncapped rate doesn't vouch for a **look**: capped, Android lets their GPU sink
 to a low clock between frames, so a shader that runs far above 75 uncapped can miss 60 at the game's own
 speed (Sonic with the fastest Philips CRT: 103–121 uncapped, 48 capped, 2026-12-10). There a look is

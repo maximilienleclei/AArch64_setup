@@ -4,7 +4,7 @@
 // Original shaders: Copyright guest(r), Dr. Venom and contributors.
 // Shader source license: GPL-2.0-or-later; see bundled upstream source.
 // Preset values are fixed, including AS=0 (no phosphor afterglow).
-// User adjustment: warpX=0.03, warpY=0.04, corner size=0.03.
+// User adjustment: warpX=0, warpY=0 (a flat screen), corner size=0.03.
 // Hardware-decoder padding rows (e.g. 1088-row buffers for 1080p HEVC) are
 // cropped away before the first pass and the final pass is sized for mpv's crop.
 // HD inputs (>576 lines) are area-downsampled to 480 lines before CRT effects.
@@ -1609,7 +1609,7 @@ void fragment_main() {
 
 vec4 hook() {
     params = _params_(float(0.000000000), float(1.200000000), float(1.100000000), float(0.000000000), float(6.000000000), float(8.000000000), float(1.200000000), float(1.000000000), float(0.600000000), float(0.200000000), float(0.000000000), float(0.300000000), float(0.500000000), float(1.000000000), float(1.000000000), float(0.000000000), float(0.150000000), float(1.000000000), float(0.000000000), float(0.000000000), float(0.500000000), float(1.000000000), float(0.200000000), float(1.200000000), float(1.000000000), float(0.000000000));
-    global = _global_(mat4(1.), vec4(BloomPass_size, BloomPass_pt), vec4(MAIN_RGB_size, MAIN_RGB_pt), vec4(target_size, 1. / target_size.x, 1. / target_size.y), uint(frame), float(0.030000000), float(0.040000000), float(0.030000000), float(0.000000000), float(0.000000000), float(0.250000000), float(50.000000000), float(0.000000000), float(0.000000000), float(1.000000000), float(2.400000000), float(0.750000000), float(1.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(1.000000000), float(1.000000000));
+    global = _global_(mat4(1.), vec4(BloomPass_size, BloomPass_pt), vec4(MAIN_RGB_size, MAIN_RGB_pt), vec4(target_size, 1. / target_size.x, 1. / target_size.y), uint(frame), float(0.000000000), float(0.000000000), float(0.030000000), float(0.000000000), float(0.000000000), float(0.250000000), float(50.000000000), float(0.000000000), float(0.000000000), float(1.000000000), float(2.400000000), float(0.750000000), float(1.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(1.000000000), float(1.000000000));
     Position = vec4(HOOKED_pos, 0., 1.);
     TexCoord = HOOKED_pos;
     fragment_invsqrsigma = 1. / (2. * params.SIGMA_VER * params.SIGMA_VER * global.internal_res * (1. / (1. + params.hiscan)) * global.internal_res * (1. / (1. + params.hiscan)));
@@ -2107,7 +2107,7 @@ void fragment_main() {
 }
 
 vec4 hook() {
-    params = _params_(float(0.000000000), float(1.200000000), float(1.100000000), float(0.030000000), float(0.000000000), float(0.030000000), float(0.040000000), float(0.200000000), float(6.000000000), float(1.000000000), float(0.800000000), float(0.000000000), float(0.000000000), float(2.000000000), float(1.100000000), float(0.500000000), float(1.500000000), float(1.000000000), float(0.000000000), float(0.000000000), float(0.000001000), float(0.000000000), float(0.100000000));
+    params = _params_(float(0.000000000), float(1.200000000), float(1.100000000), float(0.030000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.200000000), float(6.000000000), float(1.000000000), float(0.800000000), float(0.000000000), float(0.000000000), float(2.000000000), float(1.100000000), float(0.500000000), float(1.500000000), float(1.000000000), float(0.000000000), float(0.000000000), float(0.000001000), float(0.000000000), float(0.100000000));
     global = _global_(mat4(1.), vec4(_PASS_10_size, _PASS_10_pt), vec4(MAIN_RGB_size, MAIN_RGB_pt), vec4(target_size, 1. / target_size.x, 1. / target_size.y), uint(frame), float(0.000000000), float(0.300000000), float(1.000000000), float(2.400000000), float(2.349999000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.250000000), float(50.000000000), float(0.000000000), float(0.000000000), float(0.750000000), float(0.000000000), float(1.000000000), float(0.000000000), float(2.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(1.000000000), float(1.000002000), float(0.000000000), float(1.000000000), float(1.000000000), float(2.000000000), float(0.350000000), float(5.000000000), float(1.000000000), float(1.000000000), float(0.000000000), float(2.000000000), float(0.000000000), float(0.000000000), float(0.000000000), float(1.000000000), float(0.000000000), float(1.000000000), float(0.000000000), float(0.000000000), float(1.000000000));
     Position = vec4(HOOKED_pos, 0., 1.);
     TexCoord = HOOKED_pos;
