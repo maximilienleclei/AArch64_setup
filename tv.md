@@ -186,12 +186,12 @@ The sound system is a Hisense AX5140Q soundbar (5.1.4, Dolby Atmos/TrueHD/DTS:X)
   curl -H 'X-Auth-PSK: <PSK>' -X POST http://<TV IP>/sony/system -d '{"method":"setPowerSavingMode","id":1,"params":[{"mode":"off"}],"version":"1.0"}'
   ```
 
-## 3. IP control (needed by section 6)
+## 3. IP control (needed by section 6 and by the legion)
 
 **(Max)** Settings → Network & Internet → Home network → IP control:
 - *Authentication*: **Normal and Pre-Shared Key**
 - *Pre-Shared Key*: `<PSK>`
-- *Simple IP control*: off
+- *Simple IP control*: **on**. The legion keeps a connection open on its port 20060 and hears the TV come out of standby (`*SNPOWR0000000000000001`); it then restarts its HDMI link, which the TV's standby otherwise leaves without a picture (section 8). It has no authentication: any device on the home network can turn the TV off or change its input through it.
 
 Test from the desktop; `{"result":[],"id":1}` means writes work:
 ```
@@ -458,6 +458,7 @@ No KDE Connect: Clipboard Sync (above) replaces its clipboard sharing.
 ## 8. Related settings outside the TV
 
 - The desktop runs the Jellyfin server and keeps its Wi-Fi power saving off. Power saving added up to 100 ms per packet and made the Jellyfin home screen slow on the TV. Both are in the `x86-64_setup` repository.
+- The legion, on HDMI 4, restarts its HDMI link each time the TV comes out of standby, as Simple IP control reports it (section 3). Over HDMI the TV's standby can't be seen at all (no hotplug, the same EDID), and some mornings it wakes with no picture until the link restarts. In the `x86-64_setup` repository (`display-tv`).
 - Jellyfin on the desktop must list the Wi-Fi address among its interfaces (it does once it starts after Wi-Fi is up).
 
 **PlayStation (2026-12-10)**: not played here. SwanStation runs it, but no CRT look a TV-sized screen deserves holds: the full Philips CRT halves R4's intro movie to 29, the fastest one crackles, and zfast (which holds, 60.3) is a small-screen look only. Beetle PSX, the core once tried, was too heavy for its four 1.8 GHz cores.

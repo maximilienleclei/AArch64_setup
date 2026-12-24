@@ -66,6 +66,7 @@ How each one is set up: the device's guide, listed in [`README.md`](README.md).
 - **Untouched sound**: Dolby (Atmos and TrueHD included) and DTS go as they are to the soundbar.
 - **Tied to the 5 GHz Wi-Fi**, so that 4K films don't stop to buffer.
 - **Remapped remote**: its buttons open the apps used here.
+- **Tells the legion when it wakes**, so the legion's picture comes back with it.
 
 ## Battery and screen
 
