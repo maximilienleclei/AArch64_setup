@@ -8,11 +8,6 @@ Use it to put the tablet back after a factory reset. Steps that need the screen 
 - Memory card: the core keeps every game's saves on `system/pcsx2/memcards/Mcd001.ps2`, the PCs' file, synced both ways (empty on 2026-12-29). Save states don't carry over between the cores (each core has its own `states/` folder). Let Syncthing finish before starting a PS2 game here: a game saved on two machines before the card synced leaves a conflict copy (`Mcd001.sync-conflict-*.ps2`).
 - Left: play a few minutes of a demanding game (God of War) with the frame counter, check that a save made on a PC loads here and the reverse, then add the core to section 4's RetroArch notes.
 
-**Pending** (Max, once): Eden's controller, Switch A on the bottom button, as on the PCs (x86-64_setup: every controller by
-the position of its buttons, Xbox's). Eden → Settings → *Input* → Player 1: for each controller played here, its
-buttons A on the bottom one, B on the right, X on the left, Y on the top (Eden's own mapping has a Nintendo
-controller's: A on the right), saved as a profile named after the controller.
-
 ## 0. Get adb access
 
 **Read first what adb gives away: [`README.md`](README.md#adb).**
@@ -285,6 +280,8 @@ Installed from Obtainium (§1); its files are in `/sdcard/Android/data/dev.eden.
 - **Notifications** permission: grant it (`adb shell pm grant dev.eden.eden_emulator android.permission.POST_NOTIFICATIONS`). Without it Eden closes as soon as it opens (its foreground service can't start).
 
 **GPU driver: Mesa's Turnip**, not Samsung's. With the system driver (Qualcomm 512.676.1) every game closes Eden as it starts (a null pointer in `vulkan.adreno.so`). Settings → *GPU driver manager* → *Install*: `Turnip_v26.0.0_R8.zip` from https://github.com/K11MCH1/AdrenoToolsDrivers/releases (the Adreno 7xx build; this device's GPU is an Adreno 740).
+
+**Controller: Switch A on the bottom button**, as on the PCs (x86-64_setup: every controller by the position of its buttons, Xbox's); Eden's own mapping has a Nintendo controller's, A on the right. Settings → *Controls* → Player 1 → *Auto-map a controller* → the controller, which writes its buttons into `config/config.ini` (`player_0_button_a="engine:android,port:0,guid:…,button:97,…"`); then, Eden stopped, swap A's and B's `button:` codes there, and save it as a profile named after the controller (*Profile* → *Create new profile*: `config/input/<name>.ini`). The Switch Pro Controller (2026-12-29): Android's codes by position, bottom 96, right 97, left 99, top 100 (`getevent` reads `BTN_SOUTH`, `BTN_EAST`, `BTN_WEST`, `BTN_NORTH`, the key layout `Vendor_057e_Product_2009.kl` names them `BUTTON_A`, `BUTTON_B`, `BUTTON_X`, `BUTTON_Y`), so A 96, B 97, X 99, Y 100; profile *Pro Controller*.
 
 Everything else at Eden's defaults: handheld mode, resolution 1× (`resolution_setup=3` in `config/config.ini`: the list starts at ¼×), the frame-rate overlay on (top left).
 
