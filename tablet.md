@@ -4,9 +4,7 @@ Snapshot over adb on 2026-11-26, kept up to date since. Samsung Galaxy Tab S9+ W
 
 Use it to put the tablet back after a factory reset. Steps that need the screen are marked **(Max)**.
 
-**Pending** (Max, with a controller): PS2 in RetroArch, on the same memory card as the PCs. In place: the PlayStation 2 games the desktop's Home keeps (Digital Play Interface), in `20000304 PlayStation 2` (uninstalled there, they leave here too; the platform is 251 GB in all, so check the free space before installing many); the PS2 BIOS in `/storage/emulated/0/RetroArch/system/pcsx2/bios/`, from the desktop through the RetroArch folder; the PCs' core, ParaLLEl PS2 (Core Downloader → *Sony - PlayStation 2 (LRPS2)*, `pcsx2_libretro_android.so`, with the PCs' options, `config/ParaLLEl PS2/`: native resolution). God of War and Katamari Damacy hold 60 on their title screens with the CRT look (2026-12-29); adb's key presses don't reach the game, so play wasn't measured. ARMSX2, an ARM-tuned fork, is on the buildbot's nightly (`armsx2_libretro_android.so.zip`) but not in this RetroArch's Core Downloader: the fallback if play dips (installed as the 3DS core, `retroarch.md` §3).
-- Memory card: the core keeps every game's saves on `system/pcsx2/memcards/Mcd001.ps2`, the PCs' file, synced both ways (empty on 2026-12-29). Save states don't carry over between the cores (each core has its own `states/` folder). Let Syncthing finish before starting a PS2 game here: a game saved on two machines before the card synced leaves a conflict copy (`Mcd001.sync-conflict-*.ps2`).
-- Left: play a few minutes of a demanding game (God of War) with the frame counter, check that a save made on a PC loads here and the reverse, then add the core to section 4's RetroArch notes.
+**Pending** (the first PS2 save): check that it loads on the other side, the PCs or here. The PS2 plays here in ARMSX2 (*PlayStation 2* under *RetroArch* below), on the PCs' memory card: `system/pcsx2/memcards/Mcd001.ps2`, synced both ways (empty on 2026-12-29). Let Syncthing finish before starting a PS2 game here: a game saved on two machines before the card synced leaves a conflict copy (`Mcd001.sync-conflict-*.ps2`).
 
 ## 0. Get adb access
 
@@ -356,7 +354,7 @@ Include list: `!/19960623 Nintendo 64`.
 
 **Nintendo Switch (2026-12-11)**: Eden, not RetroArch (*Eden* below). Super Mario Odyssey at native resolution, handheld mode (720p, the Switch's own screen): 59.9 on the title, 60.0 through the opening cutscene once its shaders were built (54.9 while Eden compiled 340 of them, first run only), 59.9–60.6 in the first scene in Cap Kingdom. Not measured further: adb's injected touches don't move Eden's on-screen sticks (its buttons respond), so the game stopped at its first camera prompt. Include list: `!/20170303 Nintendo Switch`.
 
-**PlayStation 2 (2026-12-10)**: ARMSX2 with the full Philips CRT. Shadow of the Colossus (its opening ride, the PAL
+**PlayStation 2 (2026-12-10)**: ARMSX2 (`armsx2_libretro_android.so`, from the libretro buildbot's nightly: not in this RetroArch's Core Downloader, so installed as the 3DS core, `retroarch.md` §3; the Digital Play Interface's playlists start the PS2 games with it) with the full Philips CRT. It keeps the PCs' folders, `system/pcsx2/` (`inis/armsx2-libretro.ini`: the BIOS in `bios/`, the memory cards in `memcards/`), so the PCs' ParaLLEl PS2 and it share the cards. Shadow of the Colossus (its opening ride, the PAL
 version at 50 Hz) and Burnout 3 (attract video and title) play at normal speed, the music clean. The counter isn't the
 game's rate with this core: it reads 95–114 throughout, so the sound and the game's own speed judge it.
 
