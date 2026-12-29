@@ -2,6 +2,8 @@
 
 Snapshot over adb on 2026-11-26, kept up to date since. Samsung Galaxy Tab S9+ Wi-Fi (SM-X810, `gts9pwifi`, region EUX) on **stock One UI 8.5** (Android 16, build `X810XXS6EZI2`), security patch 2026-09-05. Bootloader locked, verified boot green, Knox intact (warranty bit 0). Single user, no root. Google is removed entirely (Play Store, Play services, Google apps; see section 2). 64-bit ARM (`arm64-v8a`).
 
+**Pending** (it didn't answer adb): the CRT presets' larger rounded corners, `csize = "0.080000"` in its RetroArch `config/`, as `retroarch/tablet/config/` has it (retroarch.md §5 to put them in place).
+
 Use it to put the tablet back after a factory reset. Steps that need the screen are marked **(Max)**.
 
 **Pending** (once the desktop is rebuilt with x86-64_setup's PS2 changes; until then nothing to do): PS2 in RetroArch, on the same memory card as the PCs.

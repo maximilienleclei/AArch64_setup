@@ -332,7 +332,7 @@ Why *Prefer FFmpeg* is off: with it on, the app decodes every Dolby track itself
 
 ### mpv (CRT shader)
 
-mpv shows video through a CRT shader: **Philips 27PS55** by Syboxez, based on CRT Guest Advanced HD. It was converted from libretro/slang-shaders (revision `3685eda`) for mpv on OpenGL ES, as a flat screen (warpX 0, warpY 0) with rounded corners (corner size 0.03). The file is kept next to this one as `tv-mpv-crt.glsl` (1.1 MB, sha256 `15817321…095d708`, GPL-2.0-or-later; see its header).
+mpv shows video through a CRT shader: **Philips 27PS55** by Syboxez, based on CRT Guest Advanced HD. It was converted from libretro/slang-shaders (revision `3685eda`) for mpv on OpenGL ES, as a flat screen (warpX 0, warpY 0) with rounded corners (corner size 0.08). The file is kept next to this one as `tv-mpv-crt.glsl` (1.1 MB, sha256 `550cc975…2af8439`, GPL-2.0-or-later; see its header).
 
 1. Open mpv once, so Android creates its media folder, then copy the shader into it:
    ```
