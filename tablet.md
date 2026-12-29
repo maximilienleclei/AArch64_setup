@@ -4,8 +4,6 @@ Snapshot over adb on 2026-11-26, kept up to date since. Samsung Galaxy Tab S9+ W
 
 Use it to put the tablet back after a factory reset. Steps that need the screen are marked **(Max)**.
 
-**Pending** (the first PS2 save): check that it loads on the other side, the PCs or here. The PS2 plays here in ARMSX2 (*PlayStation 2* under *RetroArch* below), on the PCs' memory card: `system/pcsx2/memcards/Mcd001.ps2`, synced both ways (empty on 2026-12-29). Let Syncthing finish before starting a PS2 game here: a game saved on two machines before the card synced leaves a conflict copy (`Mcd001.sync-conflict-*.ps2`).
-
 ## 0. Get adb access
 
 **Read first what adb gives away: [`README.md`](README.md#adb).**
@@ -354,7 +352,7 @@ Include list: `!/19960623 Nintendo 64`.
 
 **Nintendo Switch (2026-12-11)**: Eden, not RetroArch (*Eden* below). Super Mario Odyssey at native resolution, handheld mode (720p, the Switch's own screen): 59.9 on the title, 60.0 through the opening cutscene once its shaders were built (54.9 while Eden compiled 340 of them, first run only), 59.9–60.6 in the first scene in Cap Kingdom. Not measured further: adb's injected touches don't move Eden's on-screen sticks (its buttons respond), so the game stopped at its first camera prompt. Include list: `!/20170303 Nintendo Switch`.
 
-**PlayStation 2 (2026-12-10)**: ARMSX2 (`armsx2_libretro_android.so`, from the libretro buildbot's nightly: not in this RetroArch's Core Downloader, so installed as the 3DS core, `retroarch.md` §3; the Digital Play Interface's playlists start the PS2 games with it) with the full Philips CRT. It keeps the PCs' folders, `system/pcsx2/` (`inis/armsx2-libretro.ini`: the BIOS in `bios/`, the memory cards in `memcards/`), so the PCs' ParaLLEl PS2 and it share the cards. Shadow of the Colossus (its opening ride, the PAL
+**PlayStation 2 (2026-12-10)**: ARMSX2 (`armsx2_libretro_android.so`, from the libretro buildbot's nightly: not in this RetroArch's Core Downloader, so installed as the 3DS core, `retroarch.md` §3; the Digital Play Interface's playlists start the PS2 games with it) with the full Philips CRT. It keeps the PCs' folders, `system/pcsx2/` (`inis/armsx2-libretro.ini`: the BIOS in `bios/`, the memory cards in `memcards/`), so the PCs' ParaLLEl PS2 and it share the cards: every game's saves on `memcards/Mcd001.ps2`, synced both ways. Let Syncthing finish before starting a PS2 game here: a game saved on two machines before the card synced leaves a conflict copy (`Mcd001.sync-conflict-*.ps2`). Shadow of the Colossus (its opening ride, the PAL
 version at 50 Hz) and Burnout 3 (attract video and title) play at normal speed, the music clean. The counter isn't the
 game's rate with this core: it reads 95–114 throughout, so the sound and the game's own speed judge it.
 
