@@ -2,8 +2,6 @@
 
 Snapshot over adb on 2026-11-23, kept up to date since. GrapheneOS build 2026121001 (Android 17), security patch 2026-12-05, bootloader re-locked.
 
-**Pending** (it didn't answer adb): the CRT presets' larger rounded corners, `csize = "0.080000"` in its RetroArch `config/`, as `retroarch/phone/config/` has it (retroarch.md §5 to put them in place).
-
 Use it to rebuild the phone after a loss: create the same profiles, then install each profile's apps from the source listed.
 
 ## How each profile was built
