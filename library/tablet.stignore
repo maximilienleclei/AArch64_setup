@@ -6,10 +6,12 @@
 /19711101 Arcade/icss
 /19711101 Arcade/oregon
 // Arcade games below full speed here, or dipping (measured: AArch64_setup, this device's guide),
-// and Killer Instinct, whose hard disk image (CHD) isn't in the library
+// and Killer Instinct with its hard disk image (the kinst folder), below full speed on every
+// Android device (30–37 fps on the tablet, with or without a shader)
 /19711101 Arcade/pong.zip
 /19711101 Arcade/breakout.zip
 /19711101 Arcade/kinst.zip
+/19711101 Arcade/kinst
 !/19711101 Arcade
 !/19830715 Family Computer
 !/19881029 Mega Drive

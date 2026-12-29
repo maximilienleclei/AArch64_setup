@@ -6,10 +6,12 @@
 /19711101 Arcade/icss
 /19711101 Arcade/oregon
 // Arcade games below full speed here, or dipping (measured: AArch64_setup, this device's guide),
-// and Killer Instinct, whose hard disk image (CHD) isn't in the library
+// and Killer Instinct with its hard disk image (the kinst folder), below full speed on every
+// Android device (30–37 fps on the tablet, with or without a shader)
 /19711101 Arcade/pong.zip
 /19711101 Arcade/breakout.zip
 /19711101 Arcade/kinst.zip
+/19711101 Arcade/kinst
 // The 3D arcade boards: below full speed here (measured 2026-12-11, 26-37 fps; Daytona USA 50-53 with no shader)
 /19711101 Arcade/vf.zip
 /19711101 Arcade/daytona.zip

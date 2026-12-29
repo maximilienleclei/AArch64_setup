@@ -212,8 +212,9 @@ Measuring:
 
 No Xbox 360 on these devices: RetroArch for Android has no core for it, and the separate Xenia-based app, Xendroid+, names the tablet's Snapdragon 8 Gen 2 its bare minimum (on it, reports have Call of Duty 4 dipping to about 25 fps and Fable II at about 15, 2026-12-11). The desktop and the legion play it. No PS3 either: no Android RetroArch core, and the separate apps (aPS3e, ARMSX3) put the tablet's chip near their minimum, even for light games; the library's are among the PS3's heaviest (2026-12-11).
 
-**Pending**: Killer Instinct (`kinst.zip`) starts nowhere: it needs its hard disk (a CHD), not in the
-library; every device's include list leaves it out until then.
+No Killer Instinct (`kinst.zip`, its hard disk image in the `kinst` folder): MAME runs it at 30–37 fps uncapped on the
+tablet, the strongest of these devices, and the same without a shader, so the processor misses, not the look
+(its attract mode, 2026-12-29). Every device's include list leaves both out.
 
 ## 6. The DS on a phone with the FlipPad
 
